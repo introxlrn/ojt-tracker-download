@@ -6,7 +6,7 @@ Version **1.0.81** · Android 8.0+ · 529 KB
 
 1. Open the download link on your Android phone.
 2. Open the downloaded APK. If prompted, allow installation from your browser or file manager, then tap Install.
-3. Open Tracker (the icon shows ojt). It works offline, without a ChatGPT subscription or an account.
+3. Open Tracker. No account required. The Android app works offline after installation.
 
 If updating, export a JSON backup first. Install over the existing app; do not uninstall it. New devices start with their own blank records.
 
