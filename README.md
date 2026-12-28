@@ -2,7 +2,7 @@
 
 **[Download OJT Tracker (APK)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk)**
 
-Version **1.0.76** · Android 8.0+ · 521 KB
+Version **1.0.77** · Android 8.0+ · 521 KB
 
 1. Open the download link on your Android phone.
 2. Open the downloaded APK. If prompted, allow installation from your browser or file manager, then tap Install.
@@ -10,6 +10,6 @@ Version **1.0.76** · Android 8.0+ · 521 KB
 
 If updating, export a JSON backup first. Install over the existing app; do not uninstall it. New devices start with their own blank records.
 
-The APK is signed. SHA-256: `5a74abac1d12dbea81e6388d690ee2d2b88fe7f15ec1cd4ff16025a7e2afb9c9`.
+The APK is signed. SHA-256: `0cc90ed6b2b65503ccf02c8679ec1a0a5fc141db679d67e2ded4bc981f5337af`.
 
 This is a personal internship tracking tool, not an officially endorsed university system. Personal records and signing credentials are not included.
