@@ -35,10 +35,11 @@ If updating, export a JSON backup first. Install over the existing app; do not u
 
 The APK is signed with the original release certificate. SHA-256: `690b4931c7b4177dd55501ed8aeefe3e45ce1ba9aa979d2bea66755091b7d5d5`.
 
-## Web edition (v120)
+## Web edition (v121)
 
 - A brief animated original dotless OJT logo on a fresh workspace opening; reduced-motion preferences skip it.
 - Unboxed settings icons and subtle row press feedback.
+- Complete offline-readable Terms & Conditions and Privacy Policy inside Profile.
 - Android download remains the verified signed v1.0.90; the new opening and settings changes are web-only until a compatible Android build is released.
 
 [Open OJT Tracker in your browser](https://introxlrn.github.io/ojt-tracker-download/) — no account required for local use. The web edition uses local browser storage; export a backup before moving devices or clearing storage. Optional Drive backup does not provide live multi-device synchronization.

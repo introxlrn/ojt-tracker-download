@@ -2882,3 +2882,22 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  @media(max-width:350px){.profile-group>.profile-menu-row{gap:10px;padding:10px 6px;min-height:54px}.profile-group>.profile-menu-row+.profile-menu-row::before{left:40px;right:7px}}
  @media(prefers-reduced-motion:reduce){.profile-group>.profile-menu-row,.profile-menu-row .profile-next{transition:none}.profile-group>.profile-menu-row:active{transform:none}}
 }
+
+/* Native-like legal detail screens: compact but comfortable reading in both themes. */
+@media screen{
+ .legal-document{max-width:680px;width:100%;margin:0 auto;padding:12px 4px 24px;color:var(--ink);font:400 .875rem/1.65 Roboto,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0;overflow-wrap:anywhere}
+ .legal-document .legal-title{font-size:1.35rem;font-weight:720;line-height:1.3;margin:8px 0 7px;text-align:center}
+ .legal-document .legal-meta{font-size:.77rem;color:var(--muted);font-weight:500;margin:0 0 20px;text-align:center}
+ .legal-document h2{font-size:.94rem;font-weight:650;line-height:1.4;margin:21px 0 6px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink)}
+ .legal-document p{margin:0 0 11px;color:var(--ink);line-height:1.65}
+ .legal-document .legal-meta{color:var(--muted)}
+ .legal-document a,.legal-document .legal-link{color:var(--blue);font:inherit;text-align:left;text-decoration:underline;text-underline-offset:2px;padding:0;border:0;background:transparent;display:inline}
+ .legal-document .legal-link:active,.legal-document a:active{opacity:.7}
+ @media(max-width:850px){.legal-document{padding:6px 5px 20px}.legal-document .legal-title{font-size:1.3rem}.legal-document h2{margin-top:18px;padding-top:12px}}
+}
+
+@media screen{
+ body:has(#main[data-view=terms],#main[data-view=privacy]){background:#fff}
+ body:has(#main[data-view=terms],#main[data-view=privacy]) .shell>.topbar{background:#fff}
+ .dark body:has(#main[data-view=terms],#main[data-view=privacy]),.dark body:has(#main[data-view=terms],#main[data-view=privacy]) .shell>.topbar{background:var(--bg)}
+}
