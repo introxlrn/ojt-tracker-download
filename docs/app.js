@@ -362,14 +362,14 @@ function openContextHelp(trigger){
  let d=by('contextHelpDialog');
  if(!d){
   d=document.createElement('dialog');d.id='contextHelpDialog';d.className='context-help-dialog no-print';d.setAttribute('aria-labelledby','contextHelpTitle');
-  d.innerHTML='<div class="context-help-card"><div class="context-help-head"><span class="context-help-modal-icon">'+ico('info')+'</span><h2 id="contextHelpTitle"></h2><button type="button" class="context-help-close" aria-label="Close explanation">'+ico('x')+'</button></div><div class="context-help-text"></div><button type="button" class="btn context-help-done">Got it</button></div>';
+  d.innerHTML='<div class="context-help-card"><div class="context-help-head"><span class="context-help-modal-icon">'+ico('info')+'</span><h2 id="contextHelpTitle"></h2></div><div class="context-help-text"></div><button type="button" class="btn context-help-done">Got it</button></div>';
   document.body.append(d);
-  d.addEventListener('click',e=>{if(e.target.closest('.context-help-close,.context-help-done')){d.close();return}if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+  d.addEventListener('click',e=>{if(e.target.closest('.context-help-done')){d.close();return}if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
   d.addEventListener('close',()=>{const last=contextHelpReturn;contextHelpReturn=null;if(last?.isConnected)last.focus({preventScroll:true})});
  }
  contextHelpReturn=trigger;d.querySelector('#contextHelpTitle').textContent=source.dataset.infoTitle;
  d.querySelector('.context-help-text').replaceChildren(source.content.cloneNode(true));
- if(!d.open)d.showModal();d.querySelector('.context-help-close').focus({preventScroll:true});
+ if(!d.open)d.showModal();d.querySelector('.context-help-done').focus({preventScroll:true});
 }
 function startBanner(){if(!profileReady())return '<div class="banner">'+ico('info')+'<div><strong>Complete your internship profile</strong><br><span class="muted">Add confirmed details in Profile → Account details before logging hours.</span></div><button data-action="quickSetup">Set up</button></div>';if(state.profile.start>today())return '<div class="banner upcoming-ojt">'+ico('calendar')+'<div><strong>OJT has not started</strong><br><span class="muted">Your approved first day is '+safe(dateLabel(state.profile.start))+'. Actual attendance starts on that date.</span></div></div>';return ''}
 function weekHours(weekStart=monday(today()),es=entries()){
@@ -458,13 +458,13 @@ function openTargetPlan(){
  const update=()=>{const value=f.elements.deadline.value;if(value===lastValue)return;lastValue=value;showTargetPlan(f)};
  f.elements.deadline.addEventListener('input',update);f.elements.deadline.addEventListener('change',update);update();
 }
-function plannerTone(p){return !p.shortfall?'good':p.remaining>p.days*DAILY_CREDIT_CAP?'critical':'warn'}
+function plannerTone(p){if(!p.shortfall)return 'good';const gap=Math.max(0,p.remaining-p.days*DAILY_CREDIT_CAP);return gap>DAILY_CREDIT_CAP&&gap>=p.remaining*.1?'critical':'warn'}
 function showTargetPlan(f){
  const p=targetPlan(String(new FormData(f).get('deadline')||'')),el=by('targetPlanResult');
  if(p.status!=='estimate'){const msg=p.status==='complete'?'486-hour target reached.':p.status==='setup'?'Set your approved start and working schedule first.':p.status==='invalid'?'Choose a date from '+dateLabel(p.first)+' within one year.':'No scheduled workdays before the deadline. Choose a later date.';el.innerHTML='<div class="planner-empty">'+ico('info')+'<span>'+safe(msg)+'</span></div>';return}
- const percent=Math.min(100,Math.round(p.capacity/p.remaining*1000)/10),tone=plannerTone(p);
+ const percent=p.shortfall?Math.min(99.9,Math.round(p.capacity/p.remaining*1000)/10):100,tone=plannerTone(p);
  const metric=(icon,label,value)=>'<div class="plan-metric"><span class="plan-metric-icon">'+ico(icon)+'</span><div><small>'+label+'</small><strong>'+hourText(value)+'</strong></div></div>';
- el.innerHTML='<div class="planner-status '+tone+'"><div class="planner-status-top"><span class="planner-status-icon">'+ico(tone==='critical'?'info':p.shortfall?'clock':'check')+'</span><div><small>'+(tone==='critical'?'Not feasible on scheduled days':tone==='warn'?'Schedule needs adjustment':'On track')+'</small><strong>'+(p.shortfall?'Short by '+hrDisplay(p.shortfall):'On track for target')+'</strong></div><b class="planner-percent">'+percent+'%</b></div><progress aria-label="Scheduled coverage" value="'+percent+'" max="100"></progress><div class="planner-progress-label"><span>'+hrDisplay(p.capacity)+' available</span><span>'+hrDisplay(p.remaining)+' needed</span></div></div><div class="planner-grid">'+metric('calendar','Workdays',p.days)+metric('clock','Scheduled',hr(p.capacity))+metric('clock','Daily needed',hr(p.perDay))+metric('calendar','Weekly avg.',hr(p.perWeek))+'</div>'+infoDisclosure('planner-estimate','How the estimate works',(tone==='critical'?'Not achievable even with 8 credited hours on each scheduled day. Choose a later deadline or ask your supervisor about an approved schedule change. ':p.shortfall?'Ask your supervisor about an approved schedule adjustment within the 8h/day cap. ':'')+'Excludes known holidays, local closures and unfinished hours today.'+(p.calendarVerified?'':' Future holiday coverage is incomplete.'));positionInfoControls(el);
+ el.innerHTML='<div class="planner-status '+tone+'"><div class="planner-status-top"><span class="planner-status-icon">'+ico(tone==='critical'?'info':p.shortfall?'clock':'check')+'</span><div><small>'+(tone==='critical'?'Critical shortfall':tone==='warn'?(percent>=90?'Almost on track':'Schedule needs adjustment'):'On track')+'</small><strong>'+(p.shortfall?'Short by '+hrDisplay(p.shortfall):'On track for target')+'</strong></div><b class="planner-percent">'+percent+'%</b></div><progress aria-label="Scheduled coverage" value="'+percent+'" max="100"></progress><div class="planner-progress-label"><span>'+hrDisplay(p.capacity)+' available</span><span>'+hrDisplay(p.remaining)+' needed</span></div></div><div class="planner-grid">'+metric('calendar','Workdays',p.days)+metric('clock','Scheduled',hr(p.capacity))+metric('clock','Daily needed',hr(p.perDay))+metric('calendar','Weekly avg.',hr(p.perWeek))+'</div>'+infoDisclosure('planner-estimate','How the estimate works',(tone==='critical'?'Large shortfall even at the 8h daily limit. Choose a later deadline or an approved schedule change. ':p.shortfall?(p.remaining>p.days*DAILY_CREDIT_CAP?'A later deadline or another approved day is needed; do not exceed 8h credited per day. ':'Ask your supervisor about an approved adjustment within the 8h/day cap. '):'')+'Green means current hours suffice; yellow means a shortfall; red means the unavoidable gap exceeds 8h and is at least 10% of remaining hours. Excludes known holidays, local closures and unfinished hours today.'+(p.calendarVerified?'':' Future holiday coverage is incomplete.'));positionInfoControls(el);
 }
 function completionCard(){
  const p=projectedCompletion(),done=p.status==='complete',estimate=p.status==='estimate';
@@ -677,7 +677,55 @@ function profileAlerts(){
  for(const r of dueReminders())notices.push({icon:'bell',title:r.title,desc:'Scheduled reminder',screen:'reminders',dueAt:reminderAt(r),reminderId:r.id});
  return notices;
 }
-function profileRow(icon,title,desc,screen,extra=''){return '<button type="button" class="profile-row" data-screen="'+screen+'"><span class="profile-row-icon">'+ico(icon)+'</span><span class="profile-row-copy"><strong>'+safe(title)+'</strong>'+(desc?'<small>'+safe(desc)+'</small>':'')+'</span>'+extra+'<span class="profile-next">'+ico('chevron')+'</span></button>'}
+/* Settings glyphs from Lucide (https://lucide.dev), distributed offline.
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+const profileMenuGlyphs={"notifications":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M22 8c0-2.3-.8-4.3-2-6\" /> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" /> <path d=\"M4 2C2.8 3.7 2 5.7 2 8\" />","settings":"<path d=\"M16 2v2\" /> <path d=\"M17.915 21a6 6 0 1 0-12 0\" /> <path d=\"M8 2v2\" /> <circle cx=\"12\" cy=\"11\" r=\"4\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />","security":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />","appearance":"<path d=\"M10 5H3\" /> <path d=\"M12 19H3\" /> <path d=\"M14 3v4\" /> <path d=\"M16 17v4\" /> <path d=\"M21 12h-9\" /> <path d=\"M21 19h-5\" /> <path d=\"M21 5h-7\" /> <path d=\"M8 10v4\" /> <path d=\"M8 12H3\" />","backup":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /> <path d=\"M3 12a9 3 0 0 0 5 2.69\" /> <path d=\"M21 9.3V5\" /> <path d=\"M3 5v14a9 3 0 0 0 6.47 2.88\" /> <path d=\"M12 12v4h4\" /> <path d=\"M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16\" />","shareApp":"<path d=\"M12 2v13\" /> <path d=\"m16 6-4-4-4 4\" /> <path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\" />","help":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />","about":"<path d=\"M12 5v16\" /> <path d=\"M16 13h2\" /> <path d=\"M16 9h2\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /> <path d=\"M6 13h2\" /> <path d=\"M6 9h2\" />","close":"<path d=\"m16 17 5-5-5-5\" /> <path d=\"M21 12H9\" /> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />"};
+function profileMenuIcon(screen,fallback){const icon=profileMenuGlyphs[screen];return icon?'<svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>':ico(fallback)}
+function profileRow(icon,title,desc,screen,extra=''){return '<button type="button" class="profile-row profile-menu-row" data-screen="'+screen+'"><span class="profile-row-icon profile-menu-icon">'+profileMenuIcon(screen,icon)+'</span><span class="profile-row-copy"><strong>'+safe(title)+'</strong>'+(desc?'<small>'+safe(desc)+'</small>':'')+'</span>'+extra+'<span class="profile-next">'+ico('chevron')+'</span></button>'}
 
 function releaseLink(){if(typeof OJT_RELEASE==='object'&&/^https:\/\//.test(OJT_RELEASE.url||''))return OJT_RELEASE.url;return ''}
 function canShareInstaller(){return typeof OJTNative!=='undefined'&&typeof OJTNative.shareInstaller==='function'}
@@ -804,7 +852,7 @@ async function exportCurrentBackup(){
  if(!native){recordBackupExport(sig,false);render();toast('Backup download requested · Check your downloads')}}catch(e){pendingBackupSignature='';toast(e?.message||'Unable to export backup')}
 }
 function backupStatusCard(){const b=backupStatus();return '<section class="card backup-status-card"><span class="r-icon tone-calendar">'+ico('shield')+'</span><div><strong>'+(!b?'No backup exported yet':b.signature===backupSignature()?(b.confirmed?'Backup up to date':'Backup download requested'):'Records changed since last export')+'</strong><small>'+(b?(b.confirmed?'Last saved ':'Last download requested ')+safe(dateLabel(eventDate(b.at)))+' · Keep a separate copy.':'Export a JSON backup to protect your internship records.')+'</small></div></section>'}
-function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 115'}catch{return 'OJT Tracker'}}
+function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 116'}catch{return 'OJT Tracker'}}
 function updateVersionCard(){const url=releaseLink(),native=canShareInstaller();return profileGroup('Version & updates','<div class="profile-row profile-static"><span class="profile-row-icon">'+ico('device')+'</span><span class="profile-row-copy"><strong>'+safe(releaseVersionLabel())+'</strong><small>'+(native?'Android app':'Web edition')+'</small></span></div>'+(native&&url?'<button type="button" class="profile-row" data-action="checkAppUpdate"><span class="profile-row-icon">'+ico('download')+'</span><span class="profile-row-copy"><strong>Check for updates</strong><small>View the latest version</small></span><span class="profile-next">'+ico('chevron')+'</span></button>':'<p class="profile-page-note">Download the Android app from Share app.</p>'))}
 function checkAppUpdate(){const url=typeof OJT_RELEASE==='object'?OJT_RELEASE.page:'';if(url&&typeof OJTNative!=='undefined'&&typeof OJTNative.openReleasePage==='function')OJTNative.openReleasePage(url)}
 
