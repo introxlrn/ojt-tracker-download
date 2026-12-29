@@ -1,8 +1,8 @@
 # OJT Tracker
 
-**[Download Tracker for Android](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.89)**
+**[Download Tracker for Android](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.90)**
 
-Version **1.0.89** · Android 8.0+ · 2.76 MB
+Version **1.0.90** · Android 8.0+ · 2.78 MB
 
 1. Open the download link on your Android phone.
 2. Open the downloaded APK. If prompted, allow installation from your browser or file manager, then tap Install.
@@ -11,6 +11,10 @@ Version **1.0.89** · Android 8.0+ · 2.76 MB
 If updating, export a JSON backup first. Install over the existing app; do not uninstall it. New devices start with their own blank records.
 
 ## What's new
+
+- Genuine formatted offline Excel (.xlsx) export with editable monthly attendance and daily records, calculated totals, A4 settings and optional raw CSV.
+- Fixed dark-mode print background and compacted standard 31-day attendance onto one A4 page, with signatures and totals.
+- Removed redundant Close buttons; organized selected calendar dates and compact daily logs with expandable long notes and no empty note boxes.
 
 - Refreshed compact Settings icons using [Lucide](https://lucide.dev), with matching stroke, padding and accessible row labels. Icons are embedded locally; the upstream license is included in app.js.
 - Compact help dialogs with one upper-right close icon and graded planner warnings (small gaps remain yellow; only critical gaps are red).
@@ -29,7 +33,7 @@ If updating, export a JSON backup first. Install over the existing app; do not u
 - Optional Google Drive backups with recovery JSON and separate viewable JPEG documentation organized by date. Drive needs internet, Google authorization and compatible Google Play services on Android. Google may restrict access until OAuth publishing and review are complete.
 - Developer credits, privacy policy and terms of service.
 
-The APK is signed with the original release certificate. SHA-256: `8d34741cd99c8892d31f26e2ea13babe4eb820cc1bff50272d2a63348f4d8bfb`.
+The APK is signed with the original release certificate. SHA-256: `690b4931c7b4177dd55501ed8aeefe3e45ce1ba9aa979d2bea66755091b7d5d5`.
 
 ## Web edition
 
