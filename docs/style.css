@@ -3378,3 +3378,16 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  .choice-option:disabled{opacity:.4}
  @media(max-width:320px){.choice-dialog{padding:12px}.choice-option{padding:10px;font-size:.79rem}}
 }
+
+
+/* Compact permitted grade bands; incomplete is a distinct non-numeric status. */
+[data-rating-tone=satisfactory]{--rating-ink:#126b61;--rating-tint:#dcf2ec;--rating-solid:#126b61}
+[data-rating-tone=incomplete]{--rating-ink:#855c00;--rating-tint:#fff1cc;--rating-solid:#855c00}
+[data-rating-tone=legacy]{--rating-ink:#626b7c;--rating-tint:var(--surface2);--rating-solid:#555e70}
+.dark [data-rating-tone=satisfactory]{--rating-ink:#8cded0;--rating-tint:#153e36}
+.dark [data-rating-tone=incomplete]{--rating-ink:#f6d480;--rating-tint:#443718}
+.dark [data-rating-tone=legacy]{--rating-ink:#b9c2d2;--rating-tint:var(--surface2)}
+.rating-final-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rating-options>.rating-clear{grid-column:1/-1;margin-top:0}
+.rating-legacy-note{font-size:.76rem;line-height:1.45;color:var(--muted);background:var(--surface2);border-radius:12px;padding:9px 11px;margin:0 0 10px}
+@media(max-width:350px){.rating-final-row{gap:6px}}
