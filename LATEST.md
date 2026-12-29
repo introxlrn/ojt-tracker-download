@@ -1,11 +1,13 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.26 · Web v161
+Android v1.1.27 · Web v162
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.26)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.27)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
+
+The new blue-and-gold graduation logo is used consistently across the app, launcher, welcome animation, landing page and QR. See More / See Less stays left-aligned above its expandable content without moving. Calendar Work Logs use uniform journal sections and session ranges; weekly collapsed previews retain the session names and times. Recent Activity uses a single date/status/credit row with a divider and compact notes. Record History now has smaller rounded cards with full-width change and first-save metadata.
 
 Version information is visible in the landing page, Dashboard and About. Check for Updates verifies the published release online; offline users retain the installed version.
 
