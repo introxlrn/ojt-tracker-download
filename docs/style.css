@@ -3138,3 +3138,12 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 }
 
 @media screen{.account-finish{display:flex;justify-content:flex-end;padding:3px 0 4px}.account-finish .btn{width:min(100%,270px);min-height:46px;border-radius:16px}@media(max-width:850px){.account-finish .btn{width:100%}}}
+
+@media screen{.calendar-mode .calendar-today{white-space:nowrap;font-variant-numeric:tabular-nums}}
+
+@media screen{
+ .calendar-mode .calendar-today-group{display:flex;align-items:center;gap:6px;min-width:0}
+ .calendar-mode .calendar-today-group>.context-help-inline{margin-inline-start:0;flex:0 0 auto}
+ .calendar-mode .calendar-today-group .context-help-trigger{width:30px;height:30px}
+ .calendar-mode .calendar-view-switch{margin-inline-start:auto;flex:0 0 auto;white-space:nowrap}
+}
