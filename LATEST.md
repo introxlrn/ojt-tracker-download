@@ -1,13 +1,13 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.20 · Web v155
+Android v1.1.21 · Web v156
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.20)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.21)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
 
-Native App Lock now uses the original logo, matching Inter typography, responsive padding, a rounded blue Unlock button, and a brief logo transition after successful device authentication. Screenshots remain protected while locked and allowed once unlocked. A transient screenshot overlay no longer triggers reauthentication unless Android actually backgrounds the app. Morning/afternoon headings and applicable report titles are consistently capitalized.
+Native App Lock now uses the original logo, matching Inter typography, responsive padding, a rounded blue Unlock button, and a brief logo transition after successful device authentication. Screenshots remain protected while locked and allowed once unlocked. A transient screenshot overlay no longer triggers reauthentication unless Android actually backgrounds the app. Session labels use Morning, Afternoon and Both Sessions, with exact time ranges preserved.
 
 Actual Drive backup progress, Philippine timestamps for history, sticky supervisor review actions, actual shift labels and time ranges, and HTML attribute hardening. Install as an update; back up first.
 

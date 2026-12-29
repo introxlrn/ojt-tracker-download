@@ -2,7 +2,7 @@
 
 A lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.20)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.20)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.21)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.21)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
@@ -19,10 +19,10 @@ A lightweight, offline-first internship tracker for students. Record attendance,
 
 | Edition | Version | Availability |
 | --- | --- | --- |
-| Web | v155 | Latest published web edition |
-| Android | v1.1.20 | Latest signed installer (Android 8.0+) |
+| Web | v156 | Latest published web edition |
+| Android | v1.1.21 | Latest signed installer (Android 8.0+) |
 
-The link and QR above download the same v1.1.20 installer. The QR uses the permanent direct APK address. No account is required.
+The link and QR above download the same v1.1.21 installer. The QR uses the permanent direct APK address. No account is required.
 
 ### Install on Android
 
@@ -30,7 +30,7 @@ The link and QR above download the same v1.1.20 installer. The QR uses the perma
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tracker account is not required.
 
-If you are using the newer app (1.0.91–1.1.19), install v1.1.20 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you are using the newer app (1.0.91–1.1.20), install v1.1.21 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 
