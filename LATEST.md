@@ -1,8 +1,8 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.16 · Web v151
+Android v1.1.17 · Web v152
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.16)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.17)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
@@ -20,3 +20,7 @@ Optional local encrypted backup and Android app lock with system credentials. Si
 Weekly screen records are newest-first, printed reports remain chronological. Review actions follow the rating and remarks fields.
 
 Main page titles, profile labels and key section headings use a consistent Title Case; descriptions and student-entered content are unchanged.
+
+App Lock continues to verify access when returning to the app; screenshots are allowed after authentication. Android 13+ recents preview is disabled while App Lock is active.
+
+Record History shows the original first-save timestamp on newly recorded days; legacy records display Not available rather than an inferred time. Edits and restores preserve the recorded timestamp.
