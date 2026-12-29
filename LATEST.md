@@ -1,11 +1,13 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.25 · Web v160
+Android v1.1.26 · Web v161
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.25)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.26)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
+
+Version information is visible in the landing page, Dashboard and About. Check for Updates verifies the published release online; offline users retain the installed version.
 
 Calendar holidays retain the holiday-category tile color when attendance status changes. A separate colored dot indicates the saved attendance status.
 
