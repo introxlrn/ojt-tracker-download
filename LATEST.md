@@ -1,11 +1,13 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.23 · Web v158
+Android v1.1.24 · Web v159
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.23)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.24)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
+
+Expanded content uses consistent See More / See Less controls and direction-aware chevrons; View All is reserved for navigation. Record History is sorted by the change timestamp newest-first, with an original-record date badge and page-one reset on open.
 
 App Lock allows a five-minute grace period upon returning from the background. Turning the screen off, restarting the app, or expiration requires device authentication.
 

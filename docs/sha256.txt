@@ -1,2 +1,2 @@
-OJT Time Tracker official Android release v1.1.23
-2cdbd660f2ca0ec54814fd2419812407987be43afa53a8dbc67f6644addc7f4d  OJT_Tracker.apk
+OJT Time Tracker official Android release v1.1.24
+3854695d01414993b7bbf614ca1a172c3f629cd91cf88504707b1b807d403ee7  OJT_Tracker.apk
