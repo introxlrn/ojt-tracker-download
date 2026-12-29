@@ -1,11 +1,19 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.30 · Web v165
+Android v1.1.31 · Web v166
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.30)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.31)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
+
+Photo Documentation and Photo Preview have one top-left Back control; caption editing keeps Cancel and Save.
+
+The landing page, welcome tour and native App Lock use the same OJT wordmark and Time Tracker title. Record History distinguishes corrections, reopened reviews and voids with subtle action accents.
+
+Calendar journal notes now keep their labels visible and place See More / See Less below the preview or complete text.
+
+Weekly accomplishment session headers now share the same spacing without an extra divider under collapsed session labels.
 
 Daily Log and Recent Activity now align date, status and credited hours on a shared text size and centerline. See Less now follows the complete, uninterrupted note or weekly work log rather than appearing between text.
 

@@ -3473,9 +3473,9 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 .journal-ai.reviewing-draft .journal-ai-status.draft-ready{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 #entryForm label.field:has(textarea[name=learned]),#entryForm label.field:has(textarea[name=conclusion]){gap:4px}
 #entryForm textarea[name=notes],#entryForm textarea[name=learned],#entryForm textarea[name=conclusion]{min-height:72px; font-size:.86rem;line-height:1.46;resize:vertical}
-.assistant-next{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:16px;display:grid;grid-template-columns:36px minmax(0,1fr) 16px;align-items:center;gap:10px;padding:11px 12px;text-align:left;color:var(--ink);margin:0 0 12px;cursor:pointer}
+.assistant-next{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:22px;display:grid;grid-template-columns:36px minmax(0,1fr) 16px;align-items:center;gap:10px;padding:11px 12px;text-align:left;color:var(--ink);margin:0 0 12px;cursor:pointer}
 .assistant-next:hover,.assistant-next:focus-visible{border-color:var(--blue)}
-.assistant-next-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;color:var(--blue);background:var(--blue-soft)}
+.assistant-next-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:14px;color:var(--blue);background:var(--blue-soft)}
 .assistant-next-icon svg{width:18px;height:18px}
 .assistant-next-copy{display:grid;gap:3px;min-width:0}
 .assistant-next-copy small{color:var(--muted);font-size:.65rem;font-weight:650}
@@ -3777,7 +3777,7 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  .log-journal-group .work-log-short-note{margin:4px 0 0!important}
  .work-log-item small.work-log-credit-note{padding:6px 9px;margin:7px 0 0;background:var(--bg);border-radius:10px;font-size:.71rem}
  .work-log-rule{padding-top:3px}
- .weekly-collapsed-shifts{display:grid;gap:5px;width:100%;padding:4px 0 6px;border-bottom:1px solid var(--line);margin-bottom:2px}
+ .weekly-collapsed-shifts{display:grid;gap:5px;width:100%;padding:0;margin:0 0 4px;border:0}
  .weekly-collapsed-shifts .work-log-shift{margin:0;gap:3px 8px}
  .weekly-activity-details[open] .weekly-collapsed-shifts{display:none}
  @media(max-width:350px){#main[data-view=attendance] .work-log-ranges{grid-template-columns:1fr}.work-log-time{padding:6px 8px}}
@@ -3968,3 +3968,62 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 }
 
 @media screen{.profile-toggle-row .lock-grace-label{display:inline-block;white-space:nowrap}}
+
+/* The landing and guide reuse the same theme-aware brand lockup as the navbar. */
+@media screen{
+ .shared-brand-lockup{display:inline-flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;--wordmark-ink:#1952c8;--wordmark-gold:#e9a112;--wordmark-cap-line:var(--panel)}
+ .dark .shared-brand-lockup{--wordmark-ink:#96bbff;--wordmark-gold:#ffd061;--wordmark-cap-line:var(--panel)}
+ .shared-brand-lockup .navbar-wordmark{display:block;width:1.875em;height:1.5em;flex:0 0 1.875em;color:var(--wordmark-ink);overflow:visible;stroke:none;fill:none}
+ .shared-brand-lockup .navbar-cap{color:var(--wordmark-gold)}
+ .shared-brand-lockup .navbar-brand-text{font-size:inherit;line-height:1.2;font-weight:760;letter-spacing:-.042em;color:var(--ink)}
+ .welcome-brand .shared-brand-lockup{font-size:clamp(.85rem,1.6vw,1.12rem)}
+ .guide-top .shared-brand-lockup{font-size:.94rem}
+ @media(max-width:350px){.shared-brand-lockup{gap:4px}.guide-top .shared-brand-lockup,.welcome-brand .shared-brand-lockup{font-size:.85rem}}
+}
+
+/* History changes: compact action icon, quiet tint, distinct record-date badge. */
+@media screen{
+ .record-history-item{--history-accent:var(--blue);background:linear-gradient(135deg,color-mix(in srgb,var(--history-accent) 4%,var(--panel)),var(--panel) 70%);border-color:color-mix(in srgb,var(--history-accent) 15%,var(--line));box-shadow:inset 3px 0 0 color-mix(in srgb,var(--history-accent) 40%,var(--panel))}
+ .record-history-item[data-kind=reopen-review]{--history-accent:var(--orange)}
+ .record-history-item[data-kind=void-day],.record-history-item[data-kind=void-log]{--history-accent:var(--danger)}
+ .record-history-item .history-summary-copy{display:flex;align-items:center;gap:6px}
+ .history-action-icon{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:9px;background:color-mix(in srgb,var(--history-accent) 12%,var(--panel));color:var(--history-accent)}
+ .history-action-icon svg{width:15px;height:15px}
+ .record-history-item .history-summary-copy strong{min-width:0;overflow-wrap:anywhere}
+ .record-history-item .history-record-date{background:color-mix(in srgb,var(--blue) 9%,var(--panel))}
+ .record-history-item .history-meta{border-top-color:color-mix(in srgb,var(--history-accent) 10%,var(--line))}
+ .record-history-help{font-size:.71rem;line-height:1.5;border-radius:11px;padding:8px 10px;background:var(--bg);margin-top:8px}
+ @media(max-width:340px){.history-action-icon{width:21px;height:21px;flex-basis:21px;border-radius:7px}.history-action-icon svg{width:12px;height:12px}.record-history-item .history-summary-copy{gap:4px}}
+}
+
+/* Photo screens have one clear exit; editing retains explicit Cancel and Save. */
+@media screen{
+ #main[data-view=documentation]>.doc-page-heading{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+ #main[data-view=documentation] .doc-page-title{display:flex!important;align-items:center;gap:8px;min-width:0}
+ #main[data-view=documentation] .doc-page-title h1{margin:0;min-width:0;font-size:clamp(1.12rem,4.8vw,1.5rem);line-height:1.2;overflow-wrap:anywhere}
+ .doc-back-arrow{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;padding:0;background:var(--blue-soft);color:var(--blue);border-radius:50%;box-shadow:none}
+ .doc-back-arrow svg{width:19px;height:19px}
+ #main[data-view=documentation]>.doc-page-heading p{margin:0;line-height:1.45}
+ #main[data-view=documentation]>.doc-print-single{display:flex;justify-content:flex-end;margin-bottom:10px}
+ #main[data-view=documentation]>.doc-print-single>.btn{min-height:40px;padding:8px 16px;flex:0 0 auto}
+ .doc-preview-head{display:flex;justify-content:flex-start;align-items:center;gap:10px}
+ .doc-preview-head h2{margin:0;min-width:0}
+ .doc-large-preview p:empty{display:none}
+}
+
+/* Journal section title stays in place; the toggle follows the visible text. */
+@media screen{
+ .journal-note-disclosure .work-log-note{margin:4px 0 0;border:0;border-radius:0;background:transparent;overflow:visible;min-width:0}
+ .log-journal-group .journal-note-disclosure .work-log-note>summary{padding:0;min-height:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+ .journal-note-disclosure .work-log-note-preview{margin:0;width:100%;line-height:1.45;color:var(--muted);font-size:.77rem}
+ .journal-note-disclosure .journal-note-toggle{display:inline-flex;align-items:center;gap:4px;color:var(--blue);font-size:.72rem;font-weight:650;min-height:26px}
+ .journal-note-toggle svg{width:13px;height:13px;transform:rotate(90deg)}
+ .journal-note-toggle .journal-less,.work-log-note[open] .journal-more{display:none}
+ .work-log-note[open] .journal-less{display:inline}
+ .work-log-note[open] .journal-note-toggle svg{transform:rotate(-90deg)}
+ .journal-note-disclosure .work-log-note[open]{display:flex;flex-direction:column}
+ .journal-note-disclosure .work-log-note[open]>summary{order:2;margin-top:3px}
+ .journal-note-disclosure .work-log-note[open]::details-content{order:1}
+ .journal-note-disclosure .work-log-note[open] .work-log-note-preview{display:none}
+ .attendance-notes .journal-note-disclosure .work-log-note .work-log-note-full{padding:0;border:0;margin:0!important;white-space:pre-wrap;overflow-wrap:anywhere}
+}
