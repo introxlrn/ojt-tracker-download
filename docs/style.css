@@ -3665,3 +3665,14 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  #reviewForm .review-evaluation-panel .review-save-panel{border:0;border-top:1px solid var(--line);border-radius:0;margin:12px 0 0;padding:11px 0 0;background:transparent}
  @media(max-width:350px){#reviewForm .review-evaluation-panel{padding:10px}}
 }
+
+/* FAQ disclosure has a visible affordance; legal navigation supplies the mobile title. */
+.guide-faq summary>span:first-child{min-width:0;overflow-wrap:anywhere}
+.guide-faq .faq-chevron{display:grid;place-items:center;flex:0 0 18px;color:var(--blue)}
+.guide-faq .faq-chevron svg{width:16px;height:16px;transition:transform .2s ease}
+.guide-faq details[open] .faq-chevron svg{transform:rotate(90deg)}
+@media(max-width:850px){
+ #main[data-view=terms] .legal-document .legal-title,#main[data-view=privacy] .legal-document .legal-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ #main[data-view=terms] .legal-document .legal-meta,#main[data-view=privacy] .legal-document .legal-meta{margin:3px 0 14px}
+}
+@media(prefers-reduced-motion:reduce){.guide-faq .faq-chevron svg{transition:none}}
