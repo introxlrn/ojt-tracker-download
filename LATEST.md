@@ -1,8 +1,8 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.13 · Web v148
+Android v1.1.14 · Web v149
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.13)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.14)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
@@ -12,3 +12,5 @@ Actual Drive backup progress, Philippine timestamps for history, sticky supervis
 Profile settings organized by purpose and frequency of use.
 
 Monthly export and all-attendance export have explicit scope labels. Public developer credit uses the GitHub handle.
+
+Daily log shifts now share a clean divider layout; photo actions align right. Worked and credited hour labels distinguish recorded time from OJT credit.

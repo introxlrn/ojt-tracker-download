@@ -2770,8 +2770,8 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  #main[data-view=daily] .daily-credit-detail{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:3px 6px;font-size:.72rem;color:var(--muted);line-height:1.35;margin-top:3px;white-space:normal}
  #main[data-view=daily] .daily-credit-detail>span{white-space:nowrap}
  #main[data-view=daily] .daily-note{line-height:1.45;overflow-wrap:anywhere}
- #main[data-view=daily] .daily-log-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:5px}
- #main[data-view=daily] .daily-log-meta .doc-tag{margin:0;min-height:32px}
+ #main[data-view=daily] .daily-log-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-top:5px;padding-top:5px}
+ #main[data-view=daily] .daily-log-meta .doc-tag{margin:0 0 0 auto;min-height:32px;flex-shrink:0}
  @media(max-width:850px){
   #main[data-view=daily] .table-wrap tr{grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:start;gap:9px 10px}
   #main[data-view=daily] .table-wrap td:nth-child(1){display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px 6px;min-width:0}
@@ -3627,7 +3627,12 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 .work-log-shift strong{font-size:.7rem;font-weight:720;color:var(--blue)}
 .work-log-shift small{font-size:.65rem;font-weight:500;color:var(--muted);white-space:normal}
 .work-log-notes{display:grid;gap:8px}
-.work-log-notes .work-log-note{padding-top:7px;border-top:1px solid var(--line)}
-.work-log-notes .work-log-note:first-child{padding-top:0;border:0}
-.work-log-notes .work-log-note p{margin:0;font-size:.8rem;line-height:1.45;overflow-wrap:anywhere}
+.work-log-notes .daily-shift-note{min-width:0;padding:10px 0;border:0;overflow:visible}
+.work-log-notes .daily-shift-note + .daily-shift-note{border-top:1px solid var(--line)}
+.work-log-notes .daily-shift-note:first-child{padding-top:4px}
+.work-log-notes .daily-shift-note:last-child{padding-bottom:4px}
+.work-log-notes .daily-shift-note p{margin:0;font-size:.8rem;line-height:1.45;overflow-wrap:anywhere}
 #reviewForm .rating-note-heading .work-log-shift,#reviewForm .rating-note-short .work-log-shift,.weekly-activity-list .work-log-shift{margin-bottom:4px}
+
+/* Compact, explicit credit label when hours exceed the daily cap. */
+#main[data-view=daily] .credit-unit-label{color:var(--muted);font-size:.67rem;font-weight:500;white-space:nowrap}
