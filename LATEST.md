@@ -1,8 +1,8 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.17 · Web v152
+Android v1.1.18 · Web v153
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.17)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.18)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
@@ -24,3 +24,8 @@ Main page titles, profile labels and key section headings use a consistent Title
 App Lock continues to verify access when returning to the app; screenshots are allowed after authentication. Android 13+ recents preview is disabled while App Lock is active.
 
 Record History shows the original first-save timestamp on newly recorded days; legacy records display Not available rather than an inferred time. Edits and restores preserve the recorded timestamp.
+
+Daily Log times appear once beside their associated shift and accomplishment. Separate collapsible notes retain visible shift/time headings; long work-log lists use compact pagination. Photos, Edit and Delete/Void share a single aligned action row.
+
+Supervisor Review uses one compact Work Log Ratings heading; redundant Evaluation Details heading is removed when work logs are available.
+The overall evaluation form and save actions now share one card. The review notice opens through a contextual information button instead of occupying a full text block.

@@ -115,13 +115,11 @@ input,select,textarea{padding:10px 12px;border-radius:11px;min-height:44px}
   #main[data-view=daily] tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 9px;padding:12px 0;border-bottom:1px solid var(--line)}
   #main[data-view=daily] tr:last-child{border-bottom:0}
   #main[data-view=daily] td{display:block;padding:0!important;border:0;min-width:0!important;white-space:normal;font-size:.84rem}
-  #main[data-view=daily] td:nth-child(1){grid-column:1;grid-row:1;align-self:center}
-  #main[data-view=daily] td:nth-child(1) br{display:none}
-  #main[data-view=daily] td:nth-child(1) .badge{display:inline-block;margin-left:6px}
-  #main[data-view=daily] td:nth-child(3){grid-column:2;grid-row:1;text-align:right}
-  #main[data-view=daily] td:nth-child(2){grid-column:1;grid-row:2;color:var(--muted);font-size:.78rem;align-self:center}
-  #main[data-view=daily] td:nth-child(4){grid-column:1/-1;grid-row:3;overflow-wrap:anywhere;background:var(--bg);padding:8px 9px!important;border-radius:10px}
-  #main[data-view=daily] td:nth-child(5){grid-column:2;grid-row:2;align-self:center}
+  #main[data-view=daily] td.daily-date{grid-column:1;grid-row:1;align-self:center}
+  #main[data-view=daily] td.daily-date br{display:none}
+  #main[data-view=daily] td.daily-date .badge{display:inline-block;margin-left:6px}
+  #main[data-view=daily] td.daily-credit{grid-column:2;grid-row:1;text-align:right}
+  #main[data-view=daily] td.daily-accomplishments{grid-column:1/-1;grid-row:2;overflow-wrap:anywhere;background:var(--bg);padding:8px 9px!important;border-radius:10px}
   #main[data-view=daily] .rowaction{justify-content:flex-end}
   #main[data-view=daily] .rowaction button{width:34px;height:34px}
   #main[data-view=weekly] .print-doc .table-wrap{overflow:visible}
@@ -210,7 +208,7 @@ input,select,textarea{padding:10px 12px;border-radius:11px;min-height:44px}
 .dark input,.dark select,.dark textarea{background:#292929;border-color:#363639;color:#f2f2f3}
 .dark input::placeholder,.dark textarea::placeholder{color:#a9a9af}
 .dark input:focus,.dark textarea:focus,.dark select:focus{border-color:#68adff}
-.dark .tabs,.dark .doc-meta,.dark .date-tile,.dark #main[data-view=daily] td:nth-child(4){background:#222}
+.dark .tabs,.dark .doc-meta,.dark .date-tile,.dark #main[data-view=daily] td.daily-accomplishments{background:#222}
 .dark .tab.active{background:#0a2b50;color:#7cbaff}
 .dark .banner,.dark .summarybox{background:#0b2749;color:#e8f1ff}
 .dark .bar,.dark progress::-webkit-progress-value{background:#2788ff}
@@ -1297,7 +1295,7 @@ textarea:focus{
    background:var(--panel);border:0;border-radius:22px;box-shadow:var(--shadow);
    padding:13px 14px;gap:7px 10px;margin-bottom:10px
   }
-  #main[data-view=daily] .table-wrap td:nth-child(4){background:var(--surface2);border-radius:15px;padding:9px 11px!important}
+  #main[data-view=daily] .table-wrap td.daily-accomplishments{background:var(--surface2);border-radius:15px;padding:9px 11px!important}
   #main[data-view=daily] .empty{background:var(--panel);border-radius:24px;box-shadow:var(--shadow)}
  }
  @media(max-width:350px){
@@ -1322,11 +1320,8 @@ textarea:focus{
  @container (max-width:620px){
   #main[data-view=daily] table{table-layout:fixed;width:100%}
   #main[data-view=daily] th,#main[data-view=daily] td{padding:10px 6px}
-  #main[data-view=daily] th:nth-child(1){width:19%}
-  #main[data-view=daily] th:nth-child(2){width:29%}
-  #main[data-view=daily] th:nth-child(3){width:11%}
-  #main[data-view=daily] th:nth-child(4){width:auto}
-  #main[data-view=daily] th:nth-child(5){width:84px}
+  #main[data-view=daily] th.daily-date-head{width:19%}
+  #main[data-view=daily] th.daily-credit-head{width:11%}
   #main[data-view=daily] td{white-space:normal;overflow-wrap:anywhere;min-width:0!important}
   #main[data-view=daily] .rowaction{gap:4px}
   #main[data-view=daily] .rowaction button{width:32px;height:32px;min-width:32px}
@@ -1336,11 +1331,9 @@ textarea:focus{
   #main[data-view=daily] thead{display:none}
   #main[data-view=daily] tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 9px;padding:12px 0;border-bottom:1px solid var(--line)}
   #main[data-view=daily] td{padding:0;border:0}
-  #main[data-view=daily] td:nth-child(1){grid-column:1;grid-row:1}
-  #main[data-view=daily] td:nth-child(3){grid-column:2;grid-row:1;text-align:right}
-  #main[data-view=daily] td:nth-child(2){grid-column:1;grid-row:2}
-  #main[data-view=daily] td:nth-child(4){grid-column:1/-1;grid-row:3}
-  #main[data-view=daily] td:nth-child(5){grid-column:2;grid-row:2}
+  #main[data-view=daily] td.daily-date{grid-column:1;grid-row:1}
+  #main[data-view=daily] td.daily-credit{grid-column:2;grid-row:1;text-align:right}
+  #main[data-view=daily] td.daily-accomplishments{grid-column:1/-1;grid-row:2}
  }
 }
 
@@ -1685,13 +1678,13 @@ textarea:focus{
   padding:0;background:transparent;border:0;box-shadow:none;border-radius:0
  }
  #reviewSection>.section-head{padding:4px 4px 0;margin-bottom:2px}
- #reviewForm>.formgrid{padding:16px;background:var(--panel);border-radius:24px;box-shadow:var(--shadow)}
+ #reviewForm .review-evaluation-panel>.formgrid{padding:16px;background:var(--panel);border-radius:24px;box-shadow:var(--shadow)}
  #reviewForm .review-activities{margin-top:17px}
  #reviewForm .review-activities>h3,#reviewForm .review-activities>p{padding-inline:4px}
  #reviewForm .rating-day{background:var(--panel);border-radius:23px;box-shadow:var(--shadow);padding:12px 15px}
  #reviewForm .rating-activity .rating-trigger:not(.has-rating){background:var(--surface2)}
  .rating-options>.rating-clear{grid-column:span 3;margin-top:0}
- @media(max-width:350px){#reviewForm>.formgrid{padding:13px}#reviewForm .rating-day{padding:11px 12px}}
+ @media(max-width:350px){#reviewForm .review-evaluation-panel>.formgrid{padding:13px}#reviewForm .rating-day{padding:11px 12px}}
 }
 
 /* Keep rating labels and their dropdown indicators on a single line. */
@@ -1703,7 +1696,7 @@ textarea:focus{
  #reviewForm .rating-activity .rating-trigger{padding-inline:10px;gap:5px}
  #reviewForm .rating-clear .rating-option,.rating-clear .rating-option{white-space:nowrap}
  @media(max-width:390px){
-  #reviewForm>.formgrid{grid-template-columns:minmax(0,1fr)}
+  #reviewForm .review-evaluation-panel>.formgrid{grid-template-columns:minmax(0,1fr)}
   #reviewForm .rating-activity{grid-template-columns:minmax(0,1fr) minmax(118px,max-content);gap:7px}
   #reviewForm .rating-activity .rating-trigger{font-size:.73rem;padding-inline:9px}
   #reviewForm .rating-activity .rating-trigger.has-rating{font-size:.9rem}
@@ -2774,19 +2767,17 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  #main[data-view=daily] .daily-log-meta .doc-tag{margin:0 0 0 auto;min-height:32px;flex-shrink:0}
  @media(max-width:850px){
   #main[data-view=daily] .table-wrap tr{grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:start;gap:9px 10px}
-  #main[data-view=daily] .table-wrap td:nth-child(1){display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px 6px;min-width:0}
-  #main[data-view=daily] .table-wrap td:nth-child(1) .badge{margin:0;max-width:100%;white-space:normal}
-  #main[data-view=daily] .table-wrap td:nth-child(3){min-width:0;max-width:148px}
+  #main[data-view=daily] .table-wrap td.daily-date{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px 6px;min-width:0}
+  #main[data-view=daily] .table-wrap td.daily-date .badge{margin:0;max-width:100%;white-space:normal}
+  #main[data-view=daily] .table-wrap td.daily-credit{min-width:0;max-width:148px}
   #main[data-view=daily] .daily-credit-detail{justify-content:flex-end;gap:2px 5px;font-size:.72rem}
   #main[data-view=daily] .table-wrap td.daily-accomplishments{background:transparent;border-radius:0;padding:8px 0 0!important;border-top:1px solid var(--line);min-width:0!important}
   #main[data-view=daily] .daily-accomplishments:not(.has-note) .daily-log-meta{margin-top:0}
   #main[data-view=daily] .daily-note{font-size:.83rem}
   #main[data-view=daily] .daily-log-meta .doc-tag{min-height:34px;padding:5px 10px}
-  #main[data-view=daily] .table-wrap td:nth-child(2){white-space:normal;overflow-wrap:anywhere}
-  #main[data-view=daily] .table-wrap td:nth-child(5){justify-self:end}
  }
  @media(max-width:350px){
-  #main[data-view=daily] .table-wrap td:nth-child(3){max-width:126px}
+  #main[data-view=daily] .table-wrap td.daily-credit{max-width:126px}
   #main[data-view=daily] .daily-credit-detail{font-size:.68rem}
  }
 }
@@ -3608,11 +3599,11 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 /* Supervisor review actions stay accessible as long activity lists scroll. */
 #main[data-view=weekly][data-review-mode=true] #reviewSection{overflow:visible}
 #reviewForm{overflow:visible;min-width:0}
-#reviewForm>.review-save-panel{position:static;margin:10px 0 0;padding:7px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-#reviewForm>.review-save-panel .form-actions{margin:0;padding:0;border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:7px}
-#reviewForm>.review-save-panel .form-actions .btn{width:100%;min-width:0;min-height:40px;padding:7px 9px;font-size:.82rem;line-height:1.2}
-#reviewForm>.review-save-panel #reviewError:not(:empty){margin:6px 3px 2px;font-size:.73rem;line-height:1.35}
-#reviewForm>.formgrid{border-radius:17px;padding:12px;gap:10px;margin-top:12px}
+#reviewForm .review-save-panel{position:static;margin:10px 0 0;padding:7px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+#reviewForm .review-save-panel .form-actions{margin:0;padding:0;border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:7px}
+#reviewForm .review-save-panel .form-actions .btn{width:100%;min-width:0;min-height:40px;padding:7px 9px;font-size:.82rem;line-height:1.2}
+#reviewForm .review-save-panel #reviewError:not(:empty){margin:6px 3px 2px;font-size:.73rem;line-height:1.35}
+#reviewForm .review-evaluation-panel>.formgrid{border-radius:17px;padding:12px;gap:10px;margin-top:12px}
 #reviewForm .field{gap:4px;font-size:.82rem}
 #reviewForm textarea[name=remarks]{min-height:60px;height:66px;font-size:.82rem;line-height:1.45;border-radius:13px}
 #reviewForm .rating-day{border-radius:16px;padding:10px 12px}
@@ -3620,13 +3611,13 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 #reviewForm .review-record-note{display:flex;align-items:flex-start;gap:6px;margin:10px 3px;font-size:.68rem;line-height:1.4}
 #reviewForm .review-record-note svg{width:14px;height:14px;flex:none;color:var(--muted);margin-top:1px}
 
-@media(max-width:350px){#reviewForm>.review-save-panel .form-actions .btn{font-size:.76rem}}
-@media print{#reviewForm>.review-save-panel{display:none!important}}
+@media(max-width:350px){#reviewForm .review-save-panel .form-actions .btn{font-size:.76rem}}
+@media print{#reviewForm .review-save-panel{display:none!important}}
 
 .work-log-shift{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;margin:0 0 4px;line-height:1.3;color:var(--blue);font-size:.7rem;min-width:0}
 .work-log-shift strong{font-size:.7rem;font-weight:720;color:var(--blue)}
 .work-log-shift small{font-size:.65rem;font-weight:500;color:var(--muted);white-space:normal}
-.work-log-notes{display:grid;gap:8px}
+.work-log-notes{display:grid;gap:0}
 .work-log-notes .daily-shift-note{min-width:0;padding:10px 0;border:0;overflow:visible}
 .work-log-notes .daily-shift-note + .daily-shift-note{border-top:1px solid var(--line)}
 .work-log-notes .daily-shift-note:first-child{padding-top:4px}
@@ -3638,3 +3629,39 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 #main[data-view=daily] .credit-unit-label{color:var(--muted);font-size:.67rem;font-weight:500;white-space:nowrap}
 
 #passwordBackupError{font-size:.78rem;color:var(--muted);min-height:1em;overflow-wrap:anywhere}
+
+/* Daily log: each shift owns its time and note; one aligned action row. */
+@media screen{
+ #main[data-view=daily] .daily-log-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:9px;border-top:1px solid var(--line)}
+ #main[data-view=daily] .daily-log-meta>small{white-space:nowrap;font-size:.71rem}
+ #main[data-view=daily] .daily-action-row{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-left:auto;min-width:0;max-width:100%;flex-wrap:nowrap}
+ #main[data-view=daily] .daily-action-row .doc-tag{margin:0;min-height:36px;padding:5px 9px;gap:5px;font-size:.74rem}
+ #main[data-view=daily] .daily-action-row .rowaction{display:flex;align-items:center;gap:6px;flex:none}
+ #main[data-view=daily] .daily-action-row .rowaction button{width:36px;height:36px;min-width:36px;min-height:36px}
+ #main[data-view=daily] .daily-shift-note .work-log-shift{display:flex;align-items:baseline;gap:3px 8px;margin:0 0 5px}
+ #main[data-view=daily] .daily-shift-note .work-log-shift strong{font-size:.75rem}
+ #main[data-view=daily] .daily-shift-note .work-log-shift small{font-size:.72rem;overflow-wrap:anywhere}
+ #main[data-view=daily] .daily-shift-note .daily-note-disclosure{margin:0}
+ #main[data-view=daily] .daily-date-head{width:18%}
+ #main[data-view=daily] .daily-credit-head{width:16%}
+ @media(max-width:350px){
+  #main[data-view=daily] .daily-action-row{gap:5px}
+  #main[data-view=daily] .daily-action-row .doc-tag{padding:5px 7px;font-size:.69rem}
+  #main[data-view=daily] .daily-action-row .rowaction{gap:4px}
+  #main[data-view=daily] .daily-action-row .rowaction button{width:32px;height:32px;min-width:32px;min-height:32px}
+ }
+}
+
+#reviewForm .review-activities{margin:0}
+#reviewForm .review-activities>.section-head{margin:0 0 10px;padding:0 3px}
+#reviewForm .review-activities>.section-head h2{font-size:1rem;line-height:1.3}
+#reviewForm .review-activities>.section-head p{font-size:.76rem;line-height:1.4;margin-top:3px}
+
+@media screen{
+ #reviewForm .review-evaluation-panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;margin-top:12px;padding:13px;box-shadow:var(--shadow);min-width:0}
+ #reviewForm .review-evaluation-panel>.formgrid{background:transparent;box-shadow:none;border:0;border-radius:0;margin:0;padding:0;gap:10px}
+ #reviewForm .review-evaluation-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:25px}
+ #reviewForm .review-evaluation-head .context-help-inline{margin:0;flex:none}
+ #reviewForm .review-evaluation-panel .review-save-panel{border:0;border-top:1px solid var(--line);border-radius:0;margin:12px 0 0;padding:11px 0 0;background:transparent}
+ @media(max-width:350px){#reviewForm .review-evaluation-panel{padding:10px}}
+}
