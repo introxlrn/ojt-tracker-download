@@ -43,7 +43,13 @@ This public repository contains the downloadable APK and web edition, not the co
 
 The Android installer is signed for verification by your device.
 
-## Web edition (v132)
+## Web edition (v133)
+
+- Ordinary date-range and reporting-week selections use a consistent rounded, keyboard-accessible app dialog instead of square system select popups. Portfolio selection retains the original form value.
+
+- New weekly reviews rate each actual saved work log once rather than splitting notes at line breaks. Previously scored/signed line-based reports are preserved. New work-log rating backups require a compatible updated version; old backups still restore.
+
+- Attendance and Weekly Reports use compact contextual Export/Print headers, without duplicating navigation in Profile.
 
 - Notification glyphs now match the Profile outline style, with circular padding and distinct completed, attendance, checklist, review and setup imagery.
 
