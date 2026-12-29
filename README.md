@@ -43,8 +43,9 @@ This public repository contains the downloadable APK and web edition, not the co
 
 The Android installer is signed for verification by your device.
 
-## Web edition (v127)
+## Web edition (v128)
 
+- Contextual help uses independent action positions instead of interrupting titles, status labels or field text.
 - Removed redundant information icons from obvious screens. Useful calculation, calendar and backup guidance remains. The Today control shows the current Philippine day number, grouped with calendar information at left; the view switch stays right-aligned.
 - Account details has one expandable incomplete-setup note, direct field editing, and Done / Continue setup later navigation.
 - Landing page previews actual app screens in light and dark themes; no invented attendance figures.

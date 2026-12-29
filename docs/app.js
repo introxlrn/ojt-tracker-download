@@ -330,35 +330,34 @@ function positionInfoControls(root){
  if(!root?.querySelectorAll||typeof document==='undefined')return;
  for(const source of [...root.querySelectorAll('template.context-help-source')]){
   if(source.closest('.context-help-inline'))continue;
-  const key=source.dataset.infoKey,title=source.dataset.infoTitle,within=source.parentElement;
+  const key=source.dataset.infoKey,title=source.dataset.infoTitle;
   const page=source.closest('#main')||root,dialog=source.closest('#dialogContent');
   const group=(label)=>[...page.querySelectorAll('.profile-group-label')].find(x=>x.textContent.trim()===label);
-  let host=null;
+  let host=null,placement='end';
   switch(key){
-   case 'daily-hours':host=source.closest('.card')?.querySelector('.section-head h2');break;
-   case 'calendar-source':host=source.closest('.calendar-panel')?.querySelector('.calendar-today-group');break;
-   case 'planner-estimate':host=source.closest('.planner-result')?.querySelector('.planner-status-top > div > small');break;
-   case 'completion-estimate':host=source.closest('.completion-card')?.querySelector('.completion-label');break;
-   case 'weekly-cap':host=page.querySelector('.report-preview-guide strong');break;
-   case 'reminders':host=group('In-app reminders');break;
-   case 'phone-reminders':host=group('Phone reminders')||group('Device reminders');break;
-   case 'backup-safety':host=page.querySelector('#backupSection .row-body strong');break;
-   case 'drive-backup-privacy':host=source.closest('.drive-panel')?.querySelector('.drive-copy strong');break;
-   default:host=dialog?.querySelector('.dialog-head h2')||page.querySelector('.heading h1');break;
+   case 'daily-hours':host=source.closest('.card')?.querySelector('.section-head');placement='actions';break;
+   case 'calendar-source':host=source.closest('.calendar-panel')?.querySelector('.calendar-today-group');placement='start';break;
+   case 'planner-estimate':host=dialog?.querySelector('.planner-help-slot');break;
+   case 'completion-estimate':host=source.closest('.completion-card')?.querySelector('.completion-heading');break;
+   case 'weekly-cap':host=page.querySelector('.report-preview-guide');placement='actions';break;
+   case 'reminders':host=group('In-app reminders');placement='group';break;
+   case 'phone-reminders':host=group('Phone reminders')||group('Device reminders');placement='group';break;
+   case 'backup-safety':host=page.querySelector('.backup-status-card');break;
+   case 'drive-backup-privacy':host=source.closest('.drive-panel')?.querySelector('.drive-head');placement='drive';break;
+   default:host=dialog?.querySelector('.dialog-head');placement='actions';break;
   }
-  // Fallback is a relevant nearby title, never a new full-width row or a nested interactive element.
-  if(!host)host=dialog?.querySelector('.dialog-head h2')||within?.querySelector('h1,h2,h3,.profile-group-label,.row-body strong')||page.querySelector('.heading h1,.section-head h2,.profile-group-label')||document.getElementById('profilePageTitle');
+  // Information belongs in a dedicated action place, not inside a title or label.
   if(!host||host.closest('button,a,label'))continue;
   const slot=document.createElement('span');slot.className='context-help-inline no-print';
-  const button=document.createElement('button');button.type='button';button.className='context-help-trigger'+(key==='weekly-cap'?' contextual-cap':'');button.setAttribute('aria-label',title);button.setAttribute('title',title);button.setAttribute('aria-haspopup','dialog');button.innerHTML=ico('info')+(key==='weekly-cap'?'<span>8h cap</span>':'');
+  const button=document.createElement('button');button.type='button';button.className='context-help-trigger';button.setAttribute('aria-label',title);button.setAttribute('title',title);button.setAttribute('aria-haspopup','dialog');button.innerHTML=ico('info');
   slot.append(button,source);
-  // Keep the information control attached to the final title word, so a narrow
-  // heading can wrap naturally without leaving an orphaned icon on its own line.
-  const last=host.lastChild,match=last?.nodeType===3&&last.textContent.match(/^(.*?)(\S+)\s*$/s);
-  if(match&&key!=='weekly-cap'&&key!=='calendar-source'){
-   last.textContent=match[1];const tail=document.createElement('span');tail.className='context-help-tail';tail.append(document.createTextNode(match[2]),slot);host.append(tail)
-  }else if(key==='calendar-source')host.prepend(slot);else host.append(slot);
-  host.classList.add('context-help-host');
+  if(placement==='start')host.prepend(slot);
+  else if(placement==='actions'){
+   const action=[...host.children].find(e=>e.matches('button,a'));
+   if(action){const actions=document.createElement('span');actions.className='context-help-actions';host.insertBefore(actions,action);actions.append(slot,action)}
+   else host.append(slot)
+  }else host.append(slot);
+  host.classList.add('context-help-host','context-help-placement-'+placement);
  }
 }
 function closeContextHelp(){const d=by('contextHelpDialog');if(d?.open){d.close();return true}return false}
@@ -458,14 +457,14 @@ function targetPlan(deadline,asOf=today(),profile=state.profile,records=entries(
 }
 function openTargetPlan(){
  const p=projectedCompletion(),first=state.profile.start>today()?state.profile.start:add(today(),1),last=add(first,366),date=p.status==='estimate'&&p.date<=last?p.date:first;
- showDialog('<div class="dialog-head"><div><h2>Target finish date</h2><small>Explore dates. Estimates update automatically.</small></div><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><form id="targetPlanForm">'+inputfield('deadline','Finish by','date',date,'required min="'+first+'" max="'+last+'"')+'<div id="targetPlanResult" class="planner-result" aria-live="polite"></div></form>');
+ showDialog('<div class="dialog-head"><div><h2>Target finish date</h2><small>Explore dates. Estimates update automatically.</small></div><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><form id="targetPlanForm">'+'<div class="field planner-deadline-field"><div class="planner-field-head"><label for="targetDeadline">Finish by</label><span class="planner-help-slot"></span></div><input id="targetDeadline" name="deadline" type="date" value="'+safe(date)+'" required min="'+first+'" max="'+last+'"></div>'+'<div id="targetPlanResult" class="planner-result" aria-live="polite"></div></form>');
  const f=by('targetPlanForm');let lastValue=null;
  const update=()=>{const value=f.elements.deadline.value;if(value===lastValue)return;lastValue=value;showTargetPlan(f)};
  f.elements.deadline.addEventListener('input',update);f.elements.deadline.addEventListener('change',update);update();
 }
 function plannerTone(p){if(!p.shortfall)return 'good';const gap=Math.max(0,p.remaining-p.days*DAILY_CREDIT_CAP);return gap>DAILY_CREDIT_CAP&&gap>=p.remaining*.1?'critical':'warn'}
 function showTargetPlan(f){
- const p=targetPlan(String(new FormData(f).get('deadline')||'')),el=by('targetPlanResult');
+ const p=targetPlan(String(new FormData(f).get('deadline')||'')),el=by('targetPlanResult');f.querySelector('.planner-help-slot .context-help-inline')?.remove();
  if(p.status!=='estimate'){const msg=p.status==='complete'?'486-hour target reached.':p.status==='setup'?'Set your approved start and working schedule first.':p.status==='invalid'?'Choose a date from '+dateLabel(p.first)+' within one year.':'No scheduled workdays before the deadline. Choose a later date.';el.innerHTML='<div class="planner-empty">'+ico('info')+'<span>'+safe(msg)+'</span></div>';return}
  const percent=p.shortfall?Math.min(99.9,Math.round(p.capacity/p.remaining*1000)/10):100,tone=plannerTone(p);
  const metric=(icon,label,value)=>'<div class="plan-metric"><span class="plan-metric-icon">'+ico(icon)+'</span><div><small>'+label+'</small><strong>'+hourText(value)+'</strong></div></div>';
@@ -858,7 +857,7 @@ async function exportCurrentBackup(){
  if(!native){recordBackupExport(sig,false);render();toast('Backup download requested · Check your downloads')}}catch(e){pendingBackupSignature='';toast(e?.message||'Unable to export backup')}
 }
 function backupStatusCard(){const b=backupStatus();return '<section class="card backup-status-card"><span class="r-icon tone-calendar">'+ico('shield')+'</span><div><strong>'+(!b?'No backup exported yet':b.signature===backupSignature()?(b.confirmed?'Backup up to date':'Backup download requested'):'Records changed since last export')+'</strong><small>'+(b?(b.confirmed?'Last saved ':'Last download requested ')+safe(dateLabel(eventDate(b.at)))+' · Keep a separate copy.':'Export a JSON backup to protect your internship records.')+'</small></div></section>'}
-function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 127'}catch{return 'OJT Tracker'}}
+function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 128'}catch{return 'OJT Tracker'}}
 function updateVersionCard(){const url=releaseLink(),native=canShareInstaller();return profileGroup('Version & updates','<div class="profile-row profile-static"><span class="profile-row-icon">'+ico('device')+'</span><span class="profile-row-copy"><strong>'+safe(releaseVersionLabel())+'</strong><small>'+(native?'Android app':'Web edition')+'</small></span></div>'+(native&&url?'<button type="button" class="profile-row" data-action="checkAppUpdate"><span class="profile-row-icon">'+ico('download')+'</span><span class="profile-row-copy"><strong>Check for updates</strong><small>View the latest version</small></span><span class="profile-next">'+ico('chevron')+'</span></button>':'<p class="profile-page-note">Download the Android app from Share app.</p>'))}
 function checkAppUpdate(){const url=typeof OJT_RELEASE==='object'?OJT_RELEASE.page:'';if(url&&typeof OJTNative!=='undefined'&&typeof OJTNative.openReleasePage==='function')OJTNative.openReleasePage(url)}
 

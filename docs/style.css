@@ -3147,3 +3147,33 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  .calendar-mode .calendar-today-group .context-help-trigger{width:30px;height:30px}
  .calendar-mode .calendar-view-switch{margin-inline-start:auto;flex:0 0 auto;white-space:nowrap}
 }
+
+/* Independent information controls; do not alter text or status alignment. */
+@media screen{
+ .context-help-host>.context-help-inline,.context-help-actions>.context-help-inline{margin:0;flex:0 0 auto}
+ .context-help-actions{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto;min-width:0}
+ .context-help-actions>button{margin:0!important;flex-shrink:0}
+ .context-help-actions>.context-help-inline .context-help-trigger,.context-help-host>.context-help-inline .context-help-trigger{width:28px;height:28px}
+ .dialog-head.context-help-placement-actions{display:flex}
+ .dialog-head.context-help-host>div:first-child,.dialog-head.context-help-host>h2:first-child{flex:1;min-width:0}
+ .dialog-head>.context-help-actions{align-self:flex-start}
+ .section-head.context-help-host>div:first-child,.report-preview-guide.context-help-host>div:first-child{flex:1;min-width:0}
+ .profile-group-label.context-help-placement-group{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+ .completion-heading.context-help-host .completion-copy,.backup-status-card.context-help-host>div{flex:1;min-width:0}
+ .planner-deadline-field{min-width:0}
+ .planner-field-head{display:flex;align-items:center;justify-content:space-between;min-height:29px;gap:8px}
+ .planner-field-head label{margin:0;font:inherit;min-width:0}
+ .planner-help-slot{display:flex;align-items:center;justify-content:flex-end;flex:0 0 29px;min-height:29px}
+ .planner-help-slot .context-help-trigger{width:28px;height:28px}
+ .planner-help-slot .context-help-inline{margin:0}
+ .drive-head.context-help-placement-drive>.context-help-inline{margin:0;flex:0 0 auto}
+ @media(max-width:520px){
+  .drive-head.context-help-placement-drive .drive-copy strong{grid-column:2;grid-row:1;min-width:0}
+  .drive-head.context-help-placement-drive>.context-help-inline{grid-column:3;grid-row:1;justify-self:end}
+  .report-preview-guide.context-help-host>.context-help-actions{margin-left:auto;max-width:100%}
+ }
+ @media(max-width:350px){
+  .context-help-actions{gap:4px}
+  .context-help-actions>.context-help-inline .context-help-trigger{width:25px;height:25px}
+ }
+}
