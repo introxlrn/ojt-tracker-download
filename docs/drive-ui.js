@@ -11,7 +11,7 @@ function supported(){return location.origin===HOST&&typeof OJTNative==="undefine
 function active(){return connected&&!!api&&Date.now()<expiry}
 function safeText(t){return String(t??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 function displayTime(t){return t?new Intl.DateTimeFormat("en-PH",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Manila"}).format(t):"No backup found"}
-function refresh(){const el=document.getElementById("driveBackupPanel");if(el)el.outerHTML=card()}
+function refresh(){const el=document.getElementById("driveBackupPanel");if(el){el.outerHTML=card();if(typeof positionInfoControls==="function")positionInfoControls(document.getElementById("driveBackupPanel"))}}
 function say(msg){if(typeof toast==="function")toast(msg)}
 function status(msg){error=msg;refresh()}
 function card(){

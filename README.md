@@ -1,8 +1,8 @@
 # OJT Tracker
 
-**[Download Tracker for Android](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.85)**
+**[Download Tracker for Android](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.86)**
 
-Version **1.0.85** · Android 8.0+ · 2.76 MB
+Version **1.0.86** · Android 8.0+ · 2.76 MB
 
 1. Open the download link on your Android phone.
 2. Open the downloaded APK. If prompted, allow installation from your browser or file manager, then tap Install.
@@ -11,6 +11,8 @@ Version **1.0.85** · Android 8.0+ · 2.76 MB
 If updating, export a JSON backup first. Install over the existing app; do not uninstall it. New devices start with their own blank records.
 
 ## What's new
+
+- Contextual help is now a compact heading-level icon opening a separate explanation dialog without expanding content or changing the layout. The 8h credit cap uses a compact visible indicator.
 
 - Smaller, context-placed expandable help icons across log, attendance, planner, requirements, documentation and profile. Desktop nested-profile breadcrumbs.
 
@@ -21,7 +23,7 @@ If updating, export a JSON backup first. Install over the existing app; do not u
 - Optional Google Drive backups with recovery JSON and separate viewable JPEG documentation organized by date. Drive needs internet, Google authorization and compatible Google Play services on Android. Google may restrict access until OAuth publishing and review are complete.
 - Developer credits, privacy policy and terms of service.
 
-The APK is signed with the original release certificate. SHA-256: `334fb68a8ee6e2dda6da727ab1641e79f6cea6d529d452aca38e262bc514e7e3`.
+The APK is signed with the original release certificate. SHA-256: `e6cdf339768a1249f32305e46624e65878f961ebec12e47fe05f98864d051b27`.
 
 ## Web edition
 
