@@ -3909,3 +3909,62 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  .dark .welcome-page .landing-release .landing-release-download,.dark.welcome-page .landing-release .landing-release-download{background:#205ecf;color:#fff}
  @media(max-width:350px){.welcome-page .landing-release{gap:6px;margin-top:15px}.welcome-page .landing-release .landing-release-download{padding:9px 12px;font-size:.8rem;gap:6px}.welcome-page .landing-release>small{font-size:.67rem}}
 }
+
+/* Dates, status pills and numeric credited hours share one typographic centerline. */
+@media screen{
+ #main[data-view=overview] .recent-main-line,#main[data-view=daily] tr{--record-row-size:.82rem;--record-row-line:26px}
+ #main[data-view=overview] .recent-main-line{align-items:center}
+ #main[data-view=overview] .recent-date,#main[data-view=overview] .recent-main-line .badge,
+ #main[data-view=daily] td.daily-date>strong,#main[data-view=daily] td.daily-credit>strong,#main[data-view=daily] td.daily-date>.badge{
+  font-size:var(--record-row-size);line-height:var(--record-row-line);min-height:var(--record-row-line);font-weight:670;vertical-align:middle;margin:0;white-space:nowrap
+ }
+ #main[data-view=overview] .recent-status,#main[data-view=overview] .recent-credit{display:flex;align-items:center;min-height:var(--record-row-line);line-height:var(--record-row-line)}
+ #main[data-view=overview] .recent-main-line .badge,#main[data-view=daily] td.daily-date>.badge{
+  display:inline-block;padding:0 8px;height:var(--record-row-line);border-radius:999px;box-sizing:border-box
+ }
+ #main[data-view=overview] .recent-credit .hour-unit,#main[data-view=daily] .daily-credit .hour-unit{vertical-align:baseline;line-height:1}
+ @media(max-width:850px){
+  #main[data-view=daily] .table-wrap td.daily-date,#main[data-view=daily] .table-wrap td.daily-credit{align-self:start}
+  #main[data-view=daily] .table-wrap td.daily-date{align-items:center;gap:5px 6px}
+  #main[data-view=daily] .table-wrap td.daily-date>.badge{white-space:nowrap}
+  #main[data-view=daily] td.daily-credit>strong{display:inline-block}
+ }
+ @media(max-width:370px){
+  #main[data-view=overview] .recent-main-line,#main[data-view=daily] tr{--record-row-size:.75rem;--record-row-line:24px}
+  #main[data-view=overview] .recent-main-line .badge,#main[data-view=daily] td.daily-date>.badge{padding-inline:6px}
+ }
+ @media(max-width:300px){
+  #main[data-view=overview] .recent-main-line,#main[data-view=daily] tr{--record-row-size:.71rem;--record-row-line:23px}
+  #main[data-view=overview] .recent-main-line .badge,#main[data-view=daily] td.daily-date>.badge{padding-inline:5px}
+ }
+}
+@media screen{
+ #main[data-view=daily] td.daily-credit>strong{display:inline-flex;align-items:center;justify-content:flex-end;height:var(--record-row-line);line-height:1;white-space:nowrap}
+ #main[data-view=daily] td.daily-credit>strong>.credit-unit-label{margin-inline-start:3px;line-height:1}
+ #main[data-view=daily] td.daily-credit>strong>.hour-unit{line-height:1}
+}
+
+/* In the open state, the native summary moves after the complete note/list.
+   This preserves keyboard semantics and pagination without interrupting paragraphs. */
+@media screen{
+ #main[data-view=daily] .daily-note-disclosure[open],.weekly-activity-details[open]{display:flex;flex-direction:column;min-width:0}
+ #main[data-view=daily] .daily-note-disclosure[open]>summary,.weekly-activity-details[open]>summary{order:2;margin-top:3px}
+ #main[data-view=daily] .daily-note-disclosure[open]::details-content,.weekly-activity-details[open]::details-content{order:1}
+ #main[data-view=daily] .daily-note-disclosure[open] .daily-note-preview,.weekly-activity-details[open] .weekly-activity-preview,.weekly-activity-details[open] .weekly-collapsed-shifts{display:none}
+ #main[data-view=daily] .daily-note-disclosure .daily-note-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:normal}
+ #main[data-view=daily] .daily-note-disclosure[open] .daily-note-preview{display:none}
+ #main[data-view=daily] .daily-note-complete{white-space:pre-wrap;overflow-wrap:anywhere;margin:0!important;line-height:1.45}
+ .weekly-expanded-details{margin:0;padding:0;border:0}
+ #main[data-view=daily] .daily-note-toggle,.weekly-activity-expand{gap:4px;justify-content:flex-start;width:auto;margin:0!important}
+}
+@media screen{
+ #main[data-view=daily] td.daily-date>br{display:none}
+ #main[data-view=daily] td.daily-date,#main[data-view=daily] td.daily-credit{vertical-align:top}
+ @media(min-width:851px){#main[data-view=daily] td.daily-date>.badge{margin-left:6px}}
+ @media(min-width:511px) and (max-width:850px){
+  #main[data-view=daily] th.daily-date-head{width:24%}
+  #main[data-view=daily] .table-wrap td.daily-date{flex-wrap:nowrap}
+ }
+}
+
+@media screen{.profile-toggle-row .lock-grace-label{display:inline-block;white-space:nowrap}}
