@@ -3391,3 +3391,44 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 .rating-options>.rating-clear{grid-column:1/-1;margin-top:0}
 .rating-legacy-note{font-size:.76rem;line-height:1.45;color:var(--muted);background:var(--surface2);border-radius:12px;padding:9px 11px;margin:0 0 10px}
 @media(max-width:350px){.rating-final-row{gap:6px}}
+
+/* Reporting week selector shares the same card rhythm as the report preview. */
+@media screen{
+ #main[data-view=weekly] .week-toolbar{background:var(--panel);box-shadow:var(--shadow);border:1px solid transparent;border-radius:22px;padding:13px 15px;margin:0 0 12px;gap:10px;min-width:0}
+ #main[data-view=weekly] .week-toolbar .field{min-width:0;font-size:.8rem;gap:7px}
+ #main[data-view=weekly] .week-toolbar .choice-trigger{min-height:44px;padding:10px 12px;background:var(--surface2);border-radius:16px}
+ #main[data-view=weekly] .week-toolbar>div{min-width:0}
+ @media(max-width:500px){#main[data-view=weekly] .week-toolbar{grid-template-columns:minmax(0,1fr)}}
+ @media(max-width:320px){#main[data-view=weekly] .week-toolbar{padding:12px 13px}}
+}
+
+/* Group related Drive files as compact, individually navigable rows. */
+@media screen{
+ #driveBackupPanel{gap:10px;min-width:0}
+ #driveBackupPanel .drive-head{padding-bottom:1px}
+ #driveBackupPanel .drive-meta{gap:3px;padding:10px 0 2px}
+ #driveBackupPanel .drive-toggle{background:var(--surface2);border-radius:16px;padding:9px 11px}
+ #driveBackupPanel .drive-toggle .profile-row-copy strong{font-size:.82rem}
+ #driveBackupPanel .drive-toggle .profile-row-copy small{font-size:.71rem;line-height:1.4}
+ .drive-link-group{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:var(--panel);min-width:0}
+ .drive-link-heading{font-size:.7rem;font-weight:650;color:var(--muted);padding:10px 12px 7px}
+ .drive-link-row{display:grid;grid-template-columns:30px minmax(0,1fr) 15px;align-items:center;gap:9px;padding:10px 11px;min-width:0;min-height:50px;text-decoration:none;text-align:left;color:var(--ink);position:relative}
+ .drive-link-row+.drive-link-row::before{content:"";position:absolute;left:50px;right:11px;top:0;height:1px;background:var(--line)}
+ .drive-link-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--blue-soft);color:var(--blue)}
+ .drive-link-icon svg{width:16px;height:16px}
+ .drive-link-copy{min-width:0;display:grid;gap:3px}
+ .drive-link-copy strong{font-size:.8rem;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+ .drive-link-copy small{font-size:.7rem;line-height:1.35;overflow-wrap:anywhere;color:var(--muted)}
+ .drive-link-next{color:var(--muted);display:grid;place-items:center}
+ .drive-link-next svg{width:15px;height:15px}
+ a.drive-link-row:hover{background:var(--surface2)}
+ a.drive-link-row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+ .drive-link-static{opacity:.8;grid-template-columns:30px minmax(0,1fr)}
+ .drive-disconnect{min-height:40px;margin:0;border-top:1px solid var(--line);border-radius:0;font-size:.77rem}
+ .drive-progress{display:grid;gap:7px;padding:11px 12px;border:1px solid var(--line);border-radius:15px;background:var(--surface2);min-width:0}
+ .drive-progress-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px}
+ .drive-progress-heading strong{font-size:.78rem;line-height:1.4}
+ .drive-progress small{font-size:.7rem;line-height:1.4;color:var(--muted)}
+ .drive-progress progress{width:100%;height:7px;accent-color:var(--blue);border-radius:6px;overflow:hidden}
+ @media(max-width:300px){.drive-actions{grid-template-columns:1fr}.drive-link-row{gap:7px;padding-inline:9px}}
+}
