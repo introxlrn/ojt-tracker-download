@@ -915,7 +915,7 @@ function releaseLink(){if(typeof OJT_RELEASE==='object'&&/^https:\/\//.test(OJT_
 function canShareInstaller(){return typeof OJTNative!=='undefined'&&typeof OJTNative.shareInstaller==='function'}
 function shareAppPage(){
  const native=canShareInstaller(),url=releaseLink(),qr='release-qr.svg';
- const card=url?'<div class="share-qr-card"><div class="share-qr-frame"><img src="'+qr+'" alt="Scan to '+'download OJT Time Tracker'+'"></div><strong>'+ 'Scan to install'+'</strong><small>'+'Download OJT Time Tracker v1.1.5 for Android.'+'</small></div><section class="share-link-card"><small>'+'Download link'+'</small><input id="shareLink" readonly aria-label="Share link" value="'+safe(url)+'"><div class="share-actions"><button class="btn secondary" data-action="copyAppLink">'+ico('file')+' Copy link</button><button class="btn" data-action="shareAppLink">'+ico('share')+' Share link</button></div></section>':'<div class="profile-info">'+ico('info')+'<p>Public download link and QR will be available after the final installer is published.</p></div>';
+ const card=url?'<div class="share-qr-card"><div class="share-qr-frame"><img src="'+qr+'" alt="Scan to '+'download OJT Time Tracker'+'"></div><strong>'+ 'Scan to install'+'</strong><small>'+'Download OJT Time Tracker v1.1.6 for Android.'+'</small></div><section class="share-link-card"><small>'+'Download link'+'</small><input id="shareLink" readonly aria-label="Share link" value="'+safe(url)+'"><div class="share-actions"><button class="btn secondary" data-action="copyAppLink">'+ico('file')+' Copy link</button><button class="btn" data-action="shareAppLink">'+ico('share')+' Share link</button></div></section>':'<div class="profile-info">'+ico('info')+'<p>Public download link and QR will be available after the final installer is published.</p></div>';
  return profilePage('<div class="share-intro"><img src="logo.png" alt="" width="64" height="64"><h1>Share OJT Time Tracker</h1><p>Help another intern get started. Your personal records are never included.</p></div>'+card+'<p class="profile-page-note">Moving from the original v1.0.90 app? Export a complete backup there, then restore it in this app. Keep the original until all records and photos are verified.</p>'+(native?'<section class="share-link-card"><div class="share-direct"><strong>Share installer directly</strong><small>Send the installed APK through your phone’s share menu.</small></div><button class="btn" data-action="shareInstaller">'+ico('download')+' Share APK</button></section>':''))
 }
 function appShareUrl(){return releaseLink()}
@@ -1049,7 +1049,7 @@ async function exportCurrentBackup(){
  if(!native){recordBackupExport(sig,false);render();toast('Backup download requested · Check your downloads')}}catch(e){pendingBackupSignature='';toast(e?.message||'Unable to export backup')}
 }
 function backupStatusCard(){const b=backupStatus();return '<section class="card backup-status-card"><span class="r-icon tone-calendar">'+ico('shield')+'</span><div><strong>'+(!b?'No backup exported yet':b.signature===backupSignature()?(b.confirmed?'Backup up to date':'Backup download requested'):'Records changed since last export')+'</strong><small>'+(b?(b.confirmed?'Last saved ':'Last download requested ')+safe(dateLabel(eventDate(b.at)))+' · Keep a separate copy.':'Export a JSON backup to protect your internship records.')+'</small></div></section>'}
-function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 140'}catch{return 'OJT Time Tracker'}}
+function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 141'}catch{return 'OJT Time Tracker'}}
 function updateVersionCard(){const url=releaseLink(),native=canShareInstaller();return profileGroup('Version & updates','<div class="profile-row profile-static"><span class="profile-row-icon">'+ico('device')+'</span><span class="profile-row-copy"><strong>'+safe(releaseVersionLabel())+'</strong><small>'+(native?'Android app':'Web edition')+'</small></span></div>'+(native&&url?'<button type="button" class="profile-row" data-action="checkAppUpdate"><span class="profile-row-icon">'+ico('download')+'</span><span class="profile-row-copy"><strong>Check for updates</strong><small>View the latest version</small></span><span class="profile-next">'+ico('chevron')+'</span></button>':'<p class="profile-page-note">Download the Android app from Share app.</p>'))}
 function checkAppUpdate(){const url=typeof OJT_RELEASE==='object'?OJT_RELEASE.page:'';if(url&&typeof OJTNative!=='undefined'&&typeof OJTNative.openReleasePage==='function')OJTNative.openReleasePage(url)}
 
@@ -1365,7 +1365,9 @@ function refreshCalc(){
 }
 
 function dl(name,body,type){const url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
-function csv(es){let headers=['Date','Status','AM in','AM out','PM in','PM out','Credited hours','Actual hours','Above daily cap','Scheduled hours','Undertime','Accomplishments'];let quote=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';return '\ufeff'+[headers,...es.map(e=>[e.date,e.status,slotTimes(e,'am',0),slotTimes(e,'am',1),slotTimes(e,'pm',0),slotTimes(e,'pm',1),calculate(e).minutes/60,actualHours(e)/60,excessHours(e)/60,e.scheduled,underrun(e)/60,e.notes])].map(row=>row.map(quote).join(',')).join('\r\n')}
+// Treat untrusted spreadsheet text as literal after leading control/space characters.
+function csvSafeText(value){const text=String(value??'');return /^[\s\u0000-\u001F\uFEFF]*[=+\-@＝＋－＠]/u.test(text)||/^[\t\r\n]/.test(text)?"'"+text:text}
+function csv(es){let headers=['Date','Status','AM in','AM out','PM in','PM out','Credited hours','Actual hours','Above daily cap','Scheduled hours','Undertime','Accomplishments'];let quote=v=>'"'+csvSafeText(v).replace(/"/g,'""')+'"';return '\ufeff'+[headers,...es.map(e=>[e.date,e.status,slotTimes(e,'am',0),slotTimes(e,'am',1),slotTimes(e,'pm',0),slotTimes(e,'pm',1),calculate(e).minutes/60,actualHours(e)/60,excessHours(e)/60,e.scheduled,underrun(e)/60,e.notes])].map(row=>row.map(quote).join(',')).join('\r\n')}
 // Small offline OOXML writer. User text uses inline strings, never formula cells.
 // ZIP uses the uncompressed method to avoid network dependencies or runtime libraries.
 const XLSX_MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
@@ -1454,7 +1456,16 @@ function validBackupRating(v,optional=true){
 }
 function validScheduledHours(v){return typeof v==='string'&&(v===''||(v.trim()!==''&&Number.isFinite(+v)&&+v>=0&&+v<=24))}
 function validReflection(l){return !!l&&typeof l==='object'&&['learned','conclusion'].every(k=>l[k]===undefined||typeof l[k]==='string'&&l[k].length<=4000)}
+// Reject prototype-related properties in imported records and pathological nesting.
+function safeBackupStructure(value){
+ const todo=[[value,0]];let objects=0;
+ while(todo.length){const [node,depth]=todo.pop();if(!node||typeof node!=='object')continue;if(++objects>100000||depth>100)return false;
+  for(const key of Object.keys(node)){if(key==='__proto__'||key==='constructor'||key==='prototype')return false;const next=node[key];if(next&&typeof next==='object')todo.push([next,depth+1]);}
+ }
+ return true;
+}
 function validateBackup(d){
+ if(!safeBackupStructure(d))return false;
  if(d?.checkDetails!==undefined&&!validCheckDetails(d.checkDetails,d.checks||{}))return false;
  if(d?.documentation!==undefined&&!validDocumentation(d.documentation))return false;
  if(d?.profile?.weeklySchedule!==undefined&&!isValidWeekSchedule(d.profile.weeklySchedule))return false;
