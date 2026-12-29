@@ -1,0 +1,6 @@
+# The docs folder serves the actual web application, not documentation.
+docs/*.html linguist-documentation=false linguist-generated=false
+docs/*.css linguist-documentation=false linguist-generated=false
+docs/*.js linguist-documentation=false linguist-generated=false
+# Generated QR asset is not application source.
+docs/release-qr.svg linguist-generated=true

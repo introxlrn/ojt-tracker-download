@@ -10,6 +10,14 @@ Version **1.0.90** · Android 8.0+ · 2.78 MB
 
 If updating, export a JSON backup first. Install over the existing app; do not uninstall it. New devices start with their own blank records.
 
+## Technology stack
+
+- **Web:** HTML5, CSS3 and vanilla JavaScript.
+- **Android:** Java with Android WebView; the native project source is maintained privately.
+- **Storage:** LocalStorage and IndexedDB for offline records and attachments; optional Google Drive backup.
+
+This public repository contains the downloadable APK and web edition, not the complete native Android project.
+
 ## What's new
 
 - Genuine formatted offline Excel (.xlsx) export with editable monthly attendance and daily records, calculated totals, A4 settings and optional raw CSV.
@@ -33,11 +41,12 @@ If updating, export a JSON backup first. Install over the existing app; do not u
 - Optional Google Drive backups with recovery JSON and separate viewable JPEG documentation organized by date. Drive needs internet, Google authorization and compatible Google Play services on Android. Google may restrict access until OAuth publishing and review are complete.
 - Developer credits, privacy policy and terms of service.
 
-The APK is signed with the original release certificate. SHA-256: `690b4931c7b4177dd55501ed8aeefe3e45ce1ba9aa979d2bea66755091b7d5d5`.
+The APK is signed with the original release certificate. APK file SHA-256 (download integrity): `690b4931c7b4177dd55501ed8aeefe3e45ce1ba9aa979d2bea66755091b7d5d5`.
 
 ## Web edition (v124)
 
-- A brief animated original dotless OJT logo on a fresh workspace opening; reduced-motion preferences skip it.
+- A brief animated original blue dotless OJT logo on a white opening screen; reduced-motion preferences skip it.
+- Clean sidebar chevron without a redundant logo.
 - Unboxed settings icons and subtle row press feedback.
 - Complete offline-readable Terms & Conditions and Privacy Policy inside Profile.
 - Compact single-line Drive controls, with Restore on the left and Back up now as the larger primary action.
