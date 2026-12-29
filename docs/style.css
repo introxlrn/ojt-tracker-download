@@ -956,8 +956,8 @@ textarea:focus{
 @media print{.screen-only{display:none!important}.print-only{display:inline!important}.sign.print-only{display:grid!important}}
 
 /* Weekly analytics: actual morning/afternoon hours, not promotional metrics. */
-.week-chart-card{background:#fff;color:#152033;border:1px solid #e1e6ed;--chart-am:#12a99b;--chart-pm:#8464dc;--chart-muted:#576579;--chart-empty:#dbe2ec;min-width:0}
-.dark .card.week-chart-card{background:#171717;border-color:#303030;box-shadow:none;--chart-am:#62d6c6;--chart-pm:#a69aff;--chart-empty:#3c3c3e;--chart-muted:#b6b6ba}
+.week-chart-card{background:#fff;color:#152033;border:1px solid #e1e6ed;--chart-am:#245fd3;--chart-pm:#91bffc;--chart-muted:#576579;--chart-empty:#dbe2ec;min-width:0}
+.dark .card.week-chart-card{background:#171717;border-color:#303030;box-shadow:none;--chart-am:#4e88fa;--chart-pm:#aed5ff;--chart-empty:#3c3c3e;--chart-muted:#b6b6ba}
 .week-chart-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .week-chart-top>div{min-width:0;display:grid;gap:4px;align-items:start}
 .week-chart-kicker{font-size:.75rem;letter-spacing:.06em;color:var(--chart-muted);font-weight:650}
@@ -4026,4 +4026,29 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  .journal-note-disclosure .work-log-note[open]::details-content{order:1}
  .journal-note-disclosure .work-log-note[open] .work-log-note-preview{display:none}
  .attendance-notes .journal-note-disclosure .work-log-note .work-log-note-full{padding:0;border:0;margin:0!important;white-space:pre-wrap;overflow-wrap:anywhere}
+}
+
+/* Local encrypted backup: masked by default, with a clear independent eye control. */
+@media screen{
+ .backup-password-intro,.backup-password-help{font-size:.79rem;line-height:1.48;margin:8px 0 12px}
+ #passwordBackupForm .backup-password-field{margin:0 0 11px;gap:6px}
+ .backup-password-input{position:relative;min-width:0}
+ .backup-password-input input{width:100%;min-height:44px;padding-inline-end:50px;font-size:.92rem}
+ .backup-password-toggle{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;padding:0;border-radius:12px;background:transparent;color:var(--muted)}
+ .backup-password-toggle[aria-pressed=true]{color:var(--blue)}
+ .backup-password-toggle svg{width:21px;height:21px}
+ .backup-password-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+ #passwordBackupForm .backup-password-help{margin:4px 0 0}
+}
+
+@media screen{
+ .backup-password-rules{padding:11px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);margin:3px 0 10px}
+ .backup-password-rules>strong{display:block;font-size:.79rem;font-weight:690;margin-bottom:7px}
+ .backup-password-rules ul{display:grid;gap:6px;list-style:none;padding:0;margin:0}
+ .backup-password-rules li{display:flex;align-items:center;gap:7px;font-size:.75rem;line-height:1.3;color:var(--muted);min-width:0}
+ .password-rule-dot{width:18px;height:18px;flex:0 0 18px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:transparent;background:var(--panel)}
+ .password-rule-dot svg{width:12px;height:12px}
+ .backup-password-rules li[data-met=true]{color:var(--green)}
+ .backup-password-rules li[data-met=true] .password-rule-dot{color:var(--green);border-color:var(--green);background:var(--green-soft)}
+ #passwordBackupForm [type=submit]:disabled{opacity:.53;cursor:default}
 }

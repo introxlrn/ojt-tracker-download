@@ -1,11 +1,15 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.31 · Web v166
+Android v1.1.32 · Web v167
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.31)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.32)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
+
+Weekly chart uses contrasting blue session shades and matching legend colors.
+
+Encrypted backup password fields now start masked and provide independent show/hide eyes; the backup-file and password-retention wording is clearer. New backups show a live requirements and confirmation checklist; older backup passwords still unlock.
 
 Photo Documentation and Photo Preview have one top-left Back control; caption editing keeps Cancel and Save.
 
