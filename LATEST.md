@@ -1,11 +1,13 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.22 · Web v157
+Android v1.1.23 · Web v158
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.22)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.23)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
+
+App Lock allows a five-minute grace period upon returning from the background. Turning the screen off, restarting the app, or expiration requires device authentication.
 
 Native App Lock now uses the original logo, matching Inter typography, responsive padding, a rounded blue Unlock button, and a brief logo transition after successful device authentication. The blank lock screen may be captured on supported Android devices after it is rendered; underlying records stay hidden while locked. The Unlock button has a rounded blue gradient. A transient screenshot overlay no longer triggers reauthentication unless Android actually backgrounds the app. Session labels use Morning, Afternoon and Both Sessions, with exact time ranges preserved. Removed the external Internship Guide document shortcut; its attribution remains. Check for Updates opens the official download landing page. The Android release bridge rejects unapproved external URLs.
 
