@@ -362,14 +362,14 @@ function openContextHelp(trigger){
  let d=by('contextHelpDialog');
  if(!d){
   d=document.createElement('dialog');d.id='contextHelpDialog';d.className='context-help-dialog no-print';d.setAttribute('aria-labelledby','contextHelpTitle');
-  d.innerHTML='<div class="context-help-card"><div class="context-help-head"><span class="context-help-modal-icon">'+ico('info')+'</span><h2 id="contextHelpTitle"></h2></div><div class="context-help-text"></div><button type="button" class="btn context-help-done">Got it</button></div>';
+  d.innerHTML='<div class="context-help-card"><div class="context-help-head"><span class="context-help-modal-icon">'+ico('info')+'</span><h2 id="contextHelpTitle"></h2><button type="button" class="context-help-close" aria-label="Close help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="context-help-text"></div></div>';
   document.body.append(d);
-  d.addEventListener('click',e=>{if(e.target.closest('.context-help-done')){d.close();return}if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+  d.addEventListener('click',e=>{if(e.target.closest('.context-help-close')){d.close();return}if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
   d.addEventListener('close',()=>{const last=contextHelpReturn;contextHelpReturn=null;if(last?.isConnected)last.focus({preventScroll:true})});
  }
  contextHelpReturn=trigger;d.querySelector('#contextHelpTitle').textContent=source.dataset.infoTitle;
  d.querySelector('.context-help-text').replaceChildren(source.content.cloneNode(true));
- if(!d.open)d.showModal();d.querySelector('.context-help-done').focus({preventScroll:true});
+ if(!d.open)d.showModal();d.querySelector('.context-help-close').focus({preventScroll:true});
 }
 function startBanner(){if(!profileReady())return '<div class="banner">'+ico('info')+'<div><strong>Complete your internship profile</strong><br><span class="muted">Add confirmed details in Profile → Account details before logging hours.</span></div><button data-action="quickSetup">Set up</button></div>';if(state.profile.start>today())return '<div class="banner upcoming-ojt">'+ico('calendar')+'<div><strong>OJT has not started</strong><br><span class="muted">Your approved first day is '+safe(dateLabel(state.profile.start))+'. Actual attendance starts on that date.</span></div></div>';return ''}
 function weekHours(weekStart=monday(today()),es=entries()){
@@ -852,7 +852,7 @@ async function exportCurrentBackup(){
  if(!native){recordBackupExport(sig,false);render();toast('Backup download requested · Check your downloads')}}catch(e){pendingBackupSignature='';toast(e?.message||'Unable to export backup')}
 }
 function backupStatusCard(){const b=backupStatus();return '<section class="card backup-status-card"><span class="r-icon tone-calendar">'+ico('shield')+'</span><div><strong>'+(!b?'No backup exported yet':b.signature===backupSignature()?(b.confirmed?'Backup up to date':'Backup download requested'):'Records changed since last export')+'</strong><small>'+(b?(b.confirmed?'Last saved ':'Last download requested ')+safe(dateLabel(eventDate(b.at)))+' · Keep a separate copy.':'Export a JSON backup to protect your internship records.')+'</small></div></section>'}
-function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 116'}catch{return 'OJT Tracker'}}
+function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 117'}catch{return 'OJT Tracker'}}
 function updateVersionCard(){const url=releaseLink(),native=canShareInstaller();return profileGroup('Version & updates','<div class="profile-row profile-static"><span class="profile-row-icon">'+ico('device')+'</span><span class="profile-row-copy"><strong>'+safe(releaseVersionLabel())+'</strong><small>'+(native?'Android app':'Web edition')+'</small></span></div>'+(native&&url?'<button type="button" class="profile-row" data-action="checkAppUpdate"><span class="profile-row-icon">'+ico('download')+'</span><span class="profile-row-copy"><strong>Check for updates</strong><small>View the latest version</small></span><span class="profile-next">'+ico('chevron')+'</span></button>':'<p class="profile-page-note">Download the Android app from Share app.</p>'))}
 function checkAppUpdate(){const url=typeof OJT_RELEASE==='object'?OJT_RELEASE.page:'';if(url&&typeof OJTNative!=='undefined'&&typeof OJTNative.openReleasePage==='function')OJTNative.openReleasePage(url)}
 

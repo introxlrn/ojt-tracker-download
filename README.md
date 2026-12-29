@@ -1,8 +1,8 @@
 # OJT Tracker
 
-**[Download Tracker for Android](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.88)**
+**[Download Tracker for Android](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.89)**
 
-Version **1.0.88** · Android 8.0+ · 2.76 MB
+Version **1.0.89** · Android 8.0+ · 2.76 MB
 
 1. Open the download link on your Android phone.
 2. Open the downloaded APK. If prompted, allow installation from your browser or file manager, then tap Install.
@@ -13,7 +13,7 @@ If updating, export a JSON backup first. Install over the existing app; do not u
 ## What's new
 
 - Refreshed compact Settings icons using [Lucide](https://lucide.dev), with matching stroke, padding and accessible row labels. Icons are embedded locally; the upstream license is included in app.js.
-- Smaller single-action help dialogs and graded planner warnings (small gaps remain yellow; only critical gaps are red).
+- Compact help dialogs with one upper-right close icon and graded planner warnings (small gaps remain yellow; only critical gaps are red).
 
 - Optional Drive backup now creates readable dated Accomplishments PDF snapshots from saved notes and actual/credited hours. Repeated unchanged reports are reused; JSON remains the restore format.
 - Mobile swipeable summary and photo cards, consistent blue active navigation and clearly clickable document rows, and red/yellow/green schedule feasibility indicators.
@@ -29,7 +29,7 @@ If updating, export a JSON backup first. Install over the existing app; do not u
 - Optional Google Drive backups with recovery JSON and separate viewable JPEG documentation organized by date. Drive needs internet, Google authorization and compatible Google Play services on Android. Google may restrict access until OAuth publishing and review are complete.
 - Developer credits, privacy policy and terms of service.
 
-The APK is signed with the original release certificate. SHA-256: `bd1d61b9438c78288aa752a7efb3efcb2a70877661f6ffae52dec8c6dd76e324`.
+The APK is signed with the original release certificate. SHA-256: `8d34741cd99c8892d31f26e2ea13babe4eb820cc1bff50272d2a63348f4d8bfb`.
 
 ## Web edition
 
