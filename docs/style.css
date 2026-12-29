@@ -3444,3 +3444,24 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  #entryForm .live-hours,#entryForm .live-hours .summarybox{min-width:0;max-width:100%}
  #entryForm .live-hours #calcDetail{white-space:normal;overflow-wrap:anywhere;line-height:1.3}
 }
+
+@media screen{
+ #entryForm .journal-ai{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:9px;min-width:0}
+ .journal-ai-heading{display:flex;align-items:center;gap:9px;min-width:0}
+ .journal-ai-icon{width:32px;height:32px;flex:0 0 32px;background:var(--blue-soft);color:var(--blue);border-radius:11px;display:grid;place-items:center}
+ .journal-ai-icon svg{width:17px;height:17px}
+ .journal-ai-heading div{display:grid;gap:3px;min-width:0}
+ .journal-ai-heading strong{font-size:.84rem;font-weight:700}
+ .journal-ai small,.journal-ai p,.journal-ai-status{font-size:.73rem;line-height:1.45;color:var(--muted);overflow-wrap:anywhere;font-weight:500}
+ .journal-ai .btn{font-size:.76rem;min-height:44px;white-space:normal}
+ .journal-ai-status:empty{display:none}
+ .journal-ai[aria-busy=true] .journal-ai-status{color:var(--blue)}
+ .journal-ai-preview{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+ .journal-ai [hidden]{display:none!important}
+ .journal-ai-review{display:grid;gap:4px}
+ [data-journal-ai-content]{display:grid;gap:8px}
+ [data-journal-ai-content]>div{background:var(--panel);border-radius:12px;padding:9px;min-width:0}
+ [data-journal-ai-content] strong{font-size:.75rem}
+ [data-journal-ai-content] p{margin-top:5px;color:var(--ink)}
+ .journal-ai-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+}
