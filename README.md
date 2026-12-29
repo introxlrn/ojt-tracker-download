@@ -43,7 +43,11 @@ This public repository contains the downloadable APK and web edition, not the co
 
 The Android installer is signed for verification by your device.
 
-## Web edition (v128)
+## Web edition (v129)
+- Documentation modal shows a visible Add photo action and remaining slots after a photo is attached.
+
+- Accomplishments PDFs include daily documentation photographs and captions beneath the matching date.
+- Local backup, report exports and recovery are grouped into compact, distinct action rows.
 
 - Contextual help uses independent action positions instead of interrupting titles, status labels or field text.
 - Removed redundant information icons from obvious screens. Useful calculation, calendar and backup guidance remains. The Today control shows the current Philippine day number, grouped with calendar information at left; the view switch stays right-aligned.
@@ -57,7 +61,7 @@ The Android installer is signed for verification by your device.
 - Compact single-line Drive controls, with Restore on the left and Back up now as the larger primary action.
 - Contextual information markers stay next to the associated heading instead of appearing as orphaned rows.
 - Four-step app tour uses actual blank-workspace captures, with light and dark images. [Preview the tour](https://introxlrn.github.io/ojt-tracker-download/workspace.html?tour=1).
-- Android download remains the verified signed v1.0.90; the new opening and settings changes are web-only until a compatible Android build is released.
+- Android download remains the verified signed v1.0.90; new web features are separate from the legacy public Android installer until the new Android identity is rolled out.
 
 [Open OJT Tracker in your browser](https://introxlrn.github.io/ojt-tracker-download/) — no account required for local use. The web edition uses local browser storage; export a backup before moving devices or clearing storage. Optional Drive backup does not provide live multi-device synchronization.
 

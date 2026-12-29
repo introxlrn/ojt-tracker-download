@@ -3177,3 +3177,28 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
   .context-help-actions>.context-help-inline .context-help-trigger{width:25px;height:25px}
  }
 }
+
+/* Backup tasks: familiar full-width action rows, grouped by purpose. */
+@media screen{
+ #main[data-view=backup] .backup-action-group{padding:3px 10px;min-width:0}
+ #main[data-view=backup] .backup-action{display:flex;align-items:center;gap:10px;padding:11px 5px;min-height:60px;width:100%;text-align:left;border-radius:13px}
+ #main[data-view=backup] .backup-action .profile-row-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:var(--blue-soft);color:var(--blue)}
+ #main[data-view=backup] .backup-action .profile-row-icon svg{width:19px;height:19px}
+ #main[data-view=backup] .backup-action .profile-row-copy{flex:1;min-width:0;gap:3px}
+ #main[data-view=backup] .backup-action .profile-row-copy strong{font-size:.89rem;font-weight:650;line-height:1.35}
+ #main[data-view=backup] .backup-action .profile-row-copy small{font-size:.73rem;line-height:1.4;overflow-wrap:anywhere}
+ #main[data-view=backup] .backup-action .profile-next{flex:0 0 20px;color:var(--blue)}
+ #main[data-view=backup] .backup-action+.backup-action::before{left:51px;right:5px}
+ #main[data-view=backup] .backup-action:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+}
+
+@media screen{
+ .doc-add-panel{border:1px solid var(--line);border-radius:17px;padding:11px 12px;margin-top:12px;min-width:0}
+ .doc-add-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+ .doc-add-heading strong{font-size:.85rem;font-weight:650}
+ .doc-add-heading small{font-size:.7rem;color:var(--muted);white-space:nowrap;font-weight:550}
+ .doc-add-panel .doc-caption-field{margin:10px 0}
+ .doc-add-panel .doc-caption-field{font-size:.76rem}
+ .doc-add-panel .doc-upload-actions .btn{font-size:.79rem;padding:9px 6px}
+ @media(max-width:320px){.doc-add-panel{padding:10px 8px}.doc-add-panel .doc-upload-actions .btn{font-size:.72rem;gap:4px}.doc-add-panel .doc-upload-actions .btn svg{width:16px;height:16px}}
+}
