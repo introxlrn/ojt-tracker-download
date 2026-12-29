@@ -18,7 +18,7 @@ function create(token,request=fetch){
  }
  async function list(q,fields="nextPageToken,files(id,name,modifiedTime,size,mimeType,appProperties)",limit=100){
   let files=[],pageToken="";
-  for(let i=0;i<10;i++){
+  for(let i=0;i<40;i++){
    const p={q,fields,pageSize:100,orderBy:"modifiedTime desc",...(pageToken?{pageToken}:{})};
    const r=await(await call(url(BASE+"/files",p))).json();if(!Array.isArray(r.files))throw Error("Unexpected Drive response.");
    files.push(...r.files);if(!r.nextPageToken||files.length>=limit)break;pageToken=r.nextPageToken;
@@ -53,7 +53,53 @@ function create(token,request=fetch){
   const rows=await backupFiles(folder);const file=rows.find(x=>x.id===id);if(!file)throw Error("Backup is not in your Tracker folder.");
   const res=await call(url(BASE+"/files/"+encodeURIComponent(id),{alt:"media"}));const blob=await res.blob();if(blob.size!==Number(file.size)||blob.size>MAX)throw Error("Backup download size did not match.");return JSON.parse(await blob.text());
  }
- return {account,ensureFolder,backupFiles,upload,download};
+
+ async function taggedFolder(parent,name,key,value){
+  if(!goodId(parent)||!['trackerPhotoFolder','trackerPhotoDate'].includes(key))throw Error('Invalid documentation folder.');
+  const q="'me' in owners and trashed = false and "+qlit(parent)+" in parents and mimeType = "+qlit(MIME)+" and appProperties has { key="+qlit(key)+" and value="+qlit(value)+" }";
+  const rows=await list(q,"nextPageToken,files(id,name,createdTime,shared,appProperties)",100);
+  const valid=rows.filter(x=>goodId(x.id)&&x.shared===false).sort((a,b)=>String(a.createdTime).localeCompare(String(b.createdTime)));
+  if(valid.length)return valid[0].id;
+  if(rows.length)throw Error("A documentation folder is shared. Make it private before backing up photos.");
+  const result=await(await call(url(BASE+"/files",{fields:"id,name,shared"}),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,mimeType:MIME,parents:[parent],appProperties:{[key]:value}})})).json();
+  if(!goodId(result.id)||result.shared!==false)throw Error("Private documentation folder could not be verified.");return result.id;
+ }
+ async function photoRoot(folder){return taggedFolder(folder,"Documentation Photos","trackerPhotoFolder",MARKER)}
+ function jpegBlob(raw){
+  if(typeof raw!=="string"||raw.length>131072||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(raw))throw Error("Invalid documentation image.");
+  const bytes=Uint8Array.from(atob(raw.slice(23)),c=>c.charCodeAt(0));
+  if(bytes[0]!==255||bytes[1]!==216||bytes[2]!==255)throw Error("Invalid JPEG data.");
+  return new Blob([bytes],{type:"image/jpeg"});
+ }
+ async function copyDocumentation(folder,days,progress=()=>{}){
+  const root=await photoRoot(folder),entries=Object.entries(days||{}).sort(([a],[b])=>a.localeCompare(b)),total=entries.reduce((n,[,photos])=>n+photos.length,0);
+  let copied=0,reused=0;
+  const dateFolders=await list("'me' in owners and trashed = false and "+qlit(root)+" in parents and mimeType = "+qlit(MIME)+" and appProperties has { key='trackerPhotoDate' }","nextPageToken,files(id,name,shared,appProperties,createdTime)",1000);
+  const folderMap=new Map();
+  for(const f of dateFolders.sort((a,b)=>String(a.createdTime).localeCompare(String(b.createdTime)))){
+   const date=f.appProperties?.trackerPhotoDate;if(goodId(f.id)&&!folderMap.has(date))folderMap.set(date,f);
+  }
+  const photos=await list("'me' in owners and trashed = false and mimeType = 'image/jpeg' and appProperties has { key='trackerPhoto' and value="+qlit(MARKER)+" }","nextPageToken,files(id,parents,size,shared,appProperties)",3000);
+  for(const [date,images] of entries){
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(images)||images.length>3)throw Error("Invalid documentation date.");
+   const found=folderMap.get(date);if(found&&found.shared!==false)throw Error("A documentation date folder is shared. Make it private before copying photos.");
+   const day=found?.id||await taggedFolder(root,date,"trackerPhotoDate",date);
+   for(const [i,p] of images.entries()){
+    if(!goodId(p.id))throw Error("Invalid documentation photo identity.");
+    const image=jpegBlob(p.data),bytes=await image.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join("");
+    const same=photos.find(x=>x.shared===false&&Array.isArray(x.parents)&&x.parents.includes(day)&&x.appProperties?.trackerPhotoId===p.id&&x.appProperties?.trackerPhotoHash===hash&&Number(x.size)===image.size);
+    if(same){reused++;progress(copied+reused,total);continue;}
+    const name=date+"_Photo_"+String(i+1).padStart(2,"0")+"_"+p.id.slice(-8)+".jpg",metadata={name,mimeType:"image/jpeg",parents:[day],description:String(p.caption||"").slice(0,240),appProperties:{trackerPhoto:MARKER,trackerPhotoId:p.id,trackerPhotoHash:hash}};
+    const boundary="tracker_"+hash.slice(0,48);
+    const body=new Blob(["--"+boundary+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(metadata)+"\r\n--"+boundary+"\r\nContent-Type: image/jpeg\r\n\r\n",image,"\r\n--"+boundary+"--\r\n"],{type:"multipart/related; boundary="+boundary});
+    const result=await(await call(url(UPLOAD+"/files",{uploadType:"multipart",fields:"id,name,size,shared"}),{method:"POST",headers:{"Content-Type":body.type},body})).json();
+    if(!goodId(result.id)||Number(result.size)!==image.size||result.shared!==false)throw Error("Photo copy could not be verified. Retry backup.");
+    copied++;photos.push({...result,parents:[day],appProperties:metadata.appProperties});progress(copied+reused,total);
+   }
+  }
+  return {folder:root,copied,reused,total};
+ }
+ return {account,ensureFolder,backupFiles,upload,download,photoRoot,copyDocumentation};
 }
 return {create,DriveError,FOLDER,MAX,goodId};
 });

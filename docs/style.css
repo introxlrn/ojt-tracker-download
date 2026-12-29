@@ -2649,3 +2649,10 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 .drive-file-list .profile-row{border:1px solid var(--line);border-radius:14px}
 .drive-panel>.info-disclosure{margin:0}
 @media(max-width:350px){.drive-head{gap:7px}.drive-status{padding:4px 6px}.drive-panel{padding:12px}}
+
+/* Whole disclosure title is clickable; no extra Show/Hide or dropdown control. */
+.info-disclosure>summary{cursor:pointer}
+.info-disclosure>summary:active,.guide-faq summary:active,.excluded-entries summary:active{opacity:.8}
+.info-disclosure[open]>summary strong{color:var(--blue)}
+
+.drive-photo-status{font-size:.77rem;color:var(--muted);text-align:center;overflow-wrap:anywhere}
