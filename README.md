@@ -1,21 +1,30 @@
-# OJT Tracker for Android
+# OJT Tracker
 
-**[Download OJT Tracker (APK)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.82)**
+**[Download Tracker for Android](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.83)**
 
-Version **1.0.82** · Android 8.0+ · 545 KB
+Version **1.0.83** · Android 8.0+ · 2.76 MB
 
 1. Open the download link on your Android phone.
 2. Open the downloaded APK. If prompted, allow installation from your browser or file manager, then tap Install.
-3. Open Tracker. No account required. The Android app works offline after installation.
+3. Open Tracker. No Tracker account required. Core features work offline after installation.
 
 If updating, export a JSON backup first. Install over the existing app; do not uninstall it. New devices start with their own blank records.
 
-This release adds configurable seven-day work schedules, local closures, an automatic target-date planner, safer weekly review edits, an optional Android reminder setting, private backup sharing, reusable task suggestions, and batch portfolio printing. It also simplifies calendar navigation and includes expandable help notes. Photos, attendance, reports and backups remain local unless you choose to export or share them. Android notification delivery depends on device settings and permission. Large photo collections can be printed by month.
+## What's new
 
-The APK is signed. SHA-256: `315c4f7449123d83dc5cddf1608c5db785900442a0672c5a3a2b7c431d9fe123`.
+- 8-hour maximum credited per day, with flexible approved shifts. Actual working time remains in the records.
+- Streamlined setup through Profile and compact expandable information.
+- Optional Google Drive backups with recovery JSON and separate viewable JPEG documentation organized by date. Drive needs internet, Google authorization and compatible Google Play services on Android. Google may restrict access until OAuth publishing and review are complete.
+- Developer credits, privacy policy and terms of service.
 
-This is a personal internship tracking tool, not an officially endorsed university system. Personal records and signing credentials are not included.
+The APK is signed with the original release certificate. SHA-256: `40de40c3185f5839924a5afb5ab8fcbbe9496109861d37076533af6ea77f128a`.
 
 ## Web edition
 
-[Open OJT Tracker in your browser](https://introxlrn.github.io/ojt-tracker-download/) — no account required for local use. The web edition uses local browser storage; export a backup before moving devices or clearing storage. Optional Google Drive backup is an early-access feature for configured Google test users only. It does not yet provide live multi-device sync. [Privacy policy](https://introxlrn.github.io/ojt-tracker-download/privacy.html).
+[Open OJT Tracker in your browser](https://introxlrn.github.io/ojt-tracker-download/) — no account required for local use. The web edition uses local browser storage; export a backup before moving devices or clearing storage. Optional Drive backup does not provide live multi-device synchronization.
+
+[Privacy Policy](https://introxlrn.github.io/ojt-tracker-download/privacy.html) · [Terms of Service](https://introxlrn.github.io/ojt-tracker-download/terms.html)
+
+Independent personal internship companion; not an official university system.
+
+Developed by **Laurine James C. Maraya** · BSIT, VSU Alangalang
