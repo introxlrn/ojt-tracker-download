@@ -3494,3 +3494,24 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 .assistant-next-arrow svg{width:16px;height:16px}
 @media(max-width:340px){.assistant-next{grid-template-columns:32px minmax(0,1fr) 14px;gap:7px;padding:9px}.assistant-next-icon{width:32px;height:32px}.journal-ai-actions .btn,.journal-ai-buttons .btn{font-size:.66rem;padding:6px 3px}}
 @media print{.assistant-next{display:none!important}}
+
+/* Historical correction and review locks. */
+.rowaction .record-void{color:var(--muted)}
+.rowaction .record-void:hover{color:#a66511}
+.correction-reason[hidden]{display:none!important}
+.record-history-item{border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:8px;background:var(--surface2)}
+.record-history-item summary{list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer}
+.record-history-item summary strong,.record-history-item summary small{display:block}
+.record-history-item summary small,.record-history-help{color:var(--muted);font-size:.74rem}
+.record-history-item[open] summary{margin-bottom:9px}
+.record-history-item p,.record-history-item>div{font-size:.81rem;overflow-wrap:anywhere;margin:7px 0}
+.record-history-note{margin:4px 0 8px;white-space:pre-wrap}
+.record-history-note small{display:block}
+
+.portfolio-narrative{display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;padding:11px;background:var(--surface2);margin-top:12px}
+.portfolio-narrative-head{display:grid;gap:3px}
+.portfolio-narrative-head strong{font-size:.84rem}
+.portfolio-narrative-head small,.portfolio-narrative>.muted,.portfolio-ai-status{font-size:.7rem;line-height:1.4;color:var(--muted)}
+.portfolio-narrative textarea{resize:vertical;font-size:.83rem;line-height:1.5}
+.portfolio-narrative .btn{font-size:.74rem;white-space:normal;min-height:42px}
+.portfolio-accomplishment-paragraph{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;text-align:justify}
