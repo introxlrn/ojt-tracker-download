@@ -3515,3 +3515,68 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 .portfolio-narrative textarea{resize:vertical;font-size:.83rem;line-height:1.5}
 .portfolio-narrative .btn{font-size:.74rem;white-space:normal;min-height:42px}
 .portfolio-accomplishment-paragraph{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;text-align:justify}
+
+/* Compact entry flow: no duplicate report fields or oversized credit card. */
+#entryForm #shiftFields{margin-top:10px!important;padding:9px;gap:7px;border-radius:17px}
+#entryForm .quick-shift{min-height:36px;padding:6px 8px;font-size:.76rem;border-radius:12px}
+#entryForm .time-group legend{margin:0 0 4px}
+#entryForm .time-group:nth-of-type(2){padding-top:6px}
+#entryForm .entry-details-grid{margin-top:10px!important;gap:9px;align-items:stretch}
+#entryForm .entry-details-grid>.field:has(input[name=scheduled]),#entryForm .entry-details-grid>.live-hours{gap:5px;align-self:stretch}
+#entryForm .entry-details-grid>.field:has(input[name=scheduled]) input,#entryForm .entry-details-grid>.live-hours .summarybox{height:auto;min-height:58px;flex:1;border-radius:13px}
+#entryForm .live-hours .summarybox{display:flex;flex-direction:column;justify-content:center;padding:6px 9px;gap:2px;overflow:visible}
+#entryForm .live-hours .summarybox output{line-height:1.1}
+#entryForm .live-hours #calcDetail{font-size:.65rem;line-height:1.22;white-space:normal;overflow-wrap:normal;word-break:normal}
+#entryForm .same-day-notice{margin-top:8px;padding:7px 10px;font-size:.74rem;line-height:1.35;border-radius:11px}
+#entryForm .entry-journal{grid-column:1/-1;display:grid;gap:6px;padding:10px;background:var(--surface2);border:1px solid var(--line);border-radius:15px;min-width:0}
+#entryForm .entry-journal h3{margin:0;font-size:.85rem;font-weight:750;line-height:1.3}
+#entryForm .journal-fields{display:grid;gap:7px}
+#entryForm .journal-fields .field{display:block;font-size:.77rem;line-height:1.3;margin:0}
+#entryForm .journal-fields .field small{display:inline;margin-left:4px;font-size:.65rem;font-weight:500}
+#entryForm .entry-journal textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;min-height:44px;height:52px;border-radius:10px;padding:7px 9px;font-size:.8rem;line-height:1.35;background:var(--panel);resize:vertical;border:1px solid var(--line)}
+#entryForm .entry-journal textarea:focus{border-color:var(--blue)}
+#entryForm .entry-journal .journal-ai{padding:7px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;gap:5px}
+#entryForm .journal-ai-privacy{font-size:.65rem;line-height:1.3}
+#entryForm .journal-ai-actions{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:5px}
+#entryForm .journal-ai-actions .btn{font-size:.68rem;line-height:1.2;min-height:40px;padding:5px;gap:3px}
+#entryForm .journal-ai-actions .btn svg{width:13px;height:13px;flex-shrink:0}
+#entryForm [data-journal-ai-content]>p{margin:3px 0 0;padding:8px 9px;background:var(--panel);border-radius:10px;font-size:.78rem;line-height:1.45;overflow-wrap:anywhere;color:var(--ink)}
+#entryForm .correction-reason textarea{min-height:49px;height:54px;padding:8px 10px;border-radius:11px}
+#entryForm .form-actions{margin-top:9px;padding-top:9px}
+@media(min-width:650px){#entryForm .journal-fields{grid-template-columns:repeat(3,minmax(0,1fr))}#entryForm .entry-journal textarea{height:74px}}
+@media(max-width:350px){#entryForm .entry-journal{padding:8px}#entryForm .live-hours #calcDetail{font-size:.63rem}}
+
+#entryForm .journal-highlight-details{min-width:0}
+#entryForm .journal-highlight-details summary{cursor:pointer;font-size:.73rem;font-weight:650;color:var(--muted);padding:3px 0 5px;line-height:1.3;min-height:24px}
+#entryForm .journal-highlight-details:not([open]) summary{padding-bottom:0}
+#entryForm .entry-journal textarea[name=notes],#entryForm .entry-journal textarea[name=learned],#entryForm .entry-journal textarea[name=conclusion]{min-height:48px;height:52px}
+#entryForm .entry-details-grid>.correction-reason textarea[name=recordReason]{min-height:48px;height:54px}
+@media(min-width:650px){#entryForm .entry-journal textarea[name=notes],#entryForm .entry-journal textarea[name=learned],#entryForm .entry-journal textarea[name=conclusion]{height:70px}}
+
+#entryForm .entry-journal .journal-ai-preview{border-top:0;padding-top:1px}
+
+/* Record history: readable snapshots with clear before/after hierarchy. */
+.history-dialog-head small{font-size:.73rem;line-height:1.35;display:block;margin-top:3px}
+.record-history-item{padding:10px;border-radius:14px;margin-bottom:8px}
+.record-history-item summary{gap:8px}
+.record-history-item summary::-webkit-details-marker{display:none}
+.record-history-item summary strong{font-size:.86rem;line-height:1.25;margin-bottom:3px}
+.record-history-item summary small{font-size:.69rem;line-height:1.35}
+.record-history-item .history-chevron{width:24px;height:24px;display:grid;place-items:center;flex:none;color:var(--blue)}
+.record-history-item .history-chevron svg{width:16px;height:16px;transition:transform .18s}
+.record-history-item[open] .history-chevron svg{transform:rotate(90deg)}
+.record-history-item .history-expanded{display:grid;gap:8px;margin:0;padding-top:8px;border-top:1px solid var(--line)}
+.record-history-item .history-reason{padding:0 2px}
+.record-history-item .history-reason small,.record-history-item .history-journal-field small{display:block;font-size:.68rem;font-weight:650;color:var(--muted);line-height:1.3}
+.record-history-item .history-reason p,.record-history-item .history-journal-field p{margin:2px 0 0;font-size:.78rem;line-height:1.44;white-space:pre-wrap;color:var(--ink)}
+.record-history-item .history-snapshot{min-width:0;padding:9px;border-radius:11px;background:var(--panel);border:1px solid var(--line)}
+.record-history-item .history-snapshot-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 7px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.record-history-item .history-snapshot-head strong{font-size:.8rem}
+.record-history-item .history-snapshot-head span{color:var(--muted);font-size:.68rem;line-height:1.3}
+.record-history-item .record-history-note{margin:6px 0 0;display:grid;gap:6px;white-space:normal}
+.record-history-item .record-history-note+.record-history-note{border-top:1px solid var(--line);padding-top:7px;margin-top:7px}
+.record-history-item .history-log-title{font-size:.73rem;font-weight:700}
+.record-history-help{font-size:.68rem;line-height:1.4;margin:6px 2px 0}
+
+.doc-protected{display:flex;align-items:flex-start;gap:6px;font-size:.72rem;line-height:1.4;margin:8px 0 0}
+.doc-protected svg{width:14px;height:14px;flex:0 0 14px;margin-top:1px;color:var(--blue)}
