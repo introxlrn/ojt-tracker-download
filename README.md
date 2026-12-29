@@ -2,7 +2,7 @@
 
 A lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.21)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.21)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.22)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.22)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
@@ -19,10 +19,10 @@ A lightweight, offline-first internship tracker for students. Record attendance,
 
 | Edition | Version | Availability |
 | --- | --- | --- |
-| Web | v156 | Latest published web edition |
-| Android | v1.1.21 | Latest signed installer (Android 8.0+) |
+| Web | v157 | Latest published web edition |
+| Android | v1.1.22 | Latest signed installer (Android 8.0+) |
 
-The link and QR above download the same v1.1.21 installer. The QR uses the permanent direct APK address. No account is required.
+The link and QR above download the same v1.1.22 installer. The QR uses the permanent direct APK address. No account is required.
 
 ### Install on Android
 
@@ -30,7 +30,7 @@ The link and QR above download the same v1.1.21 installer. The QR uses the perma
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tracker account is not required.
 
-If you are using the newer app (1.0.91–1.1.20), install v1.1.21 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you are using the newer app (1.0.91–1.1.21), install v1.1.22 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 
@@ -51,7 +51,7 @@ The public repository hosts the web edition and Android installer. Native Androi
 
 Tracker works without an account for offline features. Records, photos, and save/change history remain on the device or in the browser unless you export or authorize optional cloud backup. Google Drive backup uses limited authorization, is not live synchronization, and stores readable backup files. Online AI drafting sends only the selected journal text when you explicitly request it; offline writing and reminders do not send journal content.
 
-Use optional Android App Lock and password-encrypted local backups for added protection. App Lock verifies access, allows screenshots after unlocking, and does not encrypt the underlying records. Keep your backup password safe; Tracker cannot recover it. Standard exports and Drive backups are not encrypted by Tracker. Save an independent backup before uninstalling, clearing storage or switching devices.
+Use optional Android App Lock and password-encrypted local backups for added protection. App Lock verifies access, allows screenshots after unlocking and on the blank lock screen on supported devices, and does not encrypt the underlying records. Keep your backup password safe; Tracker cannot recover it. Standard exports and Drive backups are not encrypted by Tracker. Save an independent backup before uninstalling, clearing storage or switching devices.
 
 [Privacy Policy](https://introxlrn.github.io/ojt-tracker-download/privacy.html) · [Terms & Conditions](https://introxlrn.github.io/ojt-tracker-download/terms.html)
 
