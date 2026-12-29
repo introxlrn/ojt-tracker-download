@@ -43,7 +43,9 @@ This public repository contains the downloadable APK and web edition, not the co
 
 The APK is signed with the original release certificate. APK file SHA-256 (download integrity): `690b4931c7b4177dd55501ed8aeefe3e45ce1ba9aa979d2bea66755091b7d5d5`.
 
-## Web edition (v124)
+## Web edition (v125)
+
+- Landing page previews actual app screens in light and dark themes; no invented attendance figures.
 
 - A brief animated original blue dotless OJT logo on a white opening screen; reduced-motion preferences skip it.
 - Clean sidebar chevron without a redundant logo.
