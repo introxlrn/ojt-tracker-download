@@ -2901,3 +2901,10 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  body:has(#main[data-view=terms],#main[data-view=privacy]) .shell>.topbar{background:#fff}
  .dark body:has(#main[data-view=terms],#main[data-view=privacy]),.dark body:has(#main[data-view=terms],#main[data-view=privacy]) .shell>.topbar{background:var(--bg)}
 }
+
+/* Backup is the primary action; keep both actions on one compact line. */
+@media screen{
+ .drive-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:8px;align-items:stretch}
+ .drive-actions .btn{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;padding:9px 7px;font-size:clamp(11px,3.45vw,14px);line-height:1.2;white-space:nowrap}
+ @media(max-width:350px){.drive-actions{gap:6px}.drive-actions .btn{padding-inline:5px}}
+}
