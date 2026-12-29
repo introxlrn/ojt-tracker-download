@@ -43,7 +43,14 @@ This public repository contains the downloadable APK and web edition, not the co
 
 The Android installer is signed for verification by your device.
 
-## Web edition (v131)
+## Web edition (v132)
+
+- Notification glyphs now match the Profile outline style, with circular padding and distinct completed, attendance, checklist, review and setup imagery.
+
+- Long lists use compact pagination for documentation, inbox, work logs, activity ratings, excluded records, older reminders, and Drive backups; exports and credited totals remain complete.
+- Guided setup shows required-field progress and a clear dashboard continuation. Ordinary Account details edits save individually and use Back without a redundant Done button.
+
+- Weekly total restores the padded, rounded card surface with a clear outline and readable credited hours.
 
 - Weekly preview groups entries by date with compact expandable activity cards; the formal printable table is unchanged.
 - Calendar work logs use compact time summaries and expandable accomplishment notes.

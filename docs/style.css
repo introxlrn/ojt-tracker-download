@@ -3270,8 +3270,39 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  .weekly-activity-details[open] .weekly-activity-expand .weekly-less-label{display:inline}
  .weekly-activity-details[open] .weekly-activity-expand svg{transform:rotate(90deg)}
  .weekly-activity-details[open] .weekly-activity-list{margin-top:4px}
- .weekly-screen-total{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--blue-soft);color:var(--blue);padding:10px 13px;border-radius:14px;font-size:.79rem;font-weight:650}
+ .weekly-screen-total{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel);border:1px solid color-mix(in srgb,var(--blue) 22%,var(--line));box-shadow:var(--shadow);color:var(--ink);padding:13px 15px;border-radius:20px;font-size:.82rem;font-weight:650;min-width:0}.weekly-screen-total strong{color:var(--blue);font-size:.88rem;white-space:nowrap;font-weight:720}
  @media(max-width:320px){#main[data-view=weekly] .report-guide-bottom{flex-wrap:wrap;gap:7px}#main[data-view=weekly] .report-guide-bottom .btn{margin-left:auto} .weekly-day-card{padding:11px 10px}}
  @media(prefers-reduced-motion:reduce){.weekly-activity-expand svg{transition:none}}
 }
 @media print{.weekly-preview-days{display:none!important}.weekly-print-table{display:block!important}}
+
+@media screen{
+ .list-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 0 2px;border-top:1px solid var(--line);min-width:0}
+ .list-pagination .pagination-control{border:1px solid var(--line)}
+ [data-list-section]{scroll-margin-top:80px}
+ .rating-activity[hidden]{display:none!important}
+ .rating-date small{margin-left:auto;font-size:.69rem;color:var(--muted);white-space:nowrap}
+ .rating-page-controls:empty{display:none}
+ .weekly-activity-details .list-pagination{margin-top:8px}
+ .notification-feed>.list-pagination{margin:10px 2px}
+ .drive-file-list .list-pagination{margin-top:9px}
+ @media(max-width:320px){.list-pagination{gap:4px}.list-pagination .pagination-control button{width:34px;height:34px;min-height:34px}.list-pagination .pagination-count{font-size:.67rem}.list-pagination .page-position{min-width:28px}}
+}
+
+@media screen{
+ .account-setup-card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:13px 15px;display:grid;gap:8px;min-width:0}
+ .account-setup-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .account-setup-head strong{font-size:.86rem;font-weight:680}
+ .account-setup-head span{color:var(--blue);font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .account-setup-card progress{height:6px}
+ .account-setup-card small{font-size:.75rem;line-height:1.45}
+ .account-save-hint{font-size:.71rem;text-align:center;color:var(--muted);margin:0;padding:3px 5px;line-height:1.4}
+}
+
+@media screen{
+ #main[data-view=inbox] .notification-avatar{width:42px;height:42px;flex-basis:42px;border-radius:50%;background:var(--blue-soft);color:var(--blue)}
+ #main[data-view=inbox] .notification-avatar svg,#main[data-view=notifications] .profile-row-icon svg{width:21px;height:21px;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+ #main[data-view=inbox] .notification-avatar.notice-icon-completed,#main[data-view=inbox] .notification-avatar.notice-icon-milestone{background:var(--green-soft);color:var(--green)}
+ #main[data-view=inbox] .event-reminder .notification-avatar.notice-icon-requirements,#main[data-view=inbox] .event-reminder .notification-avatar.notice-icon-review,#main[data-view=inbox] .event-reminder .notification-avatar.notice-icon-attendance,#main[data-view=inbox] .event-reminder .notification-avatar.notice-icon-backup{background:var(--orange-soft);color:var(--orange)}
+ @media(max-width:350px){#main[data-view=inbox] .notification-avatar{width:37px;height:37px;flex-basis:37px}#main[data-view=inbox] .notification-avatar svg{width:19px;height:19px}}
+}

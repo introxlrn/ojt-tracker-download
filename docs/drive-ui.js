@@ -107,11 +107,12 @@ async function saveBackup(automatic=false){
  }catch(e){if(gen===epoch){if(photoStatus.startsWith('Records backup saved')||photoStatus.startsWith('Photos '))photoStatus='JSON backup saved. Photo copy incomplete; tap Back up now to retry.';onFailure(e)}}
  finally{if(gen===epoch){busy=false;refresh()}}
 }
+function showBackupFiles(){if(!active())return;const p=listPage(files,'drive-files',8); showDialog('<div class="dialog-head"><h2>Restore from Google Drive</h2><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><p class="muted">Choose a dated backup from your connected account. You will confirm before any records change.</p><div class="drive-file-list">'+(files.length?p.items.map(x=>'<button class="profile-row" data-drive="restore" data-file="'+safeText(x.id)+'"><span class="profile-row-icon">'+ico('file')+'</span><span class="profile-row-copy"><strong>'+safeText(x.modifiedTime?displayTime(Date.parse(x.modifiedTime)):x.name)+'</strong><small>'+safeText((Number(x.size)/1024/1024).toFixed(2))+' MB · JSON backup</small></span><span class="profile-next">'+ico('chevron')+'</span></button>').join("")+listPager(p,'Drive backups'):'<p>No backups found. Back up your records first.</p>')+'</div>');}
 async function listBackups(){
  if(DEMO||busy||!active())return;
  const gen=epoch;busy=true;error="";refresh();
  try{files=await api.backupFiles(folder);if(gen!==epoch)return;
- showDialog('<div class="dialog-head"><h2>Restore from Google Drive</h2><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><p class="muted">Choose a dated backup from your connected account. You will confirm before any records change.</p><div class="drive-file-list">'+(files.length?files.map(x=>'<button class="profile-row" data-drive="restore" data-file="'+safeText(x.id)+'"><span class="profile-row-icon">'+ico('file')+'</span><span class="profile-row-copy"><strong>'+safeText(x.modifiedTime?displayTime(Date.parse(x.modifiedTime)):x.name)+'</strong><small>'+safeText((Number(x.size)/1024/1024).toFixed(2))+' MB · JSON backup</small></span><span class="profile-next">'+ico('chevron')+'</span></button>').join(""):'<p>No backups found. Back up your records first.</p>')+'</div>');
+ listPageState['drive-files']=1;showBackupFiles();
  }catch(e){if(epoch===gen)onFailure(e)}
  finally{if(epoch===gen){busy=false;refresh()}}
 }
@@ -138,5 +139,5 @@ document.addEventListener("click",e=>{
  }
 });
 setInterval(tick,POLL);window.addEventListener("online",tick);
-return {card};
+return {card,showBackupFiles};
 })();
