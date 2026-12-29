@@ -24,24 +24,13 @@ A lightweight, offline-first internship tracker for students. Record attendance,
 
 The link and QR above download the same v1.1.19 installer. The QR uses the permanent direct APK address. No account is required.
 
-### Moving from v1.0.90
-
-The original v1.0.90 has a different installation identity; Android installs v1.1.19 alongside it rather than updating it.
-
-1. In the old app, open **Profile → Data & backup** and export a complete JSON backup including photos. Save a copy outside the app.
-2. Install v1.1.19 without uninstalling the old app.
-3. In the new app, navigate to **Profile → Data & backup → Restore** and select the backup.
-4. Verify attendance, hours, notes, ratings and photos. Create a fresh backup, then you may remove the old app if no data remains unique to it.
-
-The [original v1.0.90 installer](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/legacy/OJT_Tracker_1.0.90.apk) remains available for recovery. Newer backups may require v1.1.19 or later.
-
 ### Install on Android
 
 1. Download the APK using the link above.
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tracker account is not required.
 
-If you are using the newer app (1.0.91–1.1.18), install v1.1.19 directly over it; do not uninstall. Always save a separate backup before updating.
+If you are using the newer app (1.0.91–1.1.18), install v1.1.19 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 
@@ -56,7 +45,7 @@ The public repository hosts the web edition and Android installer. Native Androi
 
 ## Verify the official installer
 
-[SHA-256 checksum and signing certificate fingerprint](https://introxlrn.github.io/ojt-tracker-download/sha256.txt). Download only from the official repository or QR. Report vulnerabilities privately via [GitHub Security](https://github.com/introxlrn/ojt-tracker-download/security/advisories/new).
+[SHA-256 installer checksum](https://introxlrn.github.io/ojt-tracker-download/sha256.txt). Download only from the official repository or QR. Report vulnerabilities privately via [GitHub Security](https://github.com/introxlrn/ojt-tracker-download/security/advisories/new).
 
 ## Privacy and support
 
