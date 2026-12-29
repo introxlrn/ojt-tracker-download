@@ -3202,3 +3202,30 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  .doc-add-panel .doc-upload-actions .btn{font-size:.79rem;padding:9px 6px}
  @media(max-width:320px){.doc-add-panel{padding:10px 8px}.doc-add-panel .doc-upload-actions .btn{font-size:.72rem;gap:4px}.doc-add-panel .doc-upload-actions .btn svg{width:16px;height:16px}}
 }
+
+/* Work log summary: compact shift details; full notes expand on demand. */
+@media screen{
+ #main[data-view=attendance] .work-log-item{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"icon title credit" ". body body";align-items:center;column-gap:9px;row-gap:5px;padding:10px 0}
+ .work-log-item .shift-log-icon{grid-area:icon;align-self:center}
+ .work-log-item .work-log-title{grid-area:title;min-width:0}
+ .work-log-item .shift-log-hours{grid-area:credit;align-self:center}
+ .work-log-item .work-log-body{grid-area:body;min-width:0}
+ .work-log-ranges{display:flex;flex-wrap:wrap;gap:3px 9px;color:var(--muted);font-size:.73rem;line-height:1.4;margin-bottom:7px}
+ .work-log-ranges span{overflow-wrap:anywhere}
+ .work-log-short-note,.work-log-note-full{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45!important;margin:4px 0!important;font-size:.77rem!important}
+ .work-log-note{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:5px 0}
+ .work-log-note summary{list-style:none;cursor:pointer;padding:9px 10px;min-height:44px}
+ .work-log-note summary::-webkit-details-marker{display:none}
+ .work-log-note summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:12px}
+ .work-log-note-title{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;color:var(--ink)}
+ .work-log-note-title strong{font-size:.77rem;font-weight:650}
+ .work-log-note-chevron{display:grid;place-items:center;flex:0 0 18px;color:var(--blue);transition:transform .2s ease}
+ .work-log-note-chevron svg{width:16px;height:16px}
+ .work-log-note[open] .work-log-note-chevron{transform:rotate(90deg)}
+ .work-log-note-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;color:var(--muted);font-size:.73rem;line-height:1.4;margin-top:4px}
+ .work-log-note[open] .work-log-note-preview{display:none}
+ .attendance-notes .work-log-note .work-log-note-full{margin:0!important;padding:9px 10px 11px;border-top:1px solid var(--line)}
+ .work-log-item small.work-log-credit-note{display:block;color:var(--muted);font-size:.71rem;line-height:1.4;margin:7px 0 0;font-variant-numeric:tabular-nums}
+ .work-log-rule{font-size:.7rem;line-height:1.4;margin-top:2px}
+ @media(prefers-reduced-motion:reduce){.work-log-note-chevron{transition:none}}
+}

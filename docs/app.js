@@ -567,14 +567,20 @@ function shiftCard(label,e,slot){
 function logCredits(e){
  let prior=[];return logsOf(e).map(l=>{const spans=spansOf({...l,status:'Present'});const entered=spanMinutes(spans),before=Math.min(DAILY_CREDIT_CAP,spanMinutes(prior));prior=[...prior,...spans];return {entered,credited:Math.min(DAILY_CREDIT_CAP,spanMinutes(prior))-before}})
 }
+function compactLogNote(value){
+ const raw=String(value||'').replace(/\r\n?/g,'\n').trim(),display=raw.replace(/\n[ \t]*\n(?:[ \t]*\n)*/g,'\n\n');
+ if(!raw)return '<p class="work-log-short-note muted">No accomplishment recorded.</p>';
+ if(display.length<=155&&display.split('\n').length<=3)return '<p class="work-log-short-note">'+safe(display)+'</p>';
+ return '<details class="work-log-note"><summary><span class="work-log-note-title"><strong>Accomplishments</strong><span class="work-log-note-chevron">'+ico('chevron')+'</span></span><span class="work-log-note-preview">'+safe(display.replace(/\s+/g,' '))+'</span></summary><p class="work-log-note-full">'+safe(display)+'</p></details>';
+}
 function attendanceLogs(e){
- if(e.status!=='Present')return '<div class="attendance-notes"><small>Work / remarks</small><p>'+safe(e.notes||'No accomplishment recorded').replace(/\n/g,'<br>')+'</p></div>';
+ if(e.status!=='Present')return '<div class="attendance-notes"><small>Work / remarks</small>'+compactLogNote(e.notes)+'</div>';
  const ls=logsOf(e),credits=logCredits(e),overlap=credits.some(x=>x.credited!==x.entered);
  return '<div class="attendance-notes work-log-list"><div class="work-log-heading"><strong>Work logs</strong><span>'+ls.length+' '+(ls.length===1?'entry':'entries')+'</span></div>'+ls.map((l,i)=>{
  const am=spansOf(l,'am'),pm=spansOf(l,'pm'),label=am.length&&pm.length?'Morning & afternoon':am.length?'Morning':'Afternoon',tone=am.length&&pm.length?'both':am.length?'morning':'afternoon';
- const ranges=spansOf(l).map(([a,b])=>showTime(clockValue(a))+' – '+showTime(clockValue(b))).join(' · '),c=credits[i];
- return '<div class="work-log-item '+tone+'"><span class="r-icon shift-log-icon">'+ico(am.length&&pm.length?'clock':am.length?'sun':'clock')+'</span><div><strong>'+safe(label)+(ls.length>1?' · Log '+(i+1):'')+'</strong><small>'+safe(ranges)+'</small><p>'+safe(l.notes||'No accomplishment recorded').replace(/\n/g,'<br>')+'</p>'+(c.entered!==c.credited?'<small>'+hr(c.entered)+' recorded · overlap or daily cap excluded</small>':'')+'</div><span class="badge shift-log-hours" aria-label="'+safe(hr(c.credited)+' credited')+'">'+hrDisplay(c.credited)+'</span></div>'
- }).join('')+(overlap?'<small class="muted">Only unique time is credited; overlapping minutes count once.</small>':'')+'</div>'
+ const ranges=spansOf(l).map(([a,b])=>showTime(clockValue(a))+' – '+showTime(clockValue(b))),c=credits[i];
+ return '<div class="work-log-item '+tone+'"><span class="r-icon shift-log-icon">'+ico(am.length&&pm.length?'clock':am.length?'sun':'clock')+'</span><div class="work-log-title"><strong>'+safe(label)+(ls.length>1?' · Log '+(i+1):'')+'</strong></div><span class="badge shift-log-hours" aria-label="'+safe(hr(c.credited)+' credited')+'">'+hrDisplay(c.credited)+'</span><div class="work-log-body"><div class="work-log-ranges">'+ranges.map(range=>'<span>'+safe(range)+'</span>').join('')+'</div>'+compactLogNote(l.notes)+(c.entered!==c.credited?'<small class="work-log-credit-note">'+hrDisplay(c.entered)+' recorded · '+hrDisplay(c.entered-c.credited)+' not credited</small>':'')+'</div></div>'
+ }).join('')+(overlap?'<small class="work-log-rule muted">Credit is capped at 8h/day; overlapping minutes count once.</small>':'')+'</div>'
 }
 function attendanceMobile(days,es){
  if(calendarMode==='year')return annualCalendar();
@@ -888,7 +894,7 @@ async function exportCurrentBackup(){
  if(!native){recordBackupExport(sig,false);render();toast('Backup download requested · Check your downloads')}}catch(e){pendingBackupSignature='';toast(e?.message||'Unable to export backup')}
 }
 function backupStatusCard(){const b=backupStatus();return '<section class="card backup-status-card"><span class="r-icon tone-calendar">'+ico('shield')+'</span><div><strong>'+(!b?'No backup exported yet':b.signature===backupSignature()?(b.confirmed?'Backup up to date':'Backup download requested'):'Records changed since last export')+'</strong><small>'+(b?(b.confirmed?'Last saved ':'Last download requested ')+safe(dateLabel(eventDate(b.at)))+' · Keep a separate copy.':'Export a JSON backup to protect your internship records.')+'</small></div></section>'}
-function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 129'}catch{return 'OJT Tracker'}}
+function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 130'}catch{return 'OJT Tracker'}}
 function updateVersionCard(){const url=releaseLink(),native=canShareInstaller();return profileGroup('Version & updates','<div class="profile-row profile-static"><span class="profile-row-icon">'+ico('device')+'</span><span class="profile-row-copy"><strong>'+safe(releaseVersionLabel())+'</strong><small>'+(native?'Android app':'Web edition')+'</small></span></div>'+(native&&url?'<button type="button" class="profile-row" data-action="checkAppUpdate"><span class="profile-row-icon">'+ico('download')+'</span><span class="profile-row-copy"><strong>Check for updates</strong><small>View the latest version</small></span><span class="profile-next">'+ico('chevron')+'</span></button>':'<p class="profile-page-note">Download the Android app from Share app.</p>'))}
 function checkAppUpdate(){const url=typeof OJT_RELEASE==='object'?OJT_RELEASE.page:'';if(url&&typeof OJTNative!=='undefined'&&typeof OJTNative.openReleasePage==='function')OJTNative.openReleasePage(url)}
 
@@ -1218,7 +1224,7 @@ let restoreData=null;
 // Daily photo documentation is separate from the small attendance record store.
 // Each date has up to three compressed JPEGs. One versioned IndexedDB snapshot
 // enables safe, atomic photo changes and complete backup/restore.
-const DOC_DB=KEY+'-documentation-v1',DOC_PHOTO_MAX=131072,DOC_TOTAL_MAX=48*1024*1024,DOC_BACKUP_MAX=64*1024*1024,DOC_PRINT_LIMIT=96;
+const DOC_DB=KEY+'-documentation-v1',DOC_PHOTO_MAX=262144,DOC_TOTAL_MAX=56*1024*1024,DOC_BACKUP_MAX=64*1024*1024,DOC_PRINT_LIMIT=96;
 let docSnapshot={revision:0,days:{}},docReady=false,docError=false,docBusy=false,docPending=null,docReportMonth='',docReturn=null,docDbPromise=null;
 function validDocPhoto(photo){
  return validBackupObject(photo)&&typeof photo.id==='string'&&/^[a-z0-9-]{1,80}$/i.test(photo.id)&&typeof photo.caption==='string'&&photo.caption.length<=240&&typeof photo.data==='string'&&photo.data.length<=DOC_PHOTO_MAX&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(photo.data);
@@ -1301,7 +1307,7 @@ function docDay(date){
  // Photos remain available even if their matching attendance record is removed.
  if(!allEntries().some(e=>e.date===date)&&!docList(date).length){toast('Save the attendance entry first.');return}
  const photos=docList(date),allowed=docReady&&photos.length<3&&!docBusy;
- showDialog('<div class="dialog-head"><div><h2>Documentation</h2><small>'+safe(dateLabel(date))+' · '+photos.length+'/3 photos</small></div><button type="button" class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div>'+infoDisclosure('photo-privacy','Authorized photos only','Keep only authorized, non-confidential work photos. Photos are compressed and saved locally.')+
+ showDialog('<div class="dialog-head"><div><h2>Documentation</h2><small>'+safe(dateLabel(date))+' · '+photos.length+'/3 photos</small></div><button type="button" class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div>'+infoDisclosure('photo-privacy','Authorized photos only','Keep only authorized, non-confidential work photos. Photos are saved locally at up to 1920px with balanced compression. Keep the originals when full resolution is required.')+
  (!docReady?'<p>'+ (docError?'Photo storage is unavailable. Your attendance records are unchanged.':'Loading photos…')+'</p>':'')+
  (photos.length?'<div class="doc-photo-list photo-carousel" role="region" aria-label="Documentation photos" tabindex="0">'+photos.map((p,i)=>'<article class="doc-photo"><button type="button" class="doc-image-button" data-action="docPreview" data-id="'+safe(date+'|'+p.id)+'" aria-label="View photo '+(i+1)+'"><img src="'+safe(p.data)+'" alt="'+safe(p.caption||'Documentation photo')+'" loading="eager"></button><div class="doc-photo-content"><div class="doc-photo-copy"><strong>Photo '+(i+1)+'</strong><p>'+safe(p.caption||'No caption')+'</p></div><div class="doc-photo-actions"><button type="button" data-action="docCaption" data-id="'+safe(date+'|'+p.id)+'" aria-label="Edit caption" title="Edit caption">'+ico('edit')+'</button><button type="button" class="doc-remove" data-action="docRemove" data-id="'+safe(date+'|'+p.id)+'" aria-label="Delete photo">'+ico('trash')+'</button></div></div></article>').join('')+'</div>':'<div class="doc-empty">'+ico('image')+'<strong>No photos yet</strong><small>Save optional evidence of your daily work.</small></div>')+
  (allowed?'<div class="doc-add-panel"><div class="doc-add-heading"><strong>'+(photos.length?'Add another photo':'Add documentation')+'</strong><small>'+(3-photos.length)+' slot'+(3-photos.length===1?'':'s')+' left</small></div><label class="field doc-caption-field">Caption for new photo (optional)<input id="docNewCaption" maxlength="240" placeholder="e.g. Assisted with inventory"></label><div class="doc-upload-actions"><button type="button" class="btn secondary soft" data-action="docCamera" data-id="'+safe(date)+'">'+ico('camera')+' Camera</button><button type="button" class="btn primary" data-action="docGallery" data-id="'+safe(date)+'" aria-label="Add photo from gallery">'+ico('plus')+' Add photo</button></div></div>':photos.length>=3?'<p class="doc-note">3/3 photos added. Remove a photo to add another.</p>':'')+
@@ -1339,9 +1345,9 @@ async function compressDocFile(file){
   const img=new Image();img.src=url;await img.decode();
   if(!img.width||!img.height||img.width*img.height>100000000)throw Error('Invalid image');
   const canvas=document.createElement('canvas'),c=canvas.getContext('2d');
-  for(const max of [1024,864,720,576,448]){
+  for(const max of [1920,1600,1280,960,576]){
    const scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.drawImage(img,0,0,canvas.width,canvas.height);
-   for(const quality of [.83,.72,.62,.50]){const data=canvas.toDataURL('image/jpeg',quality);if(data.length<=DOC_PHOTO_MAX)return data}
+   for(const quality of [.90,.82,.74,.65]){const data=canvas.toDataURL('image/jpeg',quality);if(data.length<=DOC_PHOTO_MAX)return data}
   }
   throw Error('Could not compress this photo.');
  }finally{URL.revokeObjectURL(url)}
@@ -1385,7 +1391,7 @@ function documentation(){
  const photoTotal=dates.reduce((n,d)=>n+docList(d).length,0);
  let selectors='<div class="doc-report-controls no-print"><button class="btn secondary soft" type="button" data-action="docBack">'+ico('back')+' Daily log</button><button class="btn primary" type="button" data-action="docPrint" '+(!docReady||!dates.length||photoTotal>DOC_PRINT_LIMIT?'disabled':'')+'>'+ico('printer')+' Print / PDF</button></div>';
  return heading('Documentation','Daily photos and captions · Up to 3 per date.')+selectors+(photoTotal>DOC_PRINT_LIMIT?'<div class="banner no-print">'+ico('info')+'<div>For large collections, select a month for printing. The complete backup contains every photo.</div></div>':'')+
- '<section class="card no-print doc-report-list">'+section('Photo records',photoTotal+' photo'+(photoTotal===1?'':'s')+' · '+dates.length+' day'+(dates.length===1?'':'s')+' · '+docStorageLabel()+' of 36MB')+
+ '<section class="card no-print doc-report-list">'+section('Photo records',photoTotal+' photo'+(photoTotal===1?'':'s')+' · '+dates.length+' day'+(dates.length===1?'':'s')+' · '+docStorageLabel()+' of '+Math.floor(DOC_TOTAL_MAX*.75/1048576)+'MB')+
  '<label class="field">Date range<select id="docReportMonth"><option value="">All dates</option>'+months.map(m=>'<option value="'+safe(m)+'" '+(m===docReportMonth?'selected':'')+'>'+safe(dateObj(m+'-01').toLocaleDateString('en-PH',{month:'long',year:'numeric',timeZone:'UTC'}))+'</option>').join('')+'</select></label>'+
  (!docReady?'<p class="doc-note">'+(docError?'Photo storage unavailable. Existing records are unchanged.':'Loading photos…')+'</p>':dates.length?dates.slice().reverse().map(d=>'<button class="doc-report-date" type="button" data-action="docDay" data-id="'+safe(d)+'"><span class="doc-shortcut-icon">'+ico('image')+'</span><span><strong>'+safe(dateLabel(d))+'</strong><small>'+docList(d).length+' photo'+(docList(d).length===1?'':'s')+'</small></span>'+ico('chevron')+'</button>').join(''):empty('No documentation yet','Open a saved attendance entry and tap Photos to add pictures.'))+'</section><div id="docPrintArea" class="doc-print-area"></div>';
 }

@@ -43,7 +43,10 @@ This public repository contains the downloadable APK and web edition, not the co
 
 The Android installer is signed for verification by your device.
 
-## Web edition (v129)
+## Web edition (v130)
+- Calendar work logs use compact time summaries and expandable accomplishment notes.
+
+- New documentation photos use up to 1920px and approximately 192 KiB per image, with a 56 MiB encoded photo budget (approximately 42 MiB of JPEGs) and a 64 MiB complete backup limit. Existing saved photos are unchanged; use the latest release when restoring higher-resolution backups.
 - Documentation modal shows a visible Add photo action and remaining slots after a photo is attached.
 
 - Accomplishments PDFs include daily documentation photographs and captions beneath the matching date.
