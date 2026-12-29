@@ -1,0 +1,1155 @@
+'use strict';
+const GOAL=486*60, DEMO_MODE=typeof location!=='undefined'?new URLSearchParams(location.search).get('demo'):'', DEMO=['1','full','setup'].includes(DEMO_MODE), DEMO_SETUP=DEMO_MODE==='setup', FULL_DEMO=DEMO_MODE==='full', KEY=DEMO_SETUP?'ojt-track-486-demo-setup-v1':FULL_DEMO?'ojt-track-486-demo-full-v1':DEMO?'ojt-track-486-demo-v1':'ojt-track-486-v1';
+const icons={share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4m-7 7 7 4"/>',camera:'<rect x="3" y="6" width="18" height="15" rx="4"/><path d="m8 6 2-3h4l2 3"/><circle cx="12" cy="13" r="3.5"/>',image:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.7"/><path d="m4 17 5-5 4 4 3-3 5 5"/>',back:'<path d="M19 12H5m6-6-6 6 6 6"/>',person:'<circle cx="12" cy="8" r="3.5"/><path d="M4 20v-2a8 8 0 0 1 16 0v2"/>',shield:'<path d="M12 3 3.5 6.5v5.3c0 5 4 8 8.5 9.2 4.5-1.2 8.5-4.2 8.5-9.2V6.5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',device:'<rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10 18h4"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',logout:'<path d="M10 17l5-5-5-5M15 12H3m12-9h5v18 h-5"/>',more:'<circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.5 5-5 2.5 2.5-5 5-2.5Z"/>',home:'<path d="M3 10.5 10.5 3.5a2.2 2.2 0 0 1 3 0l7.5 7v8.8a1.8 1.8 0 0 1-1.8 1.7H15v-6a3 3 0 0 0-6 0v6H4.8A1.8 1.8 0 0 1 3 19.3z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/>',clipboard:'<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/>',check:'<path d="m5 12 4 4L19 6"/>',list:'<path d="m3 6 2 2 3-4m-5 9 2 2 3-4m-5 9 2 2 3-4M12 6h9M12 13h9M12 20h9"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="8"/>',plus:'<path d="M12 5v14M5 12h14"/>',moon:'<path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/>',menu:'<path d="M4 8h16M4 16h12"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7 h.01"/>',chart:'<path d="M4 4v16h16M8 15v-4m4 4V7m4 8V5"/>',edit:'<path d="m4 16 11-11 4 4L8 20H4v-4ZM13 7l4 4"/>',trash:'<path d="M4 6h16M10 6V3h4v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',upload:'<path d="M12 15V3m-5 5 5-5 5 5M4 17v4h16v-4"/>',printer:'<path d="M6 8V3h12v5M6 17H3v-9h18v9 h-3M6 14h12v7H6zM17 11h1"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',chevron:'<path d="m9 6 6 6-6 6"/>',alert:'<path d="M12 3 2 20h20L12 3ZM12 9v5m0 3 h.01"/>'};
+function ico(k){if(k==='compass')return '<img class="brand-logo" src="logo.png" alt="" aria-hidden="true">';return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[k]||icons.file)+'</svg>'}
+// Navigation icons use matching solid variants only for the active screen.
+icons.dashboard='<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>';
+const solidNav={
+ dashboard:'<rect x="2.7" y="2.7" width="8.4" height="8.4" rx="2.3"/><rect x="12.9" y="2.7" width="8.4" height="8.4" rx="2.3"/><rect x="2.7" y="12.9" width="8.4" height="8.4" rx="2.3"/><rect x="12.9" y="12.9" width="8.4" height="8.4" rx="2.3"/>',
+ home:'<path d="M3 10.2a1.8 1.8 0 0 1 .58-1.3l6.94-6.46a2.2 2.2 0 0 1 2.96 0l6.94 6.46A1.8 1.8 0 0 1 21 10.2v8.9a2 2 0 0 1-2 2 h-4v-6a3 3 0 0 0-6 0v6H5a2 2 0 0 1-2-2z"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path class="nav-cutout" d="M12 6.8v5.5l3.7 2.4"/>',
+ calendar:'<rect x="2.6" y="4.4" width="18.8" height="17" rx="3.2"/><path class="nav-cutout" d="M7 3.8v4M17 3.8v4M3 10h18M8 15.5h2m4 0h2"/>',
+ clipboard:'<rect x="4.8" y="4.4" width="14.4" height="16.8" rx="2.6"/><rect x="8" y="2.5" width="8" height="5" rx="1.5"/><path class="nav-cutout" d="M9.2 6.7h5.6M9 12h6m-6 4h6"/>',
+ list:'<circle cx="5.4" cy="5.4" r="3.1"/><circle cx="5.4" cy="12" r="3.1"/><circle cx="5.4" cy="18.6" r="3.1"/><rect x="11" y="4" width="10.5" height="2.8" rx="1.4"/><rect x="11" y="10.6" width="10.5" height="2.8" rx="1.4"/><rect x="11" y="17.2" width="10.5" height="2.8" rx="1.4"/><path class="nav-cutout tiny" d="m3.9 5.4 1 1 1.9-2m-2.9 7.6 1 1 1.9-2m-2.9 7.6 1 1 1.9-2"/>'
+};
+function navIco(k,active){return active&&solidNav[k]?'<svg class="nav-filled" viewBox="0 0 24 24" aria-hidden="true">'+solidNav[k]+'</svg>':ico(k)}
+const screens=[['overview','Dashboard','dashboard'],['daily','Daily log','clock'],['attendance','Attendance','calendar'],['weekly','Weekly reports','clipboard'],['checklist','Requirements','list'],['settings','Account details','settings']];
+const mobileNavLabels={overview:'Dashboard',daily:'Log',attendance:'Calendar',weekly:'Reports',checklist:'Checklist'};
+const profileScreens={profile:'Profile',settings:'Account details',inbox:'Notifications',security:'Security & privacy',appearance:'App settings',notifications:'Notification settings',reminders:'Reminders',backup:'Data & backup',shareApp:'Share app',about:'About OJT Time Tracker'};const isProfileScreen=s=>Object.hasOwn(profileScreens,s);let profileReturn={screen:'overview',y:0,page:1},profileTrail=[];
+const groups=[['Before deployment',['Application letter and résumé','Internship request form','Validated certificate of registration','Endorsement / recommendation letter','Host training establishment acceptance letter','MOA / MOU or approved training agreement','Internship contract / plan','Pre-internship orientation','Medical certificate','Notarized parental consent','Insurance coverage confirmation']],['During internship',['Student intern attendance sheet','Weekly activity reports with supervisor ratings and signatures','Record work activities and accomplishments','Report any incidents to supervisor and coordinator']],['Completion & portfolio',['Certificate of completion signed by HTE','HTE evaluation report','Post-internship seminar','Internship report / portfolio','Internship report approval sheet','Transmittal','Internship report presentation','Course checklist','Approved internship report']]];
+const blank=()=>({version:1,profile:{name:'',start:'',host:'',department:'',supervisor:'',schedule:'8'},entries:[],reviews:{},checks:{},checkDetails:{},notificationPrefs:{setup:true,reports:true,requirements:true,milestone:true,attendance:true,custom:true,backup:true},theme:'light',inboxEvents:[],reminders:[]});
+const by=id=>document.getElementById(id), main=()=>by('main');const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=n=>(Math.round(n/60*100)/100).toLocaleString('en-PH',{maximumFractionDigits:2});const hr=n=>fmt(n)+' h';const hourText=v=>safe(v).replace(/(\d)[ \u202f]h\b/g,'$1 <span class="hour-unit">h</span>');const hrDisplay=n=>hourText(hr(n));const roundPct=n=>Math.min(100,Math.round(n/GOAL*1000)/10);const iso=d=>d.toISOString().slice(0,10);const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const dateObj=s=>new Date(s+'T12:00:00Z');const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&!isNaN(dateObj(s))&&iso(dateObj(s))===s;const add=(s,n)=>{const d=dateObj(s);d.setUTCDate(d.getUTCDate()+n);return iso(d)};const dateLabel=s=>validDate(s)?dateObj(s).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):'—';const short=s=>validDate(s)?dateObj(s).toLocaleDateString('en-PH',{month:'short',day:'numeric',timeZone:'UTC'}):'—';const monday=s=>add(s,-((dateObj(s).getUTCDay()+6)%7));const sunday=s=>add(s,6-((dateObj(s).getUTCDay()+6)%7));const timeValue=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s||'')?(+s.slice(0,2))*60+(+s.slice(3)):NaN;const showTime=s=>s?String(+s.slice(0,2)%12||12)+':'+s.slice(3)+' '+(+s.slice(0,2)>=12?'PM':'AM'):'—';
+function calculateSingle(e){if(e.status!=='Present')return {minutes:0,error:''};let a=[e.amIn,e.amOut,e.pmIn,e.pmOut],pairs=[];for(let i=0;i<4;i+=2){if(!a[i]&&!a[i+1])continue;if(!a[i]||!a[i+1])return {minutes:0,error:'Complete both times in each shift.'};const start=timeValue(a[i]),end=timeValue(a[i+1]);if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return {minutes:0,error:'Time out must be after time in.'};pairs.push([start,end])}if(!pairs.length)return {minutes:0,error:'Enter at least one complete shift.'};if(pairs.length===2&&pairs[1][0]<pairs[0][1])return {minutes:0,error:'Shifts cannot overlap.'};return {minutes:pairs.reduce((n,p)=>n+p[1]-p[0],0),error:''}}
+// An attendance day can contain multiple separately editable work logs. Credit the
+// union of actual time intervals (never count a minute twice).
+function logsOf(e){return Array.isArray(e.logs)&&e.logs.length?e.logs:[{amIn:e.amIn,amOut:e.amOut,pmIn:e.pmIn,pmOut:e.pmOut,notes:e.notes}]}
+function spansOf(e,slot){return logsOf(e).flatMap(l=>['am','pm'].filter(k=>!slot||k===slot).map(k=>[timeValue(l[k+'In']),timeValue(l[k+'Out'])]).filter(([a,b])=>Number.isFinite(a)&&Number.isFinite(b)&&b>a))}
+function unionSpans(spans){let out=[];for(let [a,b] of spans.slice().sort((x,y)=>x[0]-y[0])){let prev=out.at(-1);if(prev&&a<=prev[1])prev[1]=Math.max(prev[1],b);else out.push([a,b])}return out}
+const spanMinutes=spans=>unionSpans(spans).reduce((n,[a,b])=>n+b-a,0);
+const clockValue=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function calculate(e){if(!Array.isArray(e.logs))return calculateSingle(e);if(e.status!=='Present'||!e.logs.length)return {minutes:0,error:'Invalid work logs.'};for(let l of e.logs){if(!l||['amIn','amOut','pmIn','pmOut','notes'].some(k=>typeof l[k]!=='string'))return {minutes:0,error:'Invalid work log.'};let r=calculateSingle({...l,status:'Present'});if(r.error)return r}return {minutes:spanMinutes(spansOf(e)),error:''}}
+function logFrom(e){return {amIn:e.amIn||'',amOut:e.amOut||'',pmIn:e.pmIn||'',pmOut:e.pmOut||'',notes:e.notes||''}}
+function aggregateDay(e,logs){let r={...e,logs:logs.map(logFrom),notes:logs.map(l=>l.notes.trim()).filter(Boolean).join('\n')};for(let slot of ['am','pm']){let sp=unionSpans(spansOf(r,slot));r[slot+'In']=sp.length?clockValue(sp[0][0]):'';r[slot+'Out']=sp.length?clockValue(sp.at(-1)[1]):''}return r}
+function mergeDay(existing,data){if(existing.status!=='Present'||data.status!=='Present')return {error:'This day has a different attendance status. Edit the saved day to change it.'};let ls=logsOf(existing),newLog=logFrom(data);if(ls.some(l=>Object.keys(newLog).every(k=>l[k]===newLog[k])))return {error:'This exact work log is already saved. Add different times or accomplishments.'};let day=aggregateDay(existing,[...ls,newLog]);if(existing.scheduled===''&&data.scheduled!=='')day.scheduled=data.scheduled;return {day,added:calculate(day).minutes-calculate(existing).minutes}}
+function slotTimes(e,slot,index){let sp=unionSpans(spansOf(e,slot));return sp.map(pair=>clockValue(pair[index])).join(' / ')}
+function slotText(e,slot,side){let sp=unionSpans(spansOf(e,slot));return sp.length?sp.map(pair=>safe(showTime(clockValue(pair[side])))).join('<br>'):'—'}
+function slotRanges(e,slot){let sp=unionSpans(spansOf(e,slot));return sp.length?sp.map(([a,b])=>safe(showTime(clockValue(a))+' – '+showTime(clockValue(b)))).join('<br>'):'—'}
+function sampleReminders(){return []}
+function sampleData(){
+ const d=blank(),dates=[];
+ for(let i=0;dates.length<50;i++){let day=add(today(),-i),w=dateObj(day).getUTCDay();if(w!==0&&w!==6)dates.push(day)}
+ dates.reverse();d.profile={name:'Demo Student',start:dates[0],host:'Sample Training Office',department:'Information Technology',supervisor:'Demo Supervisor',schedule:'8'};d.demo=true;d.reminders=sampleReminders();
+ const tasks=['Reviewed interface requirements','Updated technical documentation','Tested mobile and desktop layouts','Organized digital files and verified records','Prepared weekly activity report','Resolved validation warnings','Assisted with workstation setup','Reviewed forms and checked accessibility','Documented user feedback and test results'];
+ d.entries=dates.map((date,i)=>{
+  let status=i%13===6?'Absent':i%17===9?'Leave':i%19===8?'Day off':i%23===11?'Holiday':'Present';
+  if(i===dates.length-1)status='Present';
+  let e={date,status,amIn:status==='Present'?'08:00':'',amOut:status==='Present'?'12:00':'',pmIn:status==='Present'?'13:00':'',pmOut:status==='Present'?(i%7===4?'16:00':'17:00'):'',scheduled:status==='Holiday'||status==='Day off'?'0':'8',notes:status==='Present'?tasks[i%tasks.length]+'\n'+tasks[(i+3)%tasks.length]:'Sample '+status.toLowerCase()};
+  if(status==='Present'&&i%12===3){e.pmIn='';e.pmOut='';}
+  if(status==='Present'&&(i%15===1||i===dates.length-1)){let first={...e,pmIn:'',pmOut:'',notes:tasks[i%tasks.length]},second={...e,amIn:'',amOut:'',notes:tasks[(i+3)%tasks.length]};e=aggregateDay(e,[first,second]);}
+  return e;
+ });
+ // Include recorded, draft and awaiting-sign-off review states; every score is fictitious.
+ const weeksMap=new Map();for(const e of d.entries){const end=sunday(e.date);if(!weeksMap.has(end))weeksMap.set(end,[]);weeksMap.get(end).push(e);}
+ const all=[...weeksMap.entries()];all.forEach(([end,es],i)=>{if(end>=today()||i%4===2)return;let activityRatings={};for(const e of es.filter(x=>x.status==='Present'))e.notes.split(/\r?\n/).filter(Boolean).forEach((_,j)=>activityRatings[e.date+'-'+j]=['4.00','4.25','4.50','4.75'][(i+j)%4]);d.reviews[end]={rating:i%2?'4.50':'4.25',signed:i%4===1?'':end,remarks:i%4===1?'Sample draft review — awaiting supervisor signature.':'Sample feedback: accurate records and timely completion of assigned activities.',activityRatings};});
+ // Representative progress across all three stages.
+ const counts=[9,3,4];groups.forEach((g,i)=>g[1].forEach((_,j)=>{d.checks[i+'-'+j]=j<counts[i]}));
+ return d;
+}
+function underrun(e){return e.scheduled!==''&&Number.isFinite(Number(e.scheduled))?Math.max(0,Math.round(Number(e.scheduled)*60)-calculate(e).minutes):0}
+function validateEntry(e,p,old=''){if(!validDate(e.date))return 'Choose a valid date.';if(p.start&&e.date<p.start)return 'Date is earlier than your approved start date.';if(e.date>today())return 'Do not log future attendance.';if(state.entries.some(x=>x.date===e.date&&x.date!==old))return 'This date already exists. Edit its entry instead.';if(!['Present','Absent','Holiday','Day off','Leave'].includes(e.status))return 'Select attendance status.';if(e.scheduled!==''&&(!Number.isFinite(Number(e.scheduled))||+e.scheduled<0||+e.scheduled>24))return 'Scheduled hours must be between 0 and 24.';if(e.status!=='Present'&&[e.amIn,e.amOut,e.pmIn,e.pmOut].some(Boolean))return 'Clear shift times for non-present days.';return calculate(e).error}
+let state=DEMO_SETUP?{...blank(),demo:true}:DEMO?sampleData():blank(),storageWarning=false,lastPersisted=null;try{let saved=localStorage.getItem(KEY);lastPersisted=saved;if(saved){let data=JSON.parse(saved);if(data.version===1&&Array.isArray(data.entries))state={...blank(),...data,profile:{...blank().profile,...data.profile},reminders:data.reminders??(DEMO?sampleReminders():[])}}}catch(e){storageWarning=true}
+let railPinned=false,railMouse=false;const desktopQuery=typeof window!=='undefined'?window.matchMedia('(min-width:851px)'):{matches:false};function syncRail(){const sb=by('sidebar'),toggle=by('railToggle');if(!sb||!toggle)return;const keyFocus=!!sb.querySelector(':focus-visible');const open=desktopQuery.matches&&(railPinned||railMouse||keyFocus);document.body.classList.toggle('rail-open',open);sb.classList.toggle('rail-expanded',open);toggle.setAttribute('aria-pressed',String(railPinned));}let screen='overview',filter='',statusFilter='All',page=1,month=today().slice(0,7),attendanceSelected='',calendarMode='month',weekSelected=FULL_DEMO?Object.keys(state.reviews).filter(k=>state.reviews[k].signed).at(-1)||'':'',chartWeek=FULL_DEMO?add(monday(today()),-7):monday(today()),checkTab=0,previousCheckTab=0,previousScreen='overview',reviewMode=false,toastTimer;
+// View state is tab-local and separate from all student records and backups.
+const VIEW_KEY=KEY+'-view-v1';
+function validScreen(value){return value==='documentation'||screens.some(x=>x[0]===value)||isProfileScreen(value)}
+function readViewState(){
+ try{
+  const v=JSON.parse(sessionStorage.getItem(VIEW_KEY)||'null');
+  if(!v||!validScreen(v.screen))return null;
+  const locationOf=(x,fallback)=>x&&validScreen(x.screen)?{screen:x.screen,y:Number.isFinite(x.y)?Math.max(0,x.y):0,page:Number.isInteger(x.page)&&x.page>0?x.page:1}:fallback;
+  screen=v.screen;previousScreen=screen;reviewMode=screen==='weekly'&&v.reviewMode===true;
+  if(typeof v.filter==='string')filter=v.filter.slice(0,300);
+  if(['All','Present','Absent','Holiday','Day off','Leave'].includes(v.statusFilter))statusFilter=v.statusFilter;
+  if(Number.isInteger(v.page)&&v.page>0)page=v.page;
+  if(typeof v.month==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(v.month)&&v.month>='1900-01'&&v.month<='2100-12')month=v.month;
+  if(typeof v.attendanceSelected==='string'&&validDate(v.attendanceSelected))attendanceSelected=v.attendanceSelected;
+  if(['month','year'].includes(v.calendarMode))calendarMode=v.calendarMode;
+  if(typeof v.weekSelected==='string'&&validDate(v.weekSelected))weekSelected=v.weekSelected;
+  if(typeof v.chartWeek==='string'&&validDate(v.chartWeek))chartWeek=v.chartWeek;
+  if(Number.isInteger(v.checkTab)&&v.checkTab>=0&&v.checkTab<groups.length)checkTab=previousCheckTab=v.checkTab;
+  profileReturn=locationOf(v.profileReturn,profileReturn);
+  profileTrail=Array.isArray(v.profileTrail)?v.profileTrail.slice(-20).map(x=>locationOf(x,null)).filter(Boolean):[];
+  if(validDate(v.clockDay)){clockRenderDay=v.clockDay;syncCalendarClock()}
+  return locationOf(v,{screen,y:0,page});
+ }catch(e){return null}
+}
+function rememberView(){
+ try{sessionStorage.setItem(VIEW_KEY,JSON.stringify({screen,filter,statusFilter,page,month,attendanceSelected,calendarMode,weekSelected,chartWeek,checkTab,profileReturn,profileTrail,reviewMode,clockDay:clockRenderDay,y:typeof window!=='undefined'?window.scrollY||0:0}))}catch(e){}
+}
+// Events are created only for committed actions. Demo samples are clearly fictional.
+const INBOX_READ_KEY=KEY+'-inbox-read-v1';
+const eventIcons={log:'clock',review:'clipboard',requirements:'list',setup:'person',milestone:'check',delete:'trash'};
+function validInboxEvent(e){return !!e&&Object.hasOwn(eventIcons,e.kind)&&Number.isFinite(e.at)&&e.at>0&&e.at<=Date.now()+60000&&typeof e.title==='string'&&e.title.length<=160&&typeof e.desc==='string'&&e.desc.length<=300&&(!e.date||validDate(e.date))&&(!e.week||validDate(e.week))&&(e.tab===undefined||Number.isInteger(e.tab)&&e.tab>=0&&e.tab<groups.length)}
+function demoInboxEvents(){
+ return entries().filter(e=>e.date<today()).slice(-5).reverse().map((e,i)=>({kind:'log',at:Date.parse(e.date+'T17:05:00+08:00'),title:e.status==='Present'?'Attendance saved':'Attendance status recorded',desc:dateLabel(e.date)+' · '+(e.status==='Present'?hr(calculate(e).minutes)+' credited':e.status),date:e.date}))
+}
+function inboxEvents(){return (Array.isArray(state.inboxEvents)&&state.inboxEvents.length?state.inboxEvents:DEMO?demoInboxEvents():[]).filter(validInboxEvent).sort((a,b)=>b.at-a.at).slice(0,100)}
+function readAt(){try{return Number(localStorage.getItem(INBOX_READ_KEY))||0}catch{return 0}}
+function unreadEvents(){const last=readAt();return inboxEvents().filter(e=>e.at>last).length}
+const NOTICE_SEEN_KEY=KEY+'-notice-seen-v1';
+let inboxReadCutoff=0,noticeSeenCache={};
+function stampedNotices(){
+ const notices=profileAlerts(), now=Date.now();let old=noticeSeenCache;
+ try{const saved=JSON.parse(localStorage.getItem(NOTICE_SEEN_KEY)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))old=saved}catch(e){}
+ const next={};const rows=notices.map(n=>{
+  const legacyKey=JSON.stringify([n.screen,n.week||'',n.title,n.desc,n.dueAt||0,n.reminderId||'']);
+  const key=JSON.stringify([n.screen,n.week||'',n.date||'',n.tab??'',n.title,n.dueAt||0,n.reminderId||'',n.cycle||'']);
+  let at=Number(old[key]??(n.cycle?undefined:old[legacyKey]));if(!Number.isFinite(at)||at<=0||at>now)at=now;next[key]=at;return {...n,seenAt:at}
+ });
+ noticeSeenCache=next;try{if(JSON.stringify(old)!==JSON.stringify(next))localStorage.setItem(NOTICE_SEEN_KEY,JSON.stringify(next))}catch(e){}
+ return rows
+}
+function markInboxRead(){inboxReadCutoff=readAt();stampedNotices();try{localStorage.setItem(INBOX_READ_KEY,String(Date.now()))}catch(e){}}
+const NOTICE_STATUS_KEY=KEY+'-notice-status-v1';
+let noticeStatusCache={};
+function noticeStatuses(){try{const value=JSON.parse(localStorage.getItem(NOTICE_STATUS_KEY)||'{}');if(value&&typeof value==='object'&&!Array.isArray(value))return value}catch(e){}return noticeStatusCache}
+function setNoticeStatus(key,value){const marks=noticeStatuses();marks[key]=value;noticeStatusCache=Object.fromEntries(Object.entries(marks).slice(-400));try{localStorage.setItem(NOTICE_STATUS_KEY,JSON.stringify(noticeStatusCache))}catch(e){}}
+function inboxCount(){return notificationFeed().filter(n=>n.unread).length}
+function updateInboxBadge(){
+ const button=by('inboxButton'),badge=by('inboxBadge');if(!button||!badge)return;let n=inboxCount();badge.textContent=n>99?'99+':String(n);badge.hidden=!n;button.setAttribute('aria-label','Inbox'+(n?', '+n+' alerts':''));button.hidden=isProfileScreen(screen);by('inboxSettings').hidden=true;
+}
+let lastSavedHours=total(),lastCommittedSnapshot=JSON.stringify(state);
+function rollbackSavedState(message){
+ state=JSON.parse(lastCommittedSnapshot);lastSavedHours=total();storageWarning=true;
+ by('savedLabel').textContent='Not saved · Reload';toast(message);return false
+}
+function save(event=null){
+ let raw;
+ try{
+  const current=localStorage.getItem(KEY);if(current!==lastPersisted)return rollbackSavedState('Another tab changed the records. Your unsaved changes were rolled back. Reload before saving.');
+  if(event&&JSON.stringify(state)!==lastCommittedSnapshot){
+   const at=Date.now(),items=[{...event,at}];
+   if(lastSavedHours<GOAL&&total()>=GOAL&&pref('milestone'))items.unshift({kind:'milestone',at,title:'486-hour target reached',desc:'Review your completion requirements.',tab:2});
+   state.inboxEvents=[...items,...inboxEvents()].filter(validInboxEvent).slice(0,100)
+  }
+  raw=JSON.stringify(state);localStorage.setItem(KEY,raw);
+ }catch(e){return rollbackSavedState('Storage unavailable. Unsaved changes were rolled back. Export a backup or reload.')}
+ lastPersisted=raw;lastCommittedSnapshot=raw;lastSavedHours=total();storageWarning=false;by('savedLabel').textContent='Saved on device';return true
+}
+const RECOVERY_KEY=KEY+'-pre-restore-v1';
+function readRecoveryCopy(){
+ try{const raw=localStorage.getItem(RECOVERY_KEY);if(!raw)return null;const copy=JSON.parse(raw);return copy&&Number.isFinite(copy.at)&&validBackupObject(copy.data)&&copy.data.version===1?copy:null}catch(e){return null}
+}
+function restoreSafely(data){
+ if(!validateBackup(data))return false;
+ try{
+  if(localStorage.getItem(KEY)!==lastPersisted)return rollbackSavedState('Another tab changed the records. Reload before restoring.');
+  localStorage.setItem(RECOVERY_KEY,JSON.stringify({at:Date.now(),data:JSON.parse(lastCommittedSnapshot)}));
+ }catch(e){toast('Could not save a recovery copy. Your current records were not changed.');return false}
+ state={...blank(),...data,profile:{...blank().profile,...data.profile}};
+ if(!save())return false;
+ return true
+}
+function toast(msg){by('toast').textContent=msg;by('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>by('toast').classList.remove('show'),3200)}
+function allEntries(){return [...state.entries].sort((a,b)=>a.date.localeCompare(b.date))}
+function activeEntry(e,start=state.profile.start){return validDate(start)&&e.date>=start&&e.date<=today()}
+function entries(){return allEntries().filter(e=>activeEntry(e))}
+function excludedEntries(){return allEntries().filter(e=>!activeEntry(e))}
+function total(es=entries()){return es.reduce((n,e)=>n+calculate(e).minutes,0)}
+function weeks(){if(!state.profile.start)return [];let end=sunday(state.profile.start),last=entries().at(-1)?.date||state.profile.start;let out=[],start=state.profile.start,i=1;while(start<=last&&i<1000){let es=entries().filter(e=>e.date>=start&&e.date<=end);let minutes=total(es);out.push({index:i,start,end,es,minutes,key:end,review:state.reviews[end]||{}});start=add(end,1);end=add(end,7);i++}return out}
+function invalidate(date){const k=sunday(date);if(state.reviews[k]){delete state.reviews[k].signed;delete state.reviews[k].rating;delete state.reviews[k].activityRatings}}
+function hasRecordedReview(w){const r=state.reviews[w];return !!(r&&(r.signed||r.rating||Object.keys(r.activityRatings||{}).length))}
+function affectedReviewWeeks(dates){return [...new Set(dates.filter(validDate).map(sunday))].filter(hasRecordedReview).sort()}
+function reviewFingerprint(e){if(!e)return '';return JSON.stringify([e.date,e.status,e.scheduled??'',logsOf(e).map(l=>[l.amIn||'',l.amOut||'',l.pmIn||'',l.pmOut||'',l.notes||''])])}
+function reviewedEntryImpact(oldDate,updated){return oldDate&&reviewFingerprint(state.entries.find(e=>e.date===oldDate))===reviewFingerprint(updated)?[]:affectedReviewWeeks([oldDate,updated.date])}
+function confirmReviewImpact(f,weeks){
+ if(!weeks.length)return true;
+ const key=weeks.join('|');let box=f.querySelector('.review-impact');
+ if(box&&box.dataset.key===key&&box.querySelector('input')?.checked)return true;
+ if(!box){box=document.createElement('div');box.className='review-impact';box.setAttribute('role','alert');const actions=f.querySelector('.form-actions');f.insertBefore(box,actions||null)}
+ box.dataset.key=key;box.innerHTML='<strong>Supervisor review affected</strong><p>Changing these records clears saved ratings and sign-off for '+(weeks.length===1?'the affected week':weeks.length+' affected weeks')+'. Keep the signed original before making changes.</p><label><input type="checkbox" aria-label="Confirm clearing affected supervisor reviews"> I understand and want to continue.</label>';
+ box.scrollIntoView({block:'nearest'});box.querySelector('input')?.focus({preventScroll:true});return false
+}
+function startReviewImpact(value){if(value===state.profile.start)return [];const affected=new Set();for(const e of state.entries)if(activeEntry(e,state.profile.start)!==activeEntry(e,value))affected.add(sunday(e.date));return [...affected].filter(w=>hasRecordedReview(w)&&state.entries.some(e=>sunday(e.date)===w&&activeEntry(e,value))).sort()}
+
+const attendanceTone={Present:{cls:'green',icon:'check',tone:'present'},Absent:{cls:'red',icon:'x',tone:'absent'},Holiday:{cls:'orange',icon:'calendar',tone:'holiday'},'Day off':{cls:'neutral',icon:'moon',tone:'dayoff'},Leave:{cls:'violet',icon:'file',tone:'leave'}};
+const statusStyle=status=>attendanceTone[status]||{cls:'neutral',icon:'clock',tone:'unlogged'};
+const statusChoices=['All','Present','Absent','Holiday','Day off','Leave'];
+function statusIcon(status){const st=statusStyle(status);return '<span class="status-picker-icon status-'+(status==='All'?'unlogged':st.tone)+'">'+ico(status==='All'?'list':st.icon)+'</span>'}
+function statusOptionList(active,scope){
+ return '<div class="status-options" role="group" aria-label="Attendance status">'+statusChoices.filter(v=>scope==='filter'||v!=='All').map(v=>'<button type="button" class="status-option '+(v===active?'selected':'')+'" data-action="'+(scope==='filter'?'chooseStatusFilter':'chooseEntryStatus')+'" data-id="'+safe(v)+'" aria-pressed="'+(v===active)+'">'+statusIcon(v)+'<span>'+safe(v==='All'?'All statuses':v)+'</span><span class="status-selected-mark">'+(v===active?ico('check'):'')+'</span></button>').join('')+'</div>'
+}
+function statusTrigger(active,scope,locked=false){
+ return '<button type="button" class="status-trigger" '+(scope==='filter'?'id="statusFilter" data-action="pickStatusFilter" aria-haspopup="dialog"':'data-action="toggleEntryStatus" aria-expanded="false"')+' aria-label="'+safe((scope==='filter'?'Filter attendance: ':'Attendance status: ')+active)+'" '+(locked?'disabled':'')+'>'+statusIcon(active)+'<span class="status-trigger-text">'+safe(active==='All'?'All statuses':active)+'</span><span class="status-trigger-chevron">'+ico('chevron')+'</span></button>'
+}
+function openStatusFilter(){
+ showDialog('<div class="dialog-head"><div><h2>Filter attendance</h2><small>Choose a status</small></div><button type="button" class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div>'+statusOptionList(statusFilter,'filter'))
+}
+function entryStatusField(active,locked){
+ return '<div class="field entry-status-field"><span>Attendance</span><input type="hidden" name="status" value="'+safe(active)+'">'+statusTrigger(active,'entry',locked)+'<div id="entryStatusOptions" hidden>'+statusOptionList(active,'entry')+'</div></div>'
+}
+function chooseEntryStatus(value){
+ if(!statusChoices.slice(1).includes(value))return;
+ const form=by('entryForm'),options=by('entryStatusOptions');if(!form||!options)return;
+ const button=form.querySelector('[data-action="toggleEntryStatus"]');if(!button||button.disabled)return;
+ form.elements.status.value=value;button.outerHTML=statusTrigger(value,'entry');options.innerHTML=statusOptionList(value,'entry');options.hidden=true;refreshCalc();form.querySelector('[data-action="toggleEntryStatus"]')?.focus({preventScroll:true})
+}
+function recentRow(e){const st=statusStyle(e.status);return '<button type="button" class="row recent-row" data-action="overviewDate" data-id="'+e.date+'" aria-label="'+safe('View '+dateLabel(e.date)+', '+e.status+', '+hr(calculate(e).minutes))+'"><span class="r-icon status-'+st.tone+'">'+ico(st.icon)+'</span><span class="row-body"><strong>'+safe(dateLabel(e.date))+'</strong><span class="recent-status">'+badge(e.status,st.cls)+'</span><small>'+safe(e.notes||'No accomplishment recorded')+'</small></span>'+badge(hr(calculate(e).minutes),st.cls)+'</button>'}
+function badge(text,cls=''){return '<span class="badge '+cls+'">'+hourText(text)+'</span>'}
+function btn(text,action,icon='',secondary=false){let kind=secondary?(['csv','csvall','backup','edit','add','daily'].includes(action)?'secondary soft':'secondary'):'primary';return '<button type="button" class="btn '+kind+'" data-action="'+safe(action)+'">'+(icon?ico(icon):'')+safe(text)+'</button>'}
+function heading(title,desc,action=''){return '<div class="heading"><div><h1>'+safe(title)+'</h1><p>'+safe(desc)+'</p></div>'+action+'</div>'}
+function section(title,desc='',action=''){return '<div class="section-head"><div><h2>'+safe(title)+'</h2>'+(desc?'<p>'+safe(desc)+'</p>':'')+'</div>'+action+'</div>'}
+function empty(title,desc,action=''){return '<div class="empty">'+ico('clipboard')+'<h3>'+safe(title)+'</h3><p>'+safe(desc)+'</p>'+action+'</div>'}
+function metric(label,val,desc,icon,go){return '<button class="card metric" data-screen="'+go+'"><span class="metric-top tone-'+safe(icon)+'">'+ico(icon)+safe(label)+'</span><strong>'+hourText(val)+'</strong><small>'+safe(desc)+'</small></button>'}
+function row(icon,title,desc,tail=''){return '<div class="row"><span class="r-icon tone-'+safe(icon)+'">'+ico(icon)+'</span><div class="row-body"><strong>'+safe(title)+'</strong><small>'+safe(desc)+'</small></div>'+tail+'</div>'}
+const expandedInfo=new Set();
+function disclosureState(){return '<span class="disclosure-state" aria-hidden="true"><span class="disclosure-show">Show</span><span class="disclosure-hide">Hide</span></span>'}
+function infoDisclosure(key,title,body,html=false){return '<details class="info-disclosure no-print" data-info-key="'+safe(key)+'"'+(expandedInfo.has(key)?' open':'')+'><summary><span class="info-disclosure-icon">'+ico('info')+'</span><strong>'+safe(title)+'</strong>'+disclosureState()+'</summary><div class="info-disclosure-body">'+(html?body:safe(body))+'</div></details>'}
+function startBanner(){if(!profileReady())return '<div class="banner">'+ico('info')+'<div><strong>Complete your internship profile</strong><br><span class="muted">Use confirmed placement details before you log hours.</span></div><button data-action="quickSetup">Set up</button></div>';if(state.profile.start>today())return '<div class="banner upcoming-ojt">'+ico('calendar')+'<div><strong>OJT has not started</strong><br><span class="muted">Your approved first day is '+safe(dateLabel(state.profile.start))+'. Actual attendance starts on that date.</span></div></div>';return ''}
+function weekHours(weekStart=monday(today()),es=entries()){
+ const days=Array.from({length:7},(_,i)=>{const d=add(weekStart,i),entry=es.find(e=>e.date===d),valid=entry&&entry.status==='Present'&&!calculate(entry).error;let am=valid?spanMinutes(spansOf(entry,'am')):0,pm=valid?calculate(entry).minutes-am:0;return {d,am,pm,minutes:am+pm,status:entry?.status||'Not logged'}});
+ const minutes=days.reduce((n,d)=>n+d.minutes,0),worked=days.filter(d=>d.minutes>0).length;
+ return {days,minutes,worked,average:worked?Math.round(minutes/worked):0,max:Math.max(8*60,...days.map(d=>d.minutes))};
+}
+function weeklyChart(){
+ if(chartWeek<monday(state.profile.start||today())||chartWeek>monday(today()))chartWeek=monday(today());
+ const {days,minutes,worked,average,max}=weekHours(chartWeek),start=days[0].d,end=days[6].d;
+ const bars=days.map(day=>{const isToday=day.d===today(),future=day.d>today(),val=day.minutes?fmt(day.minutes):day.status==='Not logged'?'—':'0';const title=dateLabel(day.d)+' · '+day.status+' · '+hr(day.minutes);
+ const stack=day.minutes?'<span class="week-stack" style="height:'+Math.max(3,day.minutes/max*100)+'%">'+(day.am?'<span class="week-segment am" style="flex:'+day.am+'"></span>':'')+(day.pm?'<span class="week-segment pm" style="flex:'+day.pm+'"></span>':'')+'</span>':'<span class="week-stack empty-bar"></span>';
+ return '<button class="week-day '+(isToday?'is-current':'')+(future?' is-future':'')+'" data-action="overviewDate" data-id="'+day.d+'" aria-label="'+safe(title+', view attendance')+'" title="'+safe(title)+'"><span class="week-num">'+val+'</span><span class="week-column">'+stack+'</span><span class="week-label">'+dateObj(day.d).toLocaleDateString('en-PH',{weekday:'short',timeZone:'UTC'})+'</span></button>'
+ }).join('');
+ return '<section class="card week-chart-card"><div class="week-chart-top"><div><span class="week-chart-kicker">'+(start===monday(today())?'THIS WEEK':'WEEKLY HOURS')+'</span><strong class="week-chart-total">'+fmt(minutes)+'<small class="hour-unit">h</small></strong></div><div class="week-chart-nav"><button data-action="chartWeek" data-id="-1" aria-label="Previous week" title="Previous week" '+(start<=monday(state.profile.start||today())?'disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span class="week-chart-range">'+safe(short(start)+' – '+short(end))+'</span><button data-action="chartWeek" data-id="1" aria-label="Next week" title="Next week" '+(start>=monday(today())?'disabled':'')+'>'+ico('chevron')+'</button></div></div><div class="week-chart-average"><span>Avg. per worked day</span><strong>'+hrDisplay(average)+'</strong><span class="week-chart-days">'+worked+' '+(worked===1?'day':'days')+' worked</span></div><div class="week-chart-bars" aria-label="Hours logged by day">'+bars+'</div><div class="week-chart-legend"><span><i class="am"></i>Morning</span><span><i class="pm"></i>Afternoon</span><span class="week-chart-hint">Tap a day</span></div></section>';
+}
+// A transparent estimate, not an official completion deadline.
+
+const WEEKDAY_NAMES=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function isValidWeekSchedule(s){return Array.isArray(s)&&[5,7].includes(s.length)&&s.every(v=>typeof v==='string'&&v.trim()!==''&&validScheduledHours(v))}
+function weekdayHours(p=state.profile){
+ if(isValidWeekSchedule(p.weeklySchedule)){const a=p.weeklySchedule.map(s=>Math.round(Number(s)*60));return a.length===5?[...a,0,0]:a}
+ const v=p.schedule;
+ if(!validScheduledHours(v)||v==='')return [0,0,0,0,0,0,0];
+ return [...Array(5).fill(Math.round(Number(v)*60)),0,0]
+}
+function scheduleForDate(date,p=state.profile){
+ if(!validDate(date))return 0;
+ const day=dateObj(date).getUTCDay(),holiday=PH_HOLIDAYS[date];
+ if(localClosure(date,p)||(holiday&&holiday.type!=='working'))return 0;
+ return weekdayHours(p)[(day+6)%7]
+}
+function isStandardWeek(a){return a.slice(0,5).every(x=>x===a[0])&&!a[5]&&!a[6]}
+function scheduleSummary(p=state.profile){const a=weekdayHours(p);return isStandardWeek(a)?hr(a[0])+'/day · Mon–Fri':hr(a.reduce((n,x)=>n+x,0))+'/week · Custom'}
+function scheduleMarkup(){
+ const a=weekdayHours();
+ return '<div class="schedule-editor">'+WEEKDAY_NAMES.map((day,i)=>'<label class="schedule-row"><span><strong>'+day+'</strong><small>Scheduled working hours</small></span><span class="schedule-number"><input type="number" name="day'+i+'" min="0" max="24" step="0.25" required aria-label="'+day+' hours" value="'+(a[i]/60)+'"><span>h</span></span></label>').join('')+'</div>'
+}
+function editWorkSchedule(){
+ showDialog('<div class="dialog-head"><div><h2>Work schedule</h2><small>Set your approved working days</small></div><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><form id="workScheduleForm">'+scheduleMarkup()+''+infoDisclosure('work-schedule','How your schedule works','Weekends default to 0. Enter only approved working hours. Estimates, reminders and new log defaults update; saved attendance does not change. National holidays and local closures are excluded.')+'<div class="err" id="scheduleError"></div><div class="form-actions"><button type="button" class="btn secondary" data-action="close">Cancel</button><button type="submit" class="btn">Save schedule</button></div></form>')
+}
+function persistWorkSchedule(values){
+ if(!isValidWeekSchedule(values))return false;
+ const normalized=values.map(v=>String(Number(v)));if(normalized.length===5)normalized.push('0','0');
+ const p={...state.profile};
+ if(isStandardWeek(normalized.map(Number))){p.schedule=normalized[0];delete p.weeklySchedule}
+ else{p.weeklySchedule=normalized}
+ state.profile=p;return save()
+}
+function saveWorkSchedule(form){const fd=new FormData(form),values=WEEKDAY_NAMES.map((_,i)=>String(fd.get('day'+i)??'').trim());if(!isValidWeekSchedule(values)){by('scheduleError').textContent='Enter 0–24 valid hours for every day.';return}if(!persistWorkSchedule(values)){by('scheduleError').textContent='Not saved. Reload and try again.';return}closeDialog();render();toast('Work schedule saved')}
+function newLogScheduledHours(date){const existing=state.entries.find(e=>e.date===date);return existing?existing.scheduled:String(scheduleForDate(date)/60)}
+
+
+function projectedCompletion(asOf=today(),profile=state.profile,records=entries()){
+ const sorted=[...records].filter(e=>validDate(profile.start)&&e.date>=profile.start&&e.date<=asOf).sort((a,b)=>a.date.localeCompare(b.date));
+ let credited=0;for(const e of sorted){credited+=calculate(e).minutes;if(credited>=GOAL)return {status:'complete',date:e.date,remaining:0,days:0}}
+ const remaining=GOAL-credited,a=weekdayHours(profile),uniform=isStandardWeek(a),minutes=uniform?a[0]:null;
+ if(!validDate(profile.start)||!a.some(v=>v>0))return {status:'setup',remaining};
+ let cursor=profile.start>asOf?profile.start:add(asOf,1),left=remaining,examined=0,firstWorkday="",days=0,fullShifts=0,partialMinutes=0;
+ while(left>0&&examined++<10000){
+  const plan=scheduleForDate(cursor,profile);
+  if(plan>0){if(!firstWorkday)firstWorkday=cursor;days++;if(left>=plan){fullShifts++;left-=plan}else{partialMinutes=left;left=0}}
+  if(left===0)break;cursor=add(cursor,1)
+ }
+ return left>0?{status:'unavailable',remaining}:{status:'estimate',date:cursor,days,remaining,minutes,uniform,firstWorkday,fullShifts,partialMinutes,calendarVerified:firstWorkday.slice(0,4)>='2026'&&cursor.slice(0,4)<='2027'}
+}
+function projectionShiftLabel(p){
+ if(p.uniform)return (p.fullShifts?p.fullShifts+' full '+hr(p.minutes)+' shift'+(p.fullShifts===1?'':'s'):'')+(p.partialMinutes?(p.fullShifts?' + ':'')+hr(p.partialMinutes)+(p.fullShifts?' final shift':''):'')+' · Mon–Fri';
+ return p.days+' scheduled workday'+(p.days===1?'':'s')+(p.partialMinutes?' · '+hr(p.partialMinutes)+' on final day':'')+' · Custom schedule'
+}
+
+function targetPlan(deadline,asOf=today(),profile=state.profile,records=entries()){
+ const p=projectedCompletion(asOf,profile,records);
+ if(p.status==='complete')return {status:'complete',remaining:0};
+ if(!validDate(profile.start)||!weekdayHours(profile).some(n=>n>0))return {status:'setup'};
+ const first=profile.start>asOf?profile.start:add(asOf,1);
+ if(!validDate(deadline)||deadline<first||deadline>add(first,366))return {status:'invalid',first};
+ let capacity=0,days=0,weeks=new Set();for(let d=first;d<=deadline;d=add(d,1)){const minutes=scheduleForDate(d,profile);if(minutes>0){capacity+=minutes;days++;weeks.add(monday(d))}}
+ const remaining=p.remaining,shortfall=Math.max(0,remaining-capacity);
+ return {status:days?'estimate':'noDays',remaining,capacity,days,weeks:weeks.size,shortfall,perDay:days?Math.ceil(remaining/days):0,perWeek:weeks.size?Math.ceil(remaining/weeks.size):0,calendarVerified:first.slice(0,4)>='2026'&&deadline.slice(0,4)<='2027'}
+}
+function openTargetPlan(){
+ const p=projectedCompletion(),first=state.profile.start>today()?state.profile.start:add(today(),1),last=add(first,366),date=p.status==='estimate'&&p.date<=last?p.date:first;
+ showDialog('<div class="dialog-head"><div><h2>Target finish date</h2><small>Explore dates. Estimates update automatically.</small></div><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><form id="targetPlanForm">'+inputfield('deadline','Finish by','date',date,'required min="'+first+'" max="'+last+'"')+'<div id="targetPlanResult" class="planner-result" aria-live="polite"></div><div class="form-actions">'+btn('Close','close','',true)+'</div></form>');
+ const f=by('targetPlanForm');let lastValue=null;
+ const update=()=>{const value=f.elements.deadline.value;if(value===lastValue)return;lastValue=value;showTargetPlan(f)};
+ f.elements.deadline.addEventListener('input',update);f.elements.deadline.addEventListener('change',update);update();
+}
+function showTargetPlan(f){
+ const p=targetPlan(String(new FormData(f).get('deadline')||'')),el=by('targetPlanResult');
+ if(p.status!=='estimate'){const msg=p.status==='complete'?'486-hour target reached.':p.status==='setup'?'Set your approved start and working schedule first.':p.status==='invalid'?'Choose a date from '+dateLabel(p.first)+' within one year.':'No scheduled workdays before the deadline. Choose a later date.';el.innerHTML='<div class="planner-empty">'+ico('info')+'<span>'+safe(msg)+'</span></div>';return}
+ const percent=Math.min(100,Math.round(p.capacity/p.remaining*1000)/10),tone=p.shortfall?'warn':'good';
+ const metric=(icon,label,value)=>'<div class="plan-metric"><span class="plan-metric-icon">'+ico(icon)+'</span><div><small>'+label+'</small><strong>'+hourText(value)+'</strong></div></div>';
+ el.innerHTML='<div class="planner-status '+tone+'"><div class="planner-status-top"><span class="planner-status-icon">'+ico(p.shortfall?'clock':'check')+'</span><div><small>Schedule outlook</small><strong>'+(p.shortfall?'Short by '+hrDisplay(p.shortfall):'On track for target')+'</strong></div><b class="planner-percent">'+percent+'%</b></div><progress aria-label="Scheduled coverage" value="'+percent+'" max="100"></progress><div class="planner-progress-label"><span>'+hrDisplay(p.capacity)+' available</span><span>'+hrDisplay(p.remaining)+' needed</span></div></div><div class="planner-grid">'+metric('calendar','Workdays',p.days)+metric('clock','Scheduled',hr(p.capacity))+metric('clock','Daily needed',hr(p.perDay))+metric('calendar','Weekly avg.',hr(p.perWeek))+'</div><div class="planner-note">'+ico('info')+'<small>'+(p.shortfall?'Ask your supervisor about approved extra shifts. ':'')+'Excludes known holidays, local closures and unfinished hours today.'+(p.calendarVerified?'':' Future holiday coverage is incomplete.')+'</small></div>';
+}
+function completionCard(){
+ const p=projectedCompletion(),done=p.status==='complete',estimate=p.status==='estimate';
+ const title=done?'Completion milestone':'Projected completion';
+ const date=done||estimate?safe(dateLabel(p.date)):p.status==='unavailable'?'Estimate unavailable':'Not set yet';
+ const header='<div class="completion-heading"><span class="completion-icon">'+ico(done?'check':'calendar')+'</span><div class="completion-copy"><span class="completion-label">'+title+'</span><strong>'+date+'</strong></div>'+(done?'<button class="btn secondary completion-next" data-action="completionNext">Next steps</button>':p.status==='setup'?'<button class="action-link" data-action="'+(profileReady()?'openWorkSchedule':'quickSetup')+'">Set up</button>':'')+'</div>';
+ let body='';
+ if(estimate){
+  const schedule=p.uniform?hr(p.minutes)+'/workday':'Custom schedule';
+  body='<div class="completion-stats" aria-label="Remaining internship requirements"><div><small>Hours remaining</small><strong class="completion-hours">'+hrDisplay(p.remaining)+'</strong></div><div><small>Workdays left</small><strong>'+p.days+' '+(p.days===1?'day':'days')+'</strong></div></div><div class="completion-foot"><small><b>'+safe(schedule)+'</b>'+ (p.uniform?' · Mon–Fri':'')+(p.partialMinutes?' · Final day '+safe(hr(p.partialMinutes)):'')+'</small><small>From '+safe(short(p.firstWorkday))+' · Known non-working holidays excluded. Local closures also excluded.'+(p.calendarVerified?'':' Holiday data beyond verified years is incomplete.')+'</small></div>';
+ }else if(done)body='<div class="completion-foot"><small>486-hour target reached. Supervisor verification is still required.</small></div>';
+ else body='<div class="completion-foot"><small>'+(p.status==='unavailable'?'Check your work schedule for a realistic completion estimate.':'Set your approved start date and working hours to see an estimate.')+'</small></div>';
+ return '<section class="card completion-card">'+header+body+(estimate?'<button class="btn secondary planner-btn" data-action="targetPlan">'+ico('calendar')+' Plan target date</button>':'')+'</section>';
+}
+function overview(){let mins=total(),pct=roundPct(mins),remain=Math.max(0,GOAL-mins),days=entries().filter(e=>calculate(e).minutes>0),ws=weeks().filter(w=>w.es.length),pending=ws.filter(w=>!w.review.signed).length,abs=entries().filter(e=>e.status==='Absent').length;
+const recent=entries().slice(-4).reverse();return heading('Dashboard','Your 486-hour internship, one day at a time.')+startBanner()+'<section class="card hero"><div><div class="eyebrow">Internship progress</div><div class="value"><span class="hero-completed">'+fmt(mins)+'<span class="hero-unit">h</span></span><small>/ 486 <span class="hour-unit">h</span></small></div><p class="muted">'+(remain?'Total logged hours':'Target reached. Complete your signed reports and portfolio.')+'</p></div><div class="ring" style="--p:'+pct+'%"><div><b>'+pct+'%</b><small>complete</small></div></div></section><div class="metrics">'+metric('Remaining',hr(remain),'Training hours','clock','daily')+metric('Worked days',days.length,abs+' absences','calendar','attendance')+metric('Reports',pending,'Awaiting sign-off','clipboard','weekly')+'</div>'+completionCard()+'<div class="stack">'+weeklyChart()+'</div><section class="card stack">'+section('Recent activity','Latest recorded days','<button class="action-link" data-screen="daily">View all</button>')+(recent.length?recent.map(recentRow).join(''):empty('No entries yet','Your attendance and accomplishments will appear here.'))+'</section>'}
+function excludedEntriesCard(){
+ const es=excludedEntries();if(!es.length)return '';
+ return '<details class="card excluded-entries no-print"><summary><span><strong>Before OJT · Excluded records</strong><small>'+es.length+' saved '+(es.length===1?'record':'records')+' · '+hr(total(es))+' not credited</small></span>'+disclosureState()+'</summary><p class="muted">These dates are outside your approved internship period. They are kept in your backup and are not counted in progress, attendance or reports. Correct the approved start date if they were actual OJT records; delete individual practice entries if you no longer need them.</p>'+es.map(e=>'<div class="row excluded-entry"><span class="r-icon tone-clock">'+ico('clock')+'</span><div class="row-body"><strong>'+safe(dateLabel(e.date))+'</strong><small>'+safe(e.status)+' · '+hr(calculate(e).minutes)+' excluded</small><small>'+safe(e.notes||'No activity notes')+'</small></div><button class="icon delete" data-action="delete" data-id="'+e.date+'" aria-label="Delete excluded record '+e.date+'">'+ico('trash')+'</button></div>').join('')+'</details>';
+}
+function openDailyDate(date){if(!validDate(date))return;filter=date;statusFilter='All';page=1;navigate('daily')}
+function defaultEntryDate(){return validDate(filter)&&filter<=today()&&(!state.profile.start||filter>=state.profile.start)?filter:today()}
+function daily(){let es=entries().reverse().filter(e=>(statusFilter==='All'||e.status===statusFilter)&&((e.date+' '+short(e.date)+' '+dateLabel(e.date)+' '+e.notes+' '+e.status).toLowerCase().includes(filter.trim().toLowerCase())));let pages=Math.max(1,Math.ceil(es.length/8));page=Math.min(page,pages);let shown=es.slice((page-1)*8,page*8);return heading('Daily log','Record your work and hours.')+startBanner()+'<section class="card">'+section('Attendance entries',es.length+(es.length===1?' record · ':' records · ')+hr(total(es)),btn('Add entry','add','plus'))+'<div class="filters"><div class="search-field">'+ico('search')+'<input type="search" id="search" placeholder="Date, task…" aria-label="Search by date, accomplishment, or attendance status" value="'+safe(filter)+'"></div>'+statusTrigger(statusFilter,'filter')+'</div>'+(validDate(filter)?'<div class="date-filter-note"><span>'+safe(dateLabel(filter))+'</span><button type="button" class="action-link" data-action="resetFilters">Clear date</button></div>':'')+(es.length?'<div class="table-wrap"><table><thead><tr><th>Date / status</th><th>Time</th><th>Hours</th><th>Accomplishments</th><th>Actions</th></tr></thead><tbody>'+shown.map(e=>'<tr><td class="no-wrap"><strong>'+short(e.date)+'</strong><br>'+badge(e.status,statusStyle(e.status).cls)+'</td><td class="no-wrap">'+slotRanges(e,'am')+'<br>'+slotRanges(e,'pm')+'</td><td class="no-wrap"><strong>'+hrDisplay(calculate(e).minutes)+'</strong>'+(underrun(e)?'<br><small>'+hr(underrun(e))+' under</small>':'')+'</td><td style="min-width:150px">'+safe(e.notes||'—').replace(/\n/g,'<br>')+(e.logs?.length>1?'<br><small>'+e.logs.length+' work logs</small>':'')+docDateButton(e.date)+'</td><td><div class="rowaction"><button data-action="edit" data-id="'+e.date+'" aria-label="Edit '+e.date+'">'+ico('edit')+'</button><button class="delete" data-action="delete" data-id="'+e.date+'" aria-label="Delete '+e.date+'">'+ico('trash')+'</button></div></td></tr>').join('')+'</tbody></table></div><div class="pagination"><small class="pagination-count">Showing '+((page-1)*8+1)+'–'+Math.min(page*8,es.length)+' of '+es.length+'</small><div class="pagination-control" role="group" aria-label="Attendance pages"><button type="button" data-action="prev" aria-label="Previous page" title="Previous page" '+(page===1?'disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span class="page-position" aria-live="polite" aria-label="Page '+page+' of '+pages+'">'+page+' / '+pages+'</span><button type="button" data-action="next" aria-label="Next page" title="Next page" '+(page===pages?'disabled':'')+'>'+ico('chevron')+'</button></div></div>':empty(entries().length?'No matching records':'No daily entries','Add an entry or change your filters.',entries().length?btn('Clear filters','resetFilters','x',true):''))+'</section>'+documentationShortcut()+excludedEntriesCard()+''+infoDisclosure('daily-hours','How hours are counted','Breaks between shifts do not count. Undertime is recorded separately and is not deducted twice. Only actual hours approved by your supervisor count toward the official requirement.')+''}
+// Nationwide dates from Presidential Proclamations 1006 (2026), 1427 (2027),
+ // and Eid proclamations 1189 and 1264 (2026). No guessed future movable dates.
+const PH_HOLIDAYS=Object.fromEntries([
+ ['2026-01-01','New Year’s Day','regular'],['2026-02-17','Chinese New Year','special'],['2026-02-25','EDSA People Power Anniversary','working'],['2026-03-20','Eid’l Fitr','regular'],['2026-04-02','Maundy Thursday','regular'],['2026-04-03','Good Friday','regular'],['2026-04-04','Black Saturday','special'],['2026-04-09','Araw ng Kagitingan','regular'],['2026-05-01','Labor Day','regular'],['2026-05-27','Eid’l Adha','regular'],['2026-06-12','Independence Day','regular'],['2026-08-21','Ninoy Aquino Day','special'],['2026-08-31','National Heroes Day','regular'],['2026-11-01','All Saints’ Day','special'],['2026-11-02','All Souls’ Day','special'],['2026-11-30','Bonifacio Day','regular'],['2026-12-08','Immaculate Conception','special'],['2026-12-24','Christmas Eve','special'],['2026-12-25','Christmas Day','regular'],['2026-12-30','Rizal Day','regular'],['2026-12-31','Last Day of the Year','special'],
+ ['2027-01-01','New Year’s Day','regular'],['2027-02-06','Chinese New Year','special'],['2027-02-25','EDSA People Power Anniversary','working'],['2027-03-25','Maundy Thursday','regular'],['2027-03-26','Good Friday','regular'],['2027-03-27','Black Saturday','special'],['2027-04-09','Araw ng Kagitingan','regular'],['2027-05-01','Labor Day','regular'],['2027-06-12','Independence Day','regular'],['2027-08-21','Ninoy Aquino Day','special'],['2027-08-30','National Heroes Day','regular'],['2027-11-01','All Saints’ Day','special'],['2027-11-02','All Souls’ Day','special'],['2027-11-30','Bonifacio Day','regular'],['2027-12-08','Immaculate Conception','special'],['2027-12-24','Christmas Eve','special'],['2027-12-25','Christmas Day','regular'],['2027-12-30','Rizal Day','regular'],['2027-12-31','Last Day of the Year','special']
+].map(([date,name,type])=>[date,{name,type}]));
+const holidayKind=h=>h.type==='regular'?'Regular holiday':h.type==='special'?'Special non-working day':'Special working day';
+function validLocalClosures(v){return validBackupObject(v)&&Object.keys(v).length<=366&&Object.entries(v).every(([d,t])=>validDate(d)&&typeof t==='string'&&t.trim()===t&&t.length>0&&t.length<=80)}
+function localClosure(date,p=state.profile){const v=p.localClosures;return v&&Object.hasOwn(v,date)&&typeof v[date]==='string'?v[date]:''}
+function calendarHoliday(date){return localClosure(date)&&(!PH_HOLIDAYS[date]||PH_HOLIDAYS[date].type==='working')?{name:localClosure(date),type:'local'}:PH_HOLIDAYS[date]||null}
+function calendarHolidayKind(h){return h.type==='local'?'Local closure':holidayKind(h)}
+function persistLocalClosure(date,label){
+ if(!validDate(date)||typeof label!=='string')return false;
+ const next={...(state.profile.localClosures||{})};label=label.trim();
+ if(label)next[date]=label;else delete next[date];
+ if(!validLocalClosures(next))return false;
+ const prior=state.profile;state.profile={...prior,localClosures:next};
+ if(!save()){state.profile=prior;return false}return true
+}
+function editLocalClosure(date){
+ if(!validDate(date))return;
+ const label=localClosure(date);
+ showDialog('<div class="dialog-head"><div><h2>Schedule exception</h2><small>'+safe(dateLabel(date))+'</small></div><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><form id="closureForm" data-date="'+safe(date)+'"><label class="field">Local holiday or closure<input name="label" type="text" maxlength="80" placeholder="e.g. Local fiesta or office closure" value="'+safe(label)+'"></label>'+infoDisclosure('local-closure','What a closure changes','This date is excluded from planned hours, completion estimates and missing-attendance reminders. Previously logged hours stay unchanged. Leave the field blank to remove the exception.')+'<div class="err" id="closureError"></div><div class="form-actions"><button type="button" class="btn secondary" data-action="close">Cancel</button><button type="submit" class="btn primary">Save</button></div></form>')
+}
+function saveLocalClosure(f){const label=String(new FormData(f).get('label')||'');if(!persistLocalClosure(f.dataset.date,label)){by('closureError').textContent='Unable to save the exception. Check the date and label.';return}closeDialog();render();toast(label.trim()?'Schedule exception saved':'Schedule exception removed')}
+function closureDetail(date){const label=localClosure(date);return '<section class="schedule-exception-row'+(label?' has-closure':'')+'"><div class="closure-content"><span class="closure-icon">'+ico('calendar')+'</span><div class="closure-copy"><strong>'+safe(label||'Schedule exception')+'</strong><small>'+(label?'Local closure · No scheduled hours':'Office closure or local holiday')+'</small></div></div><div class="closure-action"><button type="button" class="btn secondary soft" data-action="editClosure" data-id="'+safe(date)+'" aria-label="'+(label?'Edit closure':'Set closure')+'">'+ico(label?'edit':'plus')+(label?'Edit':'Set')+'</button></div></section>'}
+
+
+function monthStep(value,delta){let [y,m]=value.split('-').map(Number),n=y*12+m-1+delta,year=Math.floor(n/12),mon=n%12+1;return year<1900||year>2100?value:year+'-'+String(mon).padStart(2,'0')}
+function monthDates(value){const [y,m]=value.split('-').map(Number);return Array.from({length:new Date(Date.UTC(y,m,0)).getUTCDate()},(_,i)=>value+'-'+String(i+1).padStart(2,'0'))}
+function monthName(value,shortName=false){return dateObj(value+'-01').toLocaleDateString('en-PH',{month:shortName?'short':'long',year:shortName?undefined:'numeric',timeZone:'UTC'})}
+function holidaySource(year){const y=String(year);return y==='2026'?['2026 national calendar','https://pco.gov.ph/issuances/proclamation-no-1006-declaring-the-regular-holidays-and-special-non-working-days-for-the-year-2026/']:y==='2027'?['2027 national calendar','https://pco.gov.ph/issuances/proclamation-no-1427-declaring-the-regular-holidays-and-special-non-working-days-for-the-year-2027/']:null}
+function holidayFoot(year){const src=holidaySource(year);let note=src?'<a href="'+src[1]+'" target="_blank" rel="noopener">'+src[0]+'</a> · Nationwide dates'+(String(year)==='2026'?' incl. separately declared Eid holidays.':'. Eid dates pending official proclamation.'):'No verified holiday list loaded for '+safe(year)+'.';return infoDisclosure('calendar-source','Calendar sources & notes',note+' Confirm local and employer schedules separately.',true)}
+const calendarWeek=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function calendarNav(isYear){const year=month.slice(0,4),step=isYear?12:1;return '<div class="calendar-nav"><button class="icon calendar-nav-arrow" data-action="calendarStep" data-id="'+(-step)+'" aria-label="Previous '+(isYear?'year':'month')+'" '+(monthStep(month,-step)===month?'disabled':'')+'>'+ico('chevron')+'</button>'+(isYear?'<strong>'+safe(year)+'</strong>':'<label class="calendar-month-picker" aria-label="Choose report month"><strong>'+safe(monthName(month))+'</strong><span class="calendar-month-chevron" aria-hidden="true">'+ico('chevron')+'</span><input type="month" id="month" min="1900-01" max="2100-12" value="'+month+'" aria-label="Choose report month"></label>')+'<button class="icon calendar-nav-arrow" data-action="calendarStep" data-id="'+step+'" aria-label="Next '+(isYear?'year':'month')+'" '+(monthStep(month,step)===month?'disabled':'')+'>'+ico('chevron')+'</button></div><div class="calendar-mode"><button class="action-link" data-action="calendarMode" data-id="'+(isYear?'month':'year')+'">'+ico('calendar')+(isYear?'Month view':'Year view')+'</button><button class="action-link" data-action="calendarToday">Today</button></div>'}
+function annualCalendar(){const year=month.slice(0,4);return '<div class="mobile-attendance calendar-attendance"><section class="calendar-panel calendar-year-panel">'+calendarNav(true)+'<div class="year-grid">'+Array.from({length:12},(_,i)=>{const m=year+'-'+String(i+1).padStart(2,'0'),days=monthDates(m),first=dateObj(days[0]).getUTCDay();return '<button class="year-month '+(m===month?'current':'')+'" data-action="calendarMonth" data-id="'+m+'" aria-label="Open '+monthName(m)+'"><strong>'+monthName(m,true)+'</strong><div class="mini-month" aria-hidden="true">'+calendarWeek.map(w=>'<span class="mini-week">'+w[0]+'</span>').join('')+Array.from({length:first},()=>'<span></span>').join('')+days.map(d=>{const holiday=calendarHoliday(d);return '<span class="mini-day '+(holiday?'holiday-'+holiday.type:'')+(dateObj(d).getUTCDay()===0?' sunday':'')+'">'+Number(d.slice(-2))+'</span>'}).join('')+'</div></button>'}).join('')+'</div><div class="calendar-legend holiday-key"><span><i class="holiday-mark regular"></i>Regular holiday</span><span><i class="holiday-mark special"></i>Special non-working day</span><span><i class="holiday-mark working"></i>Special working day</span><span><i class="holiday-mark local"></i>Local closure</span></div>'+holidayFoot(year)+'</section></div>'}
+function shiftCard(label,e,slot){
+ const minutes=spanMinutes(spansOf(e,slot)),tone=slot==='am'?'morning':'afternoon';
+ return '<div class="shift-card '+tone+'"><div class="shift-heading"><span class="shift-icon">'+ico(slot==='am'?'sun':'clock')+'</span><small>'+safe(label)+'</small></div><div class="shift-line"><small>In</small><strong>'+slotText(e,slot,0)+'</strong></div><div class="shift-line"><small>Out</small><strong>'+slotText(e,slot,1)+'</strong></div><div class="shift-total"><small>Recorded</small><strong>'+hrDisplay(minutes)+'</strong></div></div>'
+}
+function logCredits(e){
+ let prior=[];return logsOf(e).map(l=>{const spans=spansOf({...l,status:'Present'});const entered=spanMinutes(spans),before=spanMinutes(prior);prior=[...prior,...spans];return {entered,credited:spanMinutes(prior)-before}})
+}
+function attendanceLogs(e){
+ if(e.status!=='Present')return '<div class="attendance-notes"><small>Work / remarks</small><p>'+safe(e.notes||'No accomplishment recorded').replace(/\n/g,'<br>')+'</p></div>';
+ const ls=logsOf(e),credits=logCredits(e),overlap=credits.some(x=>x.credited!==x.entered);
+ return '<div class="attendance-notes work-log-list"><div class="work-log-heading"><strong>Work logs</strong><span>'+ls.length+' '+(ls.length===1?'entry':'entries')+'</span></div>'+ls.map((l,i)=>{
+ const am=spansOf(l,'am'),pm=spansOf(l,'pm'),label=am.length&&pm.length?'Morning & afternoon':am.length?'Morning':'Afternoon',tone=am.length&&pm.length?'both':am.length?'morning':'afternoon';
+ const ranges=spansOf(l).map(([a,b])=>showTime(clockValue(a))+' – '+showTime(clockValue(b))).join(' · '),c=credits[i];
+ return '<div class="work-log-item '+tone+'"><span class="r-icon shift-log-icon">'+ico(am.length&&pm.length?'clock':am.length?'sun':'clock')+'</span><div><strong>'+safe(label)+(ls.length>1?' · Log '+(i+1):'')+'</strong><small>'+safe(ranges)+'</small><p>'+safe(l.notes||'No accomplishment recorded').replace(/\n/g,'<br>')+'</p>'+(c.entered!==c.credited?'<small>'+hr(c.entered)+' recorded · overlapping time excluded</small>':'')+'</div><span class="badge shift-log-hours" aria-label="'+safe(hr(c.credited)+' credited')+'">'+hrDisplay(c.credited)+'</span></div>'
+ }).join('')+(overlap?'<small class="muted">Only unique time is credited; overlapping minutes count once.</small>':'')+'</div>'
+}
+function attendanceMobile(days,es){
+ if(calendarMode==='year')return annualCalendar();
+ if(!days.includes(attendanceSelected)) attendanceSelected=days.includes(today())?today():(es[0]?.date||days[0]);
+ const selected=attendanceSelected, found=es.find(e=>e.date===selected), first=dateObj(days[0]).getUTCDay(), logged=new Map(es.map(e=>[e.date,e]));
+ const tone=e=>!e?'unlogged':statusStyle(e.status).tone;
+ const weekNames=calendarWeek;
+ const cells=Array.from({length:first},()=>'<span class="calendar-blank" aria-hidden="true"></span>').join('')+days.map(d=>{const e=logged.get(d), status=e?.status||'Not logged', holiday=calendarHoliday(d);return '<button type="button" class="calendar-day '+tone(e)+(d===selected?' selected':'')+(d===today()?' is-today':'')+(holiday?' holiday-'+holiday.type:'')+(dateObj(d).getUTCDay()===0?' sunday':'')+'" data-action="attendanceDate" data-id="'+d+'" aria-label="'+safe(dateLabel(d)+', '+status+(e?', '+hr(calculate(e).minutes):'')+(holiday?', '+holiday.name+' · '+calendarHolidayKind(holiday):''))+'" aria-pressed="'+(d===selected)+'" title="'+safe(holiday?holiday.name+' · '+calendarHolidayKind(holiday):status)+'"><span>'+Number(d.slice(-2))+'</span><i aria-hidden="true"></i>'+'</button>'}).join('');
+ const detail=found?'<div class="attendance-detail-content"><div class="attendance-detail-top">'+badge(found.status,statusStyle(found.status).cls)+'<div class="day-credit"><small>Credited</small><strong>'+hrDisplay(calculate(found).minutes)+'</strong></div></div>'+(found.status==='Present'?(underrun(found)?'<small>Undertime: '+hr(underrun(found))+'</small>':''):'')+attendanceLogs(found)+'</div>':'<div class="calendar-empty"><span class="r-icon tone-calendar">'+ico('clock')+'</span><div><strong>Not logged</strong><small>'+(selected>today()?'Future date':!state.profile.start?'Set your approved start date first.':selected<state.profile.start?'Before your internship start date.':'No attendance entry for this day.')+'</small></div>'+(!state.profile.start?'<button class="btn primary" data-screen="settings">Set up</button>':selected>=state.profile.start&&selected<=today()?'<button class="btn secondary soft" data-action="openDailyDate" data-id="'+selected+'">Open log</button>':'')+'</div>';
+ return '<div class="mobile-attendance calendar-attendance"><div class="calendar-summary"><div class="calendar-metric hours"><span class="calendar-metric-icon">'+ico('clock')+'</span><small>Total hours</small><strong>'+hrDisplay(total(es))+'</strong></div><div class="calendar-metric present"><span class="calendar-metric-icon">'+ico('check')+'</span><small>Present</small><strong>'+es.filter(e=>e.status==='Present').length+'</strong></div><div class="calendar-metric logged"><span class="calendar-metric-icon">'+ico('calendar')+'</span><small>Logged days</small><strong>'+es.length+'</strong></div></div><div class="calendar-layout"><section class="calendar-panel">'+calendarNav(false)+'<div class="calendar-grid">'+weekNames.map(w=>'<span class="weekday">'+w+'</span>').join('')+cells+'</div><div class="calendar-legend"><span><i class="present"></i>Present</span><span><i class="absent"></i>Absent</span><span><i class="holiday"></i>Holiday</span><span><i class="dayoff"></i>Day off</span><span><i class="leave"></i>Leave</span><span><i class="unlogged"></i>Not logged</span></div><div class="calendar-legend holiday-key"><span><i class="holiday-mark regular"></i>Regular holiday</span><span><i class="holiday-mark special"></i>Special non-working day</span><span><i class="holiday-mark working"></i>Special working day</span><span><i class="holiday-mark local"></i>Local closure</span></div>'+holidayFoot(month.slice(0,4))+'</section><section class="calendar-detail"><div class="calendar-title"><strong>'+safe(dateLabel(selected))+'</strong><small>Daily details</small></div>'+(PH_HOLIDAYS[selected]?'<div class="holiday-detail '+PH_HOLIDAYS[selected].type+'"><span class="holiday-mark '+PH_HOLIDAYS[selected].type+'"></span><div><strong>'+safe(PH_HOLIDAYS[selected].name)+'</strong><small>'+holidayKind(PH_HOLIDAYS[selected])+'</small></div></div>':'')+detail+closureDetail(selected)+'</section></div></div>';
+}
+function attendance(){let es=entries().filter(e=>e.date.startsWith(month));let days=monthDates(month);return heading('Attendance','Monthly records for supervisor verification.',calendarMode==='year'?'':'<div class="heading-actions">'+btn('Export CSV','csv','download',true)+btn('Print / PDF','print','printer')+'</div>')+'<section class="card"><div class="print-doc"><div class="doccenter"><h2>STUDENT INTERN ATTENDANCE SHEET</h2><p>Visayas State University · Faculty of Computing</p><p>'+dateObj(month+'-01').toLocaleDateString('en-PH',{month:'long',year:'numeric',timeZone:'UTC'})+'</p></div><div class="doc-meta"><div><b>Student</b><span>'+safe((DEMO?'DEMO — ':'')+(state.profile.name||'Not set'))+'</span></div><div><b>Department</b><span>'+safe(state.profile.department||'Not set')+'</span></div><div class="wide"><b>Place of OJT</b><span>'+safe(state.profile.host||'Not set')+'</span></div></div><div class="table-wrap"><table><thead><tr><th>Day</th><th>AM in</th><th>AM out</th><th>PM in</th><th>PM out</th><th>Under</th><th>Hours</th><th>Status</th></tr></thead><tbody>'+days.map(d=>{let e=es.find(x=>x.date===d);return '<tr><td>'+Number(d.slice(-2))+'</td><td>'+(e?slotText(e,'am',0):'')+'</td><td>'+(e?slotText(e,'am',1):'')+'</td><td>'+(e?slotText(e,'pm',0):'')+'</td><td>'+(e?slotText(e,'pm',1):'')+'</td><td>'+(e?fmt(underrun(e)):'')+'</td><td>'+(e?fmt(calculate(e).minutes):'')+'</td><td>'+safe(e?.status||'')+'</td></tr>'}).join('')+'<tr><td colspan="6"><b>Total hours</b></td><td><b>'+fmt(total(es))+'</b></td><td></td></tr></tbody></table></div>'+attendanceMobile(days,es)+'<div class="sign"><div><span>Student intern signature</span></div><div><span>'+safe(state.profile.supervisor||'Supervisor')+' / Signature</span></div></div><p class="attendance-footer-note">Personal attendance record. Use the department’s required form for official submission.</p></div></section>'}
+function activities(e){return e.notes.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).length?e.notes.split(/\r?\n/).map(x=>x.trim()).filter(Boolean):[e.status==='Present'?'Not recorded':e.status]}
+const ratingValues=Array.from({length:17},(_,i)=>(1+i*.25).toFixed(2));
+// VSU Faculty of Computing OJT Manual 2025, weekly activity report:
+// anchors 1–5, quarter-step scores. Colors are app display bands, not final academic grades.
+function ratingTone(value){
+ const n=Number(value);
+ if(value===''||value===null||value===undefined||!Number.isFinite(n)||n<1||n>5)return 'neutral';
+ return n<2?'excellent':n<3?'very-good':n<4?'satisfactory':n<5?'conditional':'unsatisfactory';
+}
+const ratingAnchors=[['1','Excellent'],['2','Very good'],['3','Satisfactory'],['4','Conditional'],['5','Unsatisfactory']];
+function ratingLegend(){return '<div class="rating-legend" aria-label="Weekly rating scale">'+ratingAnchors.map(([v,label])=>'<span class="rating-legend-item" data-rating-tone="'+ratingTone(v)+'"><i></i><b>'+v+'</b> '+safe(label)+'</span>').join('')+'</div>'}
+function reportRating(value){return value?'<span class="report-rating-chip" data-rating-tone="'+ratingTone(value)+'">'+safe(value)+'</span>':''}
+function ratingControl(name,value,label){
+ const v=String(value||'');
+ return '<div class="rating-control"><input type="hidden" name="'+safe(name)+'" value="'+safe(v)+'"><button type="button" class="rating-trigger '+(v?'has-rating':'')+'" data-rating-tone="'+ratingTone(v)+'" data-action="pickRating" data-id="'+safe(name)+'" data-label="'+safe(label)+'" aria-label="'+safe(label+': '+(v||'Not recorded')+', choose rating')+'"><span class="rating-value">'+safe(v||'Not recorded')+'</span><span class="rating-chevron">'+ico('chevron')+'</span></button></div>'
+}
+function renderActivityRatings(w){
+ const days=w.es.filter(e=>e.status==='Present');
+ if(!days.length)return '';
+ return '<section class="review-activities"><h3>Activity ratings</h3><p class="muted">Record the score given for each activity.</p>'+days.map(e=>'<div class="rating-day"><div class="rating-date"><span class="r-icon tone-clipboard">'+ico('calendar')+'</span><strong>'+safe(dateLabel(e.date))+'</strong></div>'+activities(e).map((act,idx)=>'<div class="rating-activity"><span>'+safe(act)+'</span>'+ratingControl('rate_'+e.date+'-'+idx,w.review.activityRatings?.[e.date+'-'+idx],short(e.date)+' · '+act)+'</div>').join('')+'</div>').join('')+'</section>'
+}
+let ratingTarget=null;
+function openRatingPicker(name){
+ const form=by('reviewForm');if(!form)return;
+ const input=form.elements.namedItem(name);if(!input||input.type!=='hidden')return;
+ const button=[...form.querySelectorAll('[data-action="pickRating"]')].find(b=>b.dataset.id===name);if(!button)return;
+ ratingTarget={input,button};const v=input.value;
+ const choice=(value,label)=>'<button type="button" data-action="chooseRating" data-id="'+safe(value)+'" aria-pressed="'+(v===value)+'" class="rating-option '+(v===value?'selected':'')+'" data-rating-tone="'+ratingTone(value)+'">'+safe(label)+'</button>';
+ showDialog('<div class="dialog-head"><div><h2>Choose rating</h2><small>'+safe(button.dataset.label)+'</small></div><button type="button" class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><p class="rating-instruction">Select the actual score recorded by your supervisor.</p>'+ratingLegend()+'<div class="rating-options">'+ratingValues.map(v=>choice(v,v)).join('')+'<div class="rating-clear">'+choice('','Not recorded')+'</div></div>');
+}
+function chooseRating(v){
+ if(!ratingTarget||v!==''&&!ratingValues.includes(v))return;
+ const {input,button}=ratingTarget;ratingTarget=null;
+ if(!input.isConnected||!button.isConnected){closeDialog();return}
+ input.value=v;button.classList.toggle('has-rating',!!v);button.dataset.ratingTone=ratingTone(v);button.querySelector('.rating-value').textContent=v||'Not recorded';button.setAttribute('aria-label',button.dataset.label+': '+(v||'Not recorded')+', choose rating');closeDialog();button.focus({preventScroll:true});
+}
+function weekly(){let ws=weeks().filter(w=>w.es.length);if(!ws.length)return heading('Weekly reports','Summarize actual activities and record supervisor approval.')+startBanner()+'<section class="card">'+empty('No reports yet','Weekly reports are generated automatically from saved daily entries.',btn('Go to daily log','daily','clock',true))+'</section>';let w=ws.find(x=>x.key===weekSelected)||ws.at(-1);weekSelected=w.key;return (reviewMode?heading('Supervisor review','Week '+w.index+' · '+short(w.start)+' – '+short(w.end)):heading('Weekly reports','Each reporting week ends on Sunday.',btn('Print / PDF','printOptions','printer')))+'<section class="card weekly-report-preview"><div class="filters no-print week-toolbar"><label class="field">Report week<select id="week">'+ws.map(x=>'<option value="'+x.key+'" '+(x.key===w.key?'selected':'')+'>Week '+x.index+' · '+short(x.start)+' – '+short(x.end)+'</option>').join('')+'</select></label><div style="align-self:end;text-align:right">'+badge(w.review.signed?'Sign-off recorded':'Awaiting sign-off',w.review.signed?'green':'orange')+'</div></div><div class="report-preview-guide no-print"><div><strong>Report preview</strong><small>Read-only · Generated from your daily log. Export or print for supervisor evaluation.</small></div><button type="button" class="btn secondary soft" data-action="reviewJump">'+ico('edit')+'Record review</button></div><div class="print-doc"><div class="doccenter"><h2>WEEKLY ACTIVITY REPORT</h2><p>Visayas State University · Faculty of Computing</p><p>Week '+w.index+' | '+dateLabel(w.start)+' – '+dateLabel(w.end)+'</p></div><div class="doc-meta"><div><b>Student</b><span>'+safe((DEMO?'DEMO — ':'')+(state.profile.name||'Not set'))+'</span></div><div><b>Department</b><span>'+safe(state.profile.department||'Not set')+'</span></div><div class="wide"><b>Host</b><span>'+safe(state.profile.host||'Not set')+'</span></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Work / accomplishments</th><th>Hours</th><th>Supervisor rating</th></tr></thead><tbody>'+w.es.flatMap(e=>activities(e).map((act,i,acts)=>'<tr class="activity-row '+(i===0?'activity-first ':'activity-cont ')+(i===acts.length-1?'activity-last':'')+'"><td class="no-wrap">'+(i===0?short(e.date):'')+'</td><td>'+safe(act)+'</td><td>'+(i===0?fmt(calculate(e).minutes):'')+'</td><td>'+reportRating(w.review.activityRatings?.[e.date+'-'+i])+'</td></tr>')).join('')+'<tr class="weekly-total-row"><td colspan="2"><strong>Weekly total</strong></td><td><strong>'+fmt(w.minutes)+'</strong></td><td></td></tr></tbody></table></div><div class="weekly-summary"><p class="weekly-summary-metrics"><span class="weekly-summary-metric"><b>Cumulative hours to date:</b><span class="weekly-summary-value">'+hrDisplay(total(entries().filter(e=>e.date<=w.end)))+'</span></span> <span class="weekly-summary-metric"><b>Overall rating:</b><span class="weekly-summary-value rating-summary-value" data-rating-tone="'+ratingTone(w.review.rating)+'">'+(w.review.rating?safe(w.review.rating):'<span class="screen-only muted">Not recorded</span><span class="print-only">________</span>')+'</span></span></p><p class="weekly-summary-detail"><b>Supervisor remarks:</b><span> '+(w.review.remarks?safe(w.review.remarks):'<span class="screen-only muted">Not recorded</span><span class="print-only">________________________________________________</span>')+'</span></p><div class="sign print-only"><div><span>'+safe(state.profile.name||'Student intern')+' / Signature</span></div><div><span>'+safe(state.profile.supervisor||'Direct supervisor')+' / Signature</span></div></div><p class="weekly-summary-detail"><b>Signed date:</b><span> '+(w.review.signed?safe(dateLabel(w.review.signed)):'<span class="screen-only muted">Not recorded</span><span class="print-only">________________</span>')+'</span></p><p class="print-only">Record only actual signed evaluation.</p><p class="screen-only muted weekly-summary-foot">Signature lines appear in the printed report.</p></div></div></section><section id="reviewSection" class="card stack print-hide">'+section('Evaluation details','Copy scores and dates from the actual signed report.')+'<form id="reviewForm"><div class="formgrid"><div class="field">Overall rating'+ratingControl('rating',w.review.rating,'Overall rating')+'</div><label class="field">Signed on<input name="signed" type="date" max="'+today()+'" value="'+safe(w.review.signed||'')+'"></label><label class="field full">Remarks<textarea name="remarks" placeholder="Optional feedback from the supervisor">'+safe(w.review.remarks||'')+'</textarea></label>'+'</div>'+renderActivityRatings(w)+'<div class="review-save-panel"><div class="review-save-note"><span class="r-icon tone-clipboard">'+ico('clipboard')+'</span><div><strong>Record the signed review</strong><p class="muted">This saves your personal record, not a digital signature or institutional approval. Editing the week’s entries clears prior approval.</p></div></div><div class="err" id="reviewError"></div><div class="form-actions"><button class="btn secondary" data-action="reviewCancel" type="button">Cancel</button><button class="btn" type="submit">Save review</button></div></div></form></section>'}
+function validCheckKey(k){const m=/^(\d+)-(\d+)$/.exec(k);return !!m&&!!groups[Number(m[1])]&&Number(m[2])<groups[Number(m[1])][1].length&&k===Number(m[1])+'-'+Number(m[2])}
+function checkDetail(k){const d=state.checkDetails?.[k];return {status:state.checks[k]?'Completed':d?.status==='Submitted'?'Submitted':'Not started',date:d?.date||'',note:d?.note||''}}
+function validCheckDetails(d,checks){return validBackupObject(d)&&Object.entries(d).every(([k,v])=>validCheckKey(k)&&validBackupObject(v)&&['Not started','Submitted','Completed'].includes(v.status)&&(v.status==='Completed')===!!checks[k]&&typeof v.date==='string'&&(!v.date||validDate(v.date)&&v.date<=today())&&typeof v.note==='string'&&v.note.length<=400)}
+function persistCheckDetail(k,status,date,note){
+ if(!validCheckKey(k)||!['Not started','Submitted','Completed'].includes(status)||date&&(!validDate(date)||date>today())||typeof note!=='string'||note.length>400)return false;
+ state.checks[k]=status==='Completed';state.checkDetails={...(state.checkDetails||{}),[k]:{status,date,note:note.trim()}};
+ const [phase,index]=k.split('-').map(Number);return save({kind:'requirements',title:'Requirement '+status.toLowerCase(),desc:groups[phase][1][index],tab:phase})
+}
+function persistChecklistToggle(k,checked){
+ if(!validCheckKey(k))return false;state.checks[k]=!!checked;
+ if(state.checkDetails?.[k]){const last=state.checkDetails[k];state.checkDetails={...state.checkDetails,[k]:{...last,status:checked?'Completed':'Not started',date:checked?today():''}}}
+ const [phase,index]=k.split('-').map(Number);return save({kind:'requirements',title:checked?'Requirement completed':'Requirement reopened',desc:groups[phase][1][index],tab:phase})
+}
+function checklist(){let g=groups[checkTab],n=g[1].length,done=g[1].filter((_,j)=>state.checks[checkTab+'-'+j]===true).length,percent=Math.round(done/n*1000)/10;let title=['Before OJT','During OJT','Completion'][checkTab]+' checklist';return heading('Requirements','Track the documents required before, during and after internship.')+'<section class="card">'+section(title,done+' of '+n+' marked complete','<span class="check-percent" aria-label="'+percent+' percent complete">'+percent+'%</span>')+'<progress aria-label="Checklist completion" value="'+done+'" max="'+n+'"></progress><div class="tabs '+(previousCheckTab!==checkTab?'is-sliding':'')+'" style="margin-top:17px;--from:'+previousCheckTab+';--to:'+checkTab+'">'+['Before OJT','During OJT','Completion'].map((x,i)=>'<button class="tab '+(i===checkTab?'active':'')+'" aria-pressed="'+(i===checkTab)+'" data-action="checktab" data-id="'+i+'">'+x+'</button>').join('')+'</div>'+g[1].map((x,i)=>{let k=checkTab+'-'+i;return '<div class="checkrow"><input type="checkbox" id="req'+k+'" data-check="'+k+'" '+(state.checks[k]?'checked':'')+'><label for="req'+k+'">'+safe(x)+'</label></div>'}).join('')+'</section>'}
+
+function validProfilePhoto(value){return typeof value==='string'&&value.length<=180000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/=]+$/.test(value)}
+function avatarContent(){return validProfilePhoto(state.profilePhoto)?'<img class="avatar-photo" src="'+state.profilePhoto+'" alt="">':safe(profileInitials())}
+function persistProfilePhoto(value){
+ if(value!==''&&!validProfilePhoto(value))return false;
+ state.profilePhoto=value;return save()
+}
+function openPhotoOptions(){
+ const has=validProfilePhoto(state.profilePhoto);
+ showDialog('<div class="dialog-head"><h2>Profile picture</h2><button type="button" class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><div class="photo-preview"><span class="profile-big-avatar">'+avatarContent()+'</span><div><strong>'+safe(state.profile.name||'Student intern')+'</strong><small>Saved on this device only</small></div></div><div class="photo-choices"><button type="button" data-action="takeProfilePhoto"><span class="photo-choice-icon">'+ico('camera')+'</span><span><strong>Take photo</strong><small>Use your device camera</small></span>'+ico('chevron')+'</button><button type="button" data-action="chooseProfilePhoto"><span class="photo-choice-icon">'+ico('image')+'</span><span><strong>Choose from gallery</strong><small>Select an existing picture</small></span>'+ico('chevron')+'</button>'+(has?'<button type="button" data-action="removeProfilePhoto"><span class="photo-choice-icon photo-remove">'+ico('trash')+'</span><span><strong>Remove photo</strong><small>Restore your initials</small></span>'+ico('chevron')+'</button>':'')+'</div><div class="form-actions"><button class="btn secondary" type="button" data-action="close">Cancel</button></div>')
+}
+function profilePhotoResult(value){
+ if(!persistProfilePhoto(value)){toast('Photo could not be saved. Your existing profile is unchanged.');return false}
+ if(by('dialog').open)closeDialog();render();toast(value?'Profile photo saved':'Profile photo removed');return true
+}
+function profilePhotoError(){toast('Unable to open this photo. Try another picture.')}
+function selectProfilePhoto(camera){
+ if(typeof OJTNative!=='undefined'&&typeof OJTNative.selectProfilePhoto==='function'){OJTNative.selectProfilePhoto(!!camera);return}
+ const input=document.createElement('input');input.type='file';input.accept='image/*';if(camera)input.setAttribute('capture','user');
+ input.onchange=async()=>{const file=input.files?.[0];if(!file)return;try{
+ if(!file.type.startsWith('image/')||file.size>20*1024*1024)throw Error('invalid');
+ const url=URL.createObjectURL(file);
+ try {
+ const img=new Image();img.src=url;await img.decode();if(!img.width||!img.height)throw Error('image');
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const c=canvas.getContext('2d');const size=Math.min(img.width,img.height);c.fillStyle='#fff';c.fillRect(0,0,256,256);c.drawImage(img,(img.width-size)/2,(img.height-size)/2,size,size,0,0,256,256);profilePhotoResult(canvas.toDataURL('image/jpeg',.86));
+ }finally{URL.revokeObjectURL(url)}
+ }catch(e){profilePhotoError()}finally{input.remove()}};input.addEventListener("cancel",()=>input.remove(),{once:true});input.hidden=true;document.body.appendChild(input);input.click()
+}
+
+function profileInitials(){const names=String(state.profile.name||'').trim().split(/\s+/).filter(Boolean);return names.length>1?(names[0][0]+names[names.length-1][0]).toUpperCase():names.length?names[0][0].toUpperCase():'IT'}
+function pref(k){return state.notificationPrefs?.[k]!==false}
+function validReminder(r){return !!r&&typeof r.id==='string'&&r.id.length<=80&&typeof r.title==='string'&&r.title.trim().length>0&&r.title.length<=120&&validDate(r.date)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)&&typeof r.done==='boolean'}
+function reminderItems(){return (Array.isArray(state.reminders)?state.reminders:[]).filter(validReminder).sort((a,b)=>reminderAt(a)-reminderAt(b))}
+function reminderAt(r){return Date.parse(r.date+'T'+r.time+':00+08:00')}
+function reminderLabel(r){return dateLabel(r.date)+' · '+showTime(r.time)}
+function dueReminders(now=Date.now()){return pref('custom')?reminderItems().filter(r=>!r.done&&reminderAt(r)<=now):[]}
+function reminders(){
+ const list=reminderItems(),pending=list.filter(r=>!r.done),done=list.filter(r=>r.done);
+ const item=r=>'<div class="profile-row reminder-item"><button type="button" class="reminder-check '+(r.done?'checked':'')+'" data-action="reminderToggle" data-id="'+safe(r.id)+'" aria-label="'+(r.done?'Reopen':'Complete')+' reminder" aria-pressed="'+r.done+'">'+ico(r.done?'check':'clock')+'</button><div class="profile-row-copy"><strong>'+safe(r.title)+'</strong><small>'+safe(reminderLabel(r))+(r.done?' · Completed':reminderAt(r)<=Date.now()?' · Due':'')+'</small></div><button class="icon reminder-edit" type="button" data-action="reminderEdit" data-id="'+safe(r.id)+'" aria-label="Edit reminder">'+ico('edit')+'</button></div>';
+ return profilePage('<div class="reminder-heading"><div><strong>Previously scheduled reminders</strong><small>Existing reminders are retained. New reminders are automatic.</small></div></div>'+profileGroup('Upcoming',pending.length?pending.map(item).join(''):'<div class="profile-empty">'+ico('clock')+'<strong>No scheduled reminders</strong><small>Automatic reminders now appear in Notifications.</small></div>')+(done.length?profileGroup('Completed',done.map(item).join('')):''))
+}
+function editReminder(id=''){
+ const r=reminderItems().find(x=>x.id===id);
+ showDialog('<div class="dialog-head"><h2>'+(r?'Edit reminder':'Add reminder')+'</h2><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><form id="reminderForm" data-id="'+safe(r?.id||'')+'"><div class="formgrid"><label class="field full">Reminder<input name="title" maxlength="120" required placeholder="e.g. Submit weekly report" value="'+safe(r?.title||'')+'"></label><label class="field">Date<input type="date" name="date" required value="'+safe(r?.date||today())+'"></label><label class="field">Time (PH)<input type="time" name="time" required value="'+safe(r?.time||'17:00')+'"></label></div><div class="err" id="reminderError"></div><div class="form-actions">'+(r?'<button class="btn danger" type="button" data-action="reminderDelete" data-id="'+safe(id)+'">Delete</button>':'')+'<button class="btn secondary" type="button" data-action="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>')
+}
+function saveReminder(form){
+ const d=Object.fromEntries(new FormData(form)),existing=reminderItems().find(r=>r.id===form.dataset.id),r={id:existing?.id||('r-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)),title:String(d.title||'').trim(),date:d.date,time:d.time,done:existing?.done||false};
+ if(!validReminder(r)){by('reminderError').textContent='Enter a reminder, date and time.';return}
+ const before=state.reminders;state.reminders=[...reminderItems().filter(x=>x.id!==r.id),r];
+ if(!save()){state.reminders=before;by('reminderError').textContent='Not saved. Reload before retrying.';return}
+ closeDialog();render();toast('Reminder saved')
+}
+// Offer a conditional attendance check rather than assuming the host’s actual shift schedule.
+function attendanceReminderDates(day=today()){
+ if(!pref('attendance')||!validDate(state.profile.start)||state.profile.start>=day||total()>=GOAL)return [];
+ const recorded=new Set(entries().map(e=>e.date)),missing=[];
+ for(let i=1;i<=7;i++){
+  const date=add(day,-i),weekday=dateObj(date).getUTCDay(),holiday=PH_HOLIDAYS[date];
+  if(date<state.profile.start||scheduleForDate(date)<=0||recorded.has(date))continue;
+  missing.push(date);
+ }
+ return missing.slice(0,3)
+}
+function profileAlerts(){
+ const notices=[],p=state.profile,ws=weeks().filter(w=>w.es.length&&!w.review.signed&&w.end<today());
+ if(pref('setup')&&!profileReady(p))notices.push({icon:'person',title:'Complete your internship profile.',desc:'Add missing placement details.',screen:'settings'});
+ for(const date of attendanceReminderDates())notices.push({icon:'clock',title:'Attendance not recorded',desc:dateLabel(date)+' · If scheduled, log your shift or record your status.',screen:'attendance',date});
+ if(pref('reports'))for(const w of ws.slice(-10).reverse())notices.push({icon:'clipboard',title:'Week '+w.index+' report ready.',desc:short(w.start)+' – '+short(w.end)+'. Record sign-off.',screen:'weekly',week:w.key});
+ const before=groups[0][1].filter((_,j)=>!state.checks['0-'+j]).length;
+ if(pref('requirements')&&p.start&&p.start<=today()&&before)notices.push({icon:'list',title:'Before-OJT checklist incomplete.',desc:before+' items still need attention.',screen:'checklist',tab:0});
+ if(pref('milestone')&&total()>=GOAL&&!inboxEvents().some(e=>e.kind==='milestone'))notices.push({icon:'check',title:'486-hour target reached',desc:'Review your completion requirements.',screen:'checklist',tab:2});
+ if(backupDue())notices.push({icon:'download',title:'Back up your records',desc:'Export a JSON copy to protect your saved internship records.',screen:'backup',cycle:backupReminderCycle()});
+ for(const r of dueReminders())notices.push({icon:'bell',title:r.title,desc:'Scheduled reminder',screen:'reminders',dueAt:reminderAt(r),reminderId:r.id});
+ return notices;
+}
+function profileRow(icon,title,desc,screen,extra=''){return '<button type="button" class="profile-row" data-screen="'+screen+'"><span class="profile-row-icon">'+ico(icon)+'</span><span class="profile-row-copy"><strong>'+safe(title)+'</strong>'+(desc?'<small>'+safe(desc)+'</small>':'')+'</span>'+extra+'<span class="profile-next">'+ico('chevron')+'</span></button>'}
+
+function releaseLink(){if(typeof OJT_RELEASE==='object'&&/^https:\/\//.test(OJT_RELEASE.url||''))return OJT_RELEASE.url;return ''}
+function canShareInstaller(){return typeof OJTNative!=='undefined'&&typeof OJTNative.shareInstaller==='function'}
+function shareAppPage(){
+ const native=canShareInstaller(),url=releaseLink(),qr='release-qr.svg';
+ const card=url?'<div class="share-qr-card"><div class="share-qr-frame"><img src="'+qr+'" alt="Scan to '+'download OJT Tracker'+'"></div><strong>'+ 'Scan to install'+'</strong><small>'+'Scan on another Android device to download the signed APK. Internet is needed only to download.'+'</small></div><section class="share-link-card"><small>'+'Download link'+'</small><input id="shareLink" readonly aria-label="Share link" value="'+safe(url)+'"><div class="share-actions"><button class="btn secondary" data-action="copyAppLink">'+ico('file')+' Copy link</button><button class="btn" data-action="shareAppLink">'+ico('share')+' Share link</button></div></section>':'<div class="profile-info">'+ico('info')+'<p>Public download link and QR will be available after the final installer is published.</p></div>';
+ return profilePage('<div class="share-intro"><img src="logo.png" alt="" width="64" height="64"><h1>Share OJT Tracker</h1><p>Help another intern get started. Your personal records are never included.</p></div>'+card+(native?'<section class="share-link-card"><div class="share-direct"><strong>Share installer directly</strong><small>Send the installed APK through your phone’s share menu.</small></div><button class="btn" data-action="shareInstaller">'+ico('download')+' Share APK</button></section>':''))
+}
+function appShareUrl(){return releaseLink()}
+async function copyAppLink(){const url=appShareUrl();if(!url)return;try{if(canShareInstaller()&&typeof OJTNative.copyShareLink==='function'){OJTNative.copyShareLink(url);return}await navigator.clipboard.writeText(url);toast('Link copied')}catch{const input=by('shareLink');if(input){input.focus();input.select();toast('Select Copy to save the link')}}}
+async function shareAppLink(){const url=appShareUrl();if(!url)return;if(canShareInstaller()&&typeof OJTNative.shareAppLink==='function'){OJTNative.shareAppLink(url);return}if(typeof navigator!=='undefined'&&typeof navigator.share==='function'){try{await navigator.share({title:'OJT Tracker',text:'Download OJT Tracker for Android',url});return}catch(e){if(e.name==='AbortError')return}}await copyAppLink()}
+
+function profileGroup(label,content){return (label?'<h2 class="profile-group-label">'+safe(label)+'</h2>':'')+'<section class="profile-group">'+content+'</section>'}
+function profilePage(content){return '<div class="profile-layout">'+content+'</div>'}
+function profile(){let p=state.profile,n=inboxCount();return profilePage('<div class="profile-hero"><button class="profile-avatar-edit" type="button" data-action="editProfilePhoto" aria-label="Change profile picture"><span class="profile-big-avatar">'+avatarContent()+'</span><span class="profile-camera-badge">'+ '<svg viewBox="0 0 24 24" aria-hidden="true" class="profile-camera-filled"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M8.2 4.7A2.2 2.2 0 0 1 10 3.8h4a2.2 2.2 0 0 1 1.8.9l1.25 1.6H20a2.7 2.7 0 0 1 2.7 2.7v9.2A2.7 2.7 0 0 1 20 20.9H4a2.7 2.7 0 0 1-2.7-2.7V9A2.7 2.7 0 0 1 4 6.3h2.95l1.25-1.6ZM12 9.2a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8Z"/></svg>'+'</span></button><h1>'+safe(p.name||'Student intern')+'</h1><p>'+safe(p.department||'VSUA Faculty of Computing')+'</p>'+(p.host?'<small>'+safe(p.host)+'</small>':'')+'</div>'+profileGroup('Settings',profileRow('bell','Notifications','Manage in-app alerts','notifications')+profileRow('person','Account details','Student & internship information','settings')+profileRow('shield','Security & privacy','Device and data privacy','security')+profileRow('device','App settings','Appearance and display','appearance')+profileRow('download','Data & backup','Export, restore and attendance CSV','backup'))+profileGroup('Share',profileRow('share','Share app','Android installer QR and link','shareApp'))+profileGroup('',profileRow('info','About OJT Time Tracker','Guide and limitations','about')))}
+function eventDate(at){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(at))}
+function eventClock(at){return new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(at))}
+function notificationEventDate(e){
+ if(validDate(e.date))return e.date;
+ // Pre-v100 deletion events stored the same localized date in the description only.
+ if(e.kind==='delete'&&typeof e.desc==='string'&&/^[A-Za-z]{3} \d{1,2}, \d{4}$/.test(e.desc)){const ms=Date.parse(e.desc+' 12:00 GMT');if(Number.isFinite(ms)){const date=iso(new Date(ms));if(dateLabel(date)===e.desc)return date}}
+ return ''
+}
+function notificationContext(e){
+ const date=notificationEventDate(e);
+ if((e.kind==='log'||e.kind==='delete')&&date)return 'attendance:'+date;
+ if(e.kind==='review'&&e.week)return 'review:'+e.week;
+ if(e.kind==='requirements')return 'requirement:'+e.tab+':'+e.desc;
+ if(e.kind==='setup')return 'setup';
+ if(e.kind==='milestone')return 'milestone';
+ return JSON.stringify([e.kind,e.title,e.desc,e.date,e.week,e.tab])
+}
+function eventTarget(e){
+ if(!e)return null;
+ const date=notificationEventDate(e);if((e.kind==='log'||e.kind==='delete')&&date)return {screen:'attendance',date};
+ if(e.kind==='review'&&validDate(e.week))return {screen:'weekly',week:e.week};
+ if(e.kind==='requirements'||e.kind==='milestone'){const tab=e.tab??0;return {screen:'checklist',tab,requirement:e.kind==='requirements'?groups[tab]?.[1]?.indexOf(e.desc):-1}}
+ if(e.kind==='setup')return {screen:'settings'};
+ return {screen:'daily'}
+}
+function openEventTarget(e){
+ const t=eventTarget(e);if(!t)return;
+ if(t.date){month=t.date.slice(0,7);attendanceSelected=t.date;calendarMode='month'}
+ if(t.week){weekSelected=weeks().some(w=>w.key===t.week&&w.es.length)?t.week:''}
+ if(t.tab!==undefined)checkTab=t.tab;
+ navigate(t.screen);
+ if(t.week&&!weekSelected)toast('That report no longer has records.');
+ if(t.requirement>=0)document.querySelector('[data-check="'+t.tab+'-'+t.requirement+'"]')?.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function notificationFeed(){
+ const marks=noticeStatuses(),last=readAt(),feed=[],notices=stampedNotices();
+ for(const n of notices){
+  const key=JSON.stringify(['reminder',n.screen,n.week||'',n.title,n.reminderId||'',n.seenAt,...(n.date?[n.date]:[]),...(n.cycle?[n.cycle]:[])]);
+  if(marks[key]==='hidden')continue;
+  feed.push({key,at:n.dueAt||n.seenAt,seenAt:n.seenAt,unread:marks[key]==='unread'||(marks[key]!== 'read'&&n.seenAt>last),kind:'reminder',title:n.title,desc:n.desc,icon:n.icon,action:'openReminder',id:n.screen,week:n.week,tab:n.tab,date:n.date})
+ }
+ const events=inboxEvents(),contexts=new Set();
+ events.forEach((e,i)=>{
+  const context=notificationContext(e);if(contexts.has(context))return;contexts.add(context);
+  if(e.kind==='review'&&e.week&&notices.some(n=>n.screen==='weekly'&&n.week===e.week))return;
+  if((e.kind==='log'||e.kind==='delete')&&notificationEventDate(e)&&notices.some(n=>n.screen==='attendance'&&n.date===notificationEventDate(e)))return;
+  if(e.kind==='milestone'&&total()<GOAL||e.date&&state.profile.start&&e.date<state.profile.start||e.week&&state.profile.start&&e.week<state.profile.start)return;
+  const key=JSON.stringify(['event',e.kind,e.at,e.title,e.desc,e.date||'',e.week||'',e.tab??'']);
+  if(marks[key]==='hidden')return;
+  feed.push({key,at:e.at,seenAt:e.at,unread:marks[key]==='unread'||(marks[key]!=='read'&&e.at>last),kind:e.kind,title:e.title,desc:e.desc,icon:eventIcons[e.kind],action:'openEvent',id:String(i)})
+ });
+ return feed.sort((a,b)=>b.seenAt-a.seenAt)
+}
+function inboxTime(at){return eventClock(at)}
+function notificationDateLabel(date){
+ const label=new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',weekday:'short',month:'long',day:'numeric',...(date.slice(0,4)!==today().slice(0,4)?{year:'numeric'}:{})}).format(new Date(date+'T12:00:00+08:00'));
+ return date===today()?'Today · '+label:label
+}
+function notificationDateGroups(feed){
+ const groups=new Map();
+ for(const e of [...feed].sort((a,b)=>b.at-a.at||b.seenAt-a.seenAt)){
+  const date=eventDate(e.at);if(!groups.has(date))groups.set(date,[]);groups.get(date).push(e);
+ }
+ return [...groups.entries()]
+}
+function readAllNotices(){
+ for(const e of notificationFeed())if(e.unread)setNoticeStatus(e.key,'read');
+}
+function inbox(){
+ const feed=notificationFeed(),groups=notificationDateGroups(feed),unread=feed.filter(e=>e.unread).length;
+ if(!feed.length)return profilePage('<div class="notification-empty">'+ico('bell')+'<strong>You’re all caught up</strong><small>New internship updates and due reminders will appear here.</small></div>');
+ return '<div class="notification-feed">'+(unread?'<div class="notification-tools"><span>'+unread+' unread</span><button type="button" data-action="noticeReadAll">'+ico('check')+'Read all</button></div>':'')+groups.map(([date,rows])=>'<section class="notification-section" data-date="'+safe(date)+'"><h2>'+safe(notificationDateLabel(date))+'</h2><div class="notification-list">'+rows.map(e=>'<article class="notification-row event-'+safe(e.kind)+(e.unread?' is-new':'')+'"><button type="button" class="notification-main inbox-event'+(e.kind==='reminder'?' inbox-reminder':'')+'" data-action="'+safe(e.action)+'" data-id="'+safe(e.id)+'" data-notice-key="'+safe(e.key)+'" '+(e.week?'data-week="'+safe(e.week)+'"':'')+' '+(e.date?'data-date="'+safe(e.date)+'"':'')+' '+(e.tab!==undefined?'data-tab="'+e.tab+'"':'')+'><span class="notification-avatar">'+ico(e.icon)+'</span><span class="notification-copy"><strong>'+safe(e.title)+'</strong><span>'+safe(e.desc)+'</span></span><time datetime="'+new Date(e.at).toISOString()+'">'+safe(inboxTime(e.at))+'</time>'+(e.unread?'<span class="notice-dot" aria-label="Unread"></span>':'')+'</button><button type="button" class="notification-more" data-action="noticeMenu" data-notice-key="'+safe(e.key)+'" aria-label="Notification options">'+ico('more')+'</button></article>').join('')+'</div></section>').join('')+'</div>'
+}
+function openNoticeMenu(key){
+ const n=notificationFeed().find(x=>x.key===key);if(!n)return;
+ showDialog('<div class="dialog-head"><h2>Notification</h2><button class="icon" type="button" data-action="close" aria-label="Close">'+ico('x')+'</button></div><div class="more-menu notice-action-menu"><button type="button" data-action="'+(n.unread?'noticeRead':'noticeUnread')+'" data-notice-key="'+safe(key)+'"><span class="r-icon">'+ico(n.unread?'check':'bell')+'</span><span><strong>'+ (n.unread?'Mark as read':'Mark as unread')+'</strong></span></button><button type="button" data-action="noticeHide" data-notice-key="'+safe(key)+'"><span class="r-icon">'+ico('x')+'</span><span><strong>Dismiss</strong><small>Keep your OJT records.</small></span></button></div>')
+}
+function notifications(){let opts=[['setup','Account details','Missing internship information','person'],['reports','Weekly reports','Reports awaiting supervisor sign-off','clipboard'],['requirements','Requirements','Unfinished internship documents','list'],['milestone','Hours milestone','When your 486-hour goal is reached','clock'],['attendance','Attendance reminders','Scheduled working days with no recorded status','clock'],['backup','Backup reminders','Protect your saved internship records','download'],...(reminderItems().length?[['custom','Existing scheduled reminders','Reminders saved before automatic mode','bell']]:[])];return profilePage(''+infoDisclosure('reminders','How reminders work','Automatic reminders are based on your saved internship records and dates. They appear in the tracker inbox when the app is open. No push, email or SMS notifications.')+''+profileGroup('In-app reminders',opts.map(([k,t,d,ic])=>'<button type="button" class="profile-row profile-toggle-row" data-action="toggleNotice" data-id="'+k+'" role="switch" aria-checked="'+pref(k)+'"><span class="profile-row-icon">'+ico(ic)+'</span><span class="profile-row-copy"><strong>'+t+'</strong><small>'+d+'</small></span><span class="profile-switch '+(pref(k)?'on':'')+'"><i></i></span></button>').join('')))}
+function security(){return profilePage('<p class="profile-page-note">Your records are stored in this browser. No separate OJT account is required.</p>'+profileGroup('Account & device','<div class="profile-row profile-static"><span class="profile-row-icon">'+ico('shield')+'</span><span class="profile-row-copy"><strong>Browser security</strong><small>Use a private browser profile or trusted device; no Tracker sign-in is required.</small></span></div><div class="profile-row profile-static"><span class="profile-row-icon">'+ico('device')+'</span><span class="profile-row-copy"><strong>Local records</strong><small>Saved in this browser. No cloud synchronization or cross-device access to your records.</small></span></div>')+'<div class="profile-info">'+ico('info')+'<p>Avoid entering personal information on shared devices. Back up records before clearing browser data.</p></div>')}
+function appearance(){return profilePage(profileGroup('Appearance','<div class="profile-row profile-static"><span class="profile-row-icon profile-theme-icon">'+ico(state.theme==='dark'?'moon':'sun')+'</span><span class="profile-row-copy"><strong>Theme</strong><small>Choose the interface you prefer</small></span></div><div class="profile-appearance" data-theme="'+(state.theme==='dark'?'dark':'light')+'"><button type="button" data-action="setAppearance" data-id="light" aria-pressed="'+(state.theme!=='dark')+'" class="'+(state.theme!=='dark'?'selected':'')+'">'+ico('sun')+'Light</button><button type="button" data-action="setAppearance" data-id="dark" aria-pressed="'+(state.theme==='dark')+'" class="'+(state.theme==='dark'?'selected':'')+'">'+ico('moon')+'Dark</button></div>')+profileGroup('Regional display','<div class="profile-row profile-static"><span class="profile-row-icon">'+ico('clock')+'</span><span class="profile-row-copy"><strong>Time zone</strong><small>Philippine Standard Time (UTC+8)</small></span></div><div class="profile-row profile-static"><span class="profile-row-icon">'+ico('file')+'</span><span class="profile-row-copy"><strong>Language</strong><small>English</small></span></div>'))}
+
+const BACKUP_STATUS_KEY=KEY+'-backup-status-v1';
+let pendingBackupSignature='';
+function backupSignature(){
+ const parts=[state.profile,state.profilePhoto||'',state.entries,state.reviews,state.checks,docSnapshot.revision];if(Object.keys(state.checkDetails||{}).length)parts.push(state.checkDetails);if(reminderItems().length)parts.push(reminderItems());const body=JSON.stringify(parts);
+ let n=2166136261;for(let i=0;i<body.length;i++){n^=body.charCodeAt(i);n=Math.imul(n,16777619)}return (n>>>0).toString(16)
+}
+function backupStatus(){try{const b=JSON.parse(localStorage.getItem(BACKUP_STATUS_KEY)||'null');return b&&Number.isFinite(b.at)&&b.at<=Date.now()&&typeof b.signature==='string'?b:null}catch{return null}}
+function backupDue(now=Date.now()){
+ if(!pref('backup')||(!state.entries.length&&!docCount()&&!Object.values(state.checks||{}).some(Boolean)&&!Object.keys(state.checkDetails||{}).length&&!Object.keys(state.reviews||{}).length&&!reminderItems().length))return false;
+ const b=backupStatus();if(!b)return true;
+ return b.signature!==backupSignature()&&now-b.at>=7*86400000
+}
+function backupReminderCycle(now=Date.now()){
+ const backup=backupStatus(),week=7*86400000;
+ if(backup)return 'backup-'+backup.at+'-'+Math.max(1,Math.floor((now-backup.at)/week));
+ return 'unbacked-'+monday(eventDate(now));
+}
+function recordBackupExport(signature,confirmed){if(!signature)return false;try{localStorage.setItem(BACKUP_STATUS_KEY,JSON.stringify({at:Date.now(),signature,confirmed:!!confirmed}));return true}catch{return false}}
+function backupExportResult(success){
+ const sig=pendingBackupSignature;pendingBackupSignature='';
+ if(success&&sig){recordBackupExport(sig,true);if(typeof window!=='undefined'){render();toast('Backup saved')}} 
+}
+async function exportCurrentBackup(){
+ const sig=backupSignature(),native=typeof OJTNative!=='undefined'&&typeof OJTNative.saveFile==='function';
+ if(sharingBackup||native&&pendingBackupSignature){toast('Finish the current export first');return}
+ if(!docReady||docBusy){toast('Photo storage is not ready. Reopen the app before exporting.');return}if(native)pendingBackupSignature=sig;
+ try{dl((DEMO?'DEMO_':'')+'OJT_Track_Backup_'+today()+'.json',serializeDocumentationBackup(await fullBackupData()),'application/json');
+ if(!native){recordBackupExport(sig,false);render();toast('Backup download requested · Check your downloads')}}catch(e){pendingBackupSignature='';toast(e?.message||'Unable to export backup')}
+}
+function backupStatusCard(){const b=backupStatus();return '<section class="card backup-status-card"><span class="r-icon tone-calendar">'+ico('shield')+'</span><div><strong>'+(!b?'No backup exported yet':b.signature===backupSignature()?(b.confirmed?'Backup up to date':'Backup download requested'):'Records changed since last export')+'</strong><small>'+(b?(b.confirmed?'Last saved ':'Last download requested ')+safe(dateLabel(eventDate(b.at)))+' · Keep a separate copy.':'Export a JSON backup to protect your internship records.')+'</small></div></section>'}
+function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 108'}catch{return 'OJT Tracker'}}
+function updateVersionCard(){const url=releaseLink(),native=canShareInstaller();return profileGroup('Version & updates','<div class="profile-row profile-static"><span class="profile-row-icon">'+ico('device')+'</span><span class="profile-row-copy"><strong>'+safe(releaseVersionLabel())+'</strong><small>'+(native?'Android app':'Web edition')+'</small></span></div>'+(native&&url?'<button type="button" class="profile-row" data-action="checkAppUpdate"><span class="profile-row-icon">'+ico('download')+'</span><span class="profile-row-copy"><strong>Check for updates</strong><small>View the latest version</small></span><span class="profile-next">'+ico('chevron')+'</span></button>':'<p class="profile-page-note">Download the Android app from Share app.</p>'))}
+function checkAppUpdate(){const url=typeof OJT_RELEASE==='object'?OJT_RELEASE.page:'';if(url&&typeof OJTNative!=='undefined'&&typeof OJTNative.openReleasePage==='function')OJTNative.openReleasePage(url)}
+
+function exportRecordsOnly(){try{dl((DEMO?'DEMO_':'')+'OJT_Track_Records_'+today()+'.json',JSON.stringify({...state,...(DEMO?{demo:true}:{})},null,2),'application/json');toast('Records-only export requested')}catch(e){toast('Could not export records')}}
+function canShareBackup(){return typeof OJTNative!=='undefined'&&typeof OJTNative.shareBackup==='function'}
+let sharingBackup=false;
+async function prepareShareBackup(){if(sharingBackup||pendingBackupSignature){toast('Finish the current export first.');return}if(!canShareBackup()){toast('Download the backup and share the file from your device.');return}if(!docReady||docBusy){toast('Photo storage is not ready. Reopen before exporting.');return}sharingBackup=true;try{const body=serializeDocumentationBackup(await fullBackupData());OJTNative.shareBackup((DEMO?'DEMO_':'')+'OJT_Track_Backup_'+today()+'.json',body)}catch(e){sharingBackup=false;toast(e?.message||'Unable to prepare backup')}}
+function backupShareResult(success){sharingBackup=false;toast(success?'Choose a destination, then verify your backup there.':'Unable to share. You can still download a backup.')}
+function backup(){return profilePage(backupStatusCard()+''+infoDisclosure('backup-safety','Back up before clearing data','Records stay in this browser. Export a backup before clearing browser data or switching devices.')+'<section id="backupSection" class="profile-group stack">'+row('download','Download backup','Complete backup: records, checklist and documentation photos',btn('Export','backup','download',true))+(canShareBackup()?row('share','Share backup','Unencrypted records and photos. Choose a trusted destination.',btn('Share','shareBackup','share',true)):'')+row('upload','Restore backup','Restore a previously exported tracker backup',btn('Restore','restore','upload',true))+row('download','Export attendance data','CSV file that opens in Excel',btn('Export CSV','csvall','download',true))+(docError?row('download','Records-only backup','Photo storage is unavailable; this export excludes photos',btn('Export records','backupRecordsOnly','download',true)):'')+(readRecoveryCopy()?row('shield','Pre-restore recovery copy','Previous records saved before the last restore',btn('Export','recoveryDownload','download',true)):'')+'</section>')}
+function about(){return profilePage(updateVersionCard()+profileGroup('About','<a class="profile-row" href="privacy.html" target="_blank" rel="noopener"><span class="profile-row-icon">'+ico('shield')+'</span><span class="profile-row-copy"><strong>Privacy policy</strong><small>How local records and backups are handled</small></span><span class="profile-next">'+ico('chevron')+'</span></a><div class="profile-row profile-static"><span class="profile-row-icon">'+ico('info')+'</span><span class="profile-row-copy"><strong>OJT Time Tracker</strong><small>Personal companion to the 486-hour internship workbook and VSU OJT Manual 2025.</small></span></div><a class="profile-row" href="https://drive.google.com/file/d/1AqBjhbmb309oLN5-dO0CBIx_Meq6s_yG/view?usp=drivesdk" target="_blank" rel="noopener"><span class="profile-row-icon">'+ico('file')+'</span><span class="profile-row-copy"><strong>Internship guide</strong><small>Open the source manual</small></span><span class="profile-next">'+ico('chevron')+'</span></a>')+''+infoDisclosure('tool-limitations','Official forms & privacy','This tool does not certify time, issue grades or replace signed university forms. Do not enter confidential company or client information.')+'')}
+const accountFields=[['name','Student name','text'],['host','Host establishment','text'],['department','Department','text'],['supervisor','Direct supervisor','text'],['start','Approved first day','date'],['schedule','Work schedule','number']];
+
+function approvedStartError(value){
+ if(value&&!validDate(value))return 'Enter a valid approved first day.';
+ if(!value&&state.entries.length)return 'Enter an approved first day while you have saved records.';
+ return '';
+}
+function applyApprovedStart(value){
+ const prior=state.profile.start;
+ if(prior===value)return;
+ const affected=new Set();
+ for(const e of state.entries){if(activeEntry(e,prior)!==activeEntry(e,value))affected.add(sunday(e.date))}
+ state.profile={...state.profile,start:value};
+ // Existing sign-off is valid only for the previously reviewed set of days.
+ for(const week of affected)if(state.entries.some(e=>sunday(e.date)===week&&activeEntry(e,value))&&state.reviews[week])invalidate(week);
+}
+function persistApprovedStart(value){
+ if(approvedStartError(value))return false;
+ if(value===state.profile.start)return true;
+ applyApprovedStart(value);
+ return save();
+}
+function profileReady(p=state.profile){return !!(p.name&&p.host&&validDate(p.start))}
+function openQuickSetup(){
+ if(profileReady()){navigate('overview');return}
+ const p=state.profile;
+ showDialog('<div class="dialog-head"><div><h2>Set up your internship</h2><small>Use only confirmed placement details.</small></div><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><form id="quickSetupForm"><div class="formgrid">'+inputfield('name','Student name','text',p.name,'required autocomplete="name"')+inputfield('host','Host establishment','text',p.host,'required')+inputfield('start','Approved first day','date',p.start,'required')+inputfield('schedule','Default hours / weekday','number',p.schedule,'min="0" max="24" step="0.25"')+inputfield('department','Department (optional)','text',p.department)+inputfield('supervisor','Supervisor (optional)','text',p.supervisor)+'</div><p class="profile-page-note">If your placement is not yet confirmed, choose Set up later. You can customize individual working days in Account details.</p><div class="err" id="quickSetupError"></div><div class="form-actions"><button type="button" class="btn secondary" data-action="close">Set up later</button><button type="submit" class="btn">Save & open dashboard</button></div></form>')
+}
+function persistQuickSetup(data){
+ const p=state.profile,name=String(data.name||'').trim(),host=String(data.host||'').trim(),start=String(data.start||''),schedule=String(data.schedule??'').trim();
+ if(!name||!host||!validDate(start)||approvedStartError(start)||!validScheduledHours(schedule))return false;
+ applyApprovedStart(start);state.profile={...state.profile,name,host,start,schedule,department:String(data.department||'').trim(),supervisor:String(data.supervisor||'').trim()};
+ return save({kind:'setup',title:'Internship details completed',desc:'You can now log your actual training hours.'})
+}
+function saveQuickSetup(f){const data=Object.fromEntries(new FormData(f));if(validDate(String(data.start||''))&&!confirmReviewImpact(f,startReviewImpact(data.start)))return;if(!persistQuickSetup(data)){by('quickSetupError').textContent='Check your name, host, approved start and scheduled hours, or reload if storage failed.';return}month=state.profile.start.slice(0,7);closeDialog();navigate('overview');toast('Internship profile saved')}
+
+function accountValue(k){if(k==='schedule')return scheduleSummary();let v=state.profile[k];if(v===undefined||v==='')return 'Not set';return k==='start'?dateLabel(v):k==='schedule'?v+' h':v}
+function settings(){
+ return profilePage((!profileReady()?'<div class="profile-info account-info"><div><strong>Quick setup</strong><p>Complete your internship details in one step.</p></div><button class="btn" data-action="quickSetup">Set up</button></div>':'')+infoDisclosure('account-details-guide','Editing internship details','Use the internship details confirmed by your adviser. Tap a field to edit it.')+'<div class="account-details">'+accountFields.map(([k,label])=>{
+ const value=accountValue(k);
+ const content='<span class="account-text"><small>'+safe(label)+'</small><strong class="'+(value==='Not set'?'not-set':'')+'">'+safe(value)+'</strong></span><span class="account-edit">'+ico('edit')+'</span>';
+ return '<button type="button" class="account-detail" data-action="editAccount" data-id="'+k+'" aria-label="'+safe('Edit '+label.toLowerCase())+'">'+content+'</button>';
+ }).join('')+'</div>'+infoDisclosure('training-target','486-hour training target','Scheduled hours are optional; they do not automatically count as hours worked.')+'')
+}
+function editAccount(k){
+ if(k==='schedule'){editWorkSchedule();return}
+ const field=accountFields.find(x=>x[0]===k);if(!field)return;
+ const [,label,type]=field;let extra=k==='schedule'?'min="0" max="24" step="0.25"':k==='name'?'autocomplete="name"':'';
+ showDialog('<div class="dialog-head"><h2>Edit '+safe(label.toLowerCase())+'</h2><button class="icon" type="button" data-action="close" aria-label="Close">'+ico('x')+'</button></div><form id="profileFieldForm" data-field="'+k+'">'+inputfield('value',label,type,state.profile[k]||'',extra)+'<p class="profile-page-note">'+(k==='start'?'Choose any approved date. Earlier entries stay saved under Before OJT and count as zero. Changing the date recalculates progress, reporting weeks and projected completion. Affected weekly reviews may need sign-off again.':k==='schedule'?'Enter your scheduled hours per day.':'Leave blank if not yet confirmed.')+'</p><div class="err" id="profileFieldError"></div><div class="form-actions"><button type="button" class="btn secondary" data-action="close">Cancel</button><button type="submit" class="btn">Save</button></div></form>');
+}
+function saveAccountField(f){
+ let k=f.dataset.field;if(!accountFields.some(x=>x[0]===k))return;
+ let v=String(new FormData(f).get('value')||'').trim();
+ if(k==='start'){const error=approvedStartError(v);if(error){by('profileFieldError').textContent=error;return}if(!confirmReviewImpact(f,startReviewImpact(v)))return;if(!persistApprovedStart(v)){by('profileFieldError').textContent='Not saved. Reload before trying again.';return}month=(v||today()).slice(0,7);attendanceSelected=v||today();weekSelected='';chartWeek=monday(today());closeDialog();render();toast('Start date updated · Tracker recalculated');return}
+ if(k==='schedule'&&v&&(!Number.isFinite(+v)||+v<0||+v>24)){by('profileFieldError').textContent='Scheduled hours must be between 0 and 24.';return}
+ const before=state.profile;state.profile={...before,[k]:v};
+ if(!save((!before.name||!before.host||!before.start)&&state.profile.name&&state.profile.host&&state.profile.start?{kind:'setup',title:'Internship details completed',desc:'You can now log your actual training hours.'}:null)){state.profile=before;by('profileFieldError').textContent='Not saved. Reload this tab before retrying.';return}
+ if(k==='start'&&v!==before.start&&v)month=v.slice(0,7);closeDialog();render();toast('Details saved');
+}
+function updateAppearanceControl(){
+ const group=main().querySelector('.profile-appearance');if(!group)return;
+ group.dataset.theme=state.theme==='dark'?'dark':'light';
+ group.querySelectorAll('[data-action="setAppearance"]').forEach(b=>{const on=b.dataset.id===group.dataset.theme;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))});
+ const icon=main().querySelector('.profile-theme-icon');if(icon)icon.innerHTML=ico(state.theme==='dark'?'moon':'sun');
+}
+// The device clock is authoritative offline; calculate the calendar day in Philippine time.
+let clockRenderDay=today(),lastAlertSignature='';
+function syncCalendarClock(day=today()){
+ if(day===clockRenderDay)return false;
+ const previous=clockRenderDay;
+ // Follow today by default, but keep an explicitly browsed historical date/month.
+ if(month===previous.slice(0,7)&&(!attendanceSelected||attendanceSelected===previous)){
+  month=day.slice(0,7);attendanceSelected=day;
+ }
+ if(chartWeek===monday(previous))chartWeek=monday(day);
+ clockRenderDay=day;
+ return true;
+}
+function refreshLiveClock(){
+ if(document.hidden)return false;
+ const dayChanged=today()!==clockRenderDay;
+ const signature=JSON.stringify(profileAlerts()),alertsChanged=signature!==lastAlertSignature;
+ if(!dayChanged&&!alertsChanged)return false;
+ // Do not replace open dialogs, supervisor drafts, or an active editable field.
+ const editing=by('dialog')?.open||!!by('reviewForm')||document.activeElement?.matches('input,textarea,select,[contenteditable="true"]');
+ if(!editing&&(dayChanged||(screen==='inbox'&&alertsChanged))){
+  const y=window.scrollY||document.scrollingElement?.scrollTop||0;
+  render();window.scrollTo({top:y,behavior:'instant'});return true;
+ }
+ if(alertsChanged){updateInboxBadge();if(screen!=='inbox')lastAlertSignature=signature}
+ return false;
+}
+function render(){document.body?.classList?.remove('portfolio-printing');syncCalendarClock();const views={overview,daily,attendance,weekly,checklist,documentation,settings,profile,inbox,security,appearance,notifications,reminders,backup,shareApp:shareAppPage,about};const navScreen=screen==='documentation'?'daily':screen;main().dataset.view=screen;main().dataset.reviewMode=String(reviewMode&&screen==='weekly');main().innerHTML=(DEMO?(['inbox','notifications','reminders'].includes(screen)?'<div class="demo-inbox-label">Demo notifications · Sample records</div>':'<div class="demo-banner no-print"><div><strong>DEMO · Sample records only</strong><small>Fictional data · Separate from your personal tracker.</small></div><a href="workspace.html">My records</a></div>'):'')+views[screen]();by('nav').innerHTML=screens.filter(([id])=>id!=='settings').map(([id,l,ic])=>'<button class="navitem '+(id===navScreen?'active':'')+'" data-screen="'+id+'" aria-label="'+l+'" title="'+l+'" '+(id===navScreen?'aria-current="page"':'')+'>'+navIco(ic,id===navScreen)+'<span class="nav-text">'+l+'</span></button>').join('');by('bottomNav').innerHTML=screens.slice(0,5).map(([id,l,ic])=>'<button class="bottom-item '+(id===navScreen?'active':'')+'" data-screen="'+id+'" aria-label="'+l+'" title="'+l+'" '+(id===navScreen?'aria-current="page"':'')+'>'+navIco(ic,id===navScreen)+'<span class="bottom-label">'+mobileNavLabels[id]+'</span></button>').join('');const idx=s=>isProfileScreen(s)?-1:screens.findIndex(x=>x[0]===(s==='documentation'?'daily':s));const bottom=by('bottomNav');bottom.style.setProperty('--from',Math.max(0,idx(previousScreen)));bottom.style.setProperty('--to',Math.max(0,idx(screen)));bottom.classList.toggle('is-sliding',idx(previousScreen)>=0&&idx(screen)>=0&&idx(previousScreen)!==idx(screen));bottom.dataset.current=navScreen;previousScreen=screen;previousCheckTab=checkTab;const sub=isProfileScreen(screen);document.body.classList.toggle('profile-page',sub);by('profileInitials').innerHTML=avatarContent();by('profileDot').hidden=true;by('railProfileDot').hidden=true;updateInboxBadge();by('railProfileInitials').innerHTML=avatarContent();by('railProfileName').textContent=state.profile.name||'Student intern';by('railProfile').classList.toggle('active',sub);if(sub)by('railProfile').setAttribute('aria-current','page');else by('railProfile').removeAttribute('aria-current');by('profile').hidden=sub;by('profileBack').hidden=!sub;by('profilePageTitle').hidden=!sub;by('profilePageTitle').textContent=profileScreens[screen]||'';by('profile').classList.toggle('profile-active',sub);if(storageWarning)by('savedLabel').textContent='Not saved';lastAlertSignature=JSON.stringify(profileAlerts());rememberView();}
+function profileLocation(){return {screen,y:window.scrollY||document.scrollingElement?.scrollTop||0,page}}
+function navigate(s,returnLocation=null){
+ if(!validScreen(s))return;
+ if(!returnLocation&&isProfileScreen(s)){
+  if(!isProfileScreen(screen)){profileReturn=profileLocation();profileTrail=[]}
+  else if(screen!==s)profileTrail.push(profileLocation())
+ }else if(!isProfileScreen(s))profileTrail=[];
+ railPinned=false;syncRail();previousScreen=screen;if(s!==screen)reviewMode=false;screen=s;page=returnLocation?.page||1;if(s==='inbox')stampedNotices();closeMenu();render();
+ const y=returnLocation?.y||0;window.scrollTo({top:y,behavior:'instant'});
+ if(returnLocation)requestAnimationFrame(()=>{if(screen===s)window.scrollTo({top:y,behavior:'instant'})})
+}
+function profileGoBack(){
+ const location=profileTrail.pop()||profileReturn;
+ navigate(location.screen,location)
+}
+function closeMenu(){by('sidebar').classList.remove('open');by('veil').hidden=true;by('menu').setAttribute('aria-expanded','false')}
+function showDialog(html){by('dialogContent').innerHTML=html;if(!by('dialog').open)by('dialog').showModal();by('dialogContent').scrollTop=0;by('dialog').scrollTop=0;}
+function closeDialog(){by('dialog').close()}
+function returnFromPhotoSubdialog(){
+ const dialog=by('dialog');if(!dialog?.open)return false;
+ const back=by('dialogContent')?.querySelector('[data-action="docDay"][data-id]');
+ const date=back?.dataset?.id;if(!validDate(date))return false;
+ docDay(date);return true;
+}
+function handleAppBack(){
+ if(by('guideDialog')?.open){closeGuide();return true}
+ if(by('dialog')?.open){if(!returnFromPhotoSubdialog())closeDialog();return true}
+ if(isProfileScreen(screen)){profileGoBack();return true}
+ if(screen==='documentation'){navigate(docReturn?.screen||'daily',docReturn||null);docReturn=null;return true}
+ if(screen!=='overview'){navigate('overview');return true}
+ return false;
+}
+
+function inputfield(name,label,type,value,extra=''){return '<label class="field">'+label+'<input name="'+name+'" type="'+type+'" value="'+safe(value)+'" '+extra+'></label>'}
+const timeLabels={amIn:'Morning time in',amOut:'Morning time out',pmIn:'Afternoon time in',pmOut:'Afternoon time out'};
+function parseTypedTime(raw,period){
+ const v=String(raw??'').trim();if(!v)return '';
+ let h,m;if(/^\d{1,2}:\d{2}$/.test(v)){[h,m]=v.split(':').map(Number)}
+ else if(/^\d{1,4}$/.test(v)){h=Number(v.length<=2?v:v.slice(0,-2));m=v.length<=2?0:Number(v.slice(-2))}
+ else return null;
+ if(h<1||h>12||m<0||m>59||!['AM','PM'].includes(period))return null;
+ return String(h%12+(period==='PM'?12:0)).padStart(2,'0')+':'+String(m).padStart(2,'0');
+}
+function timeField(name,label,value){
+ const valid=Number.isFinite(timeValue(value)),hour=valid?Number(value.slice(0,2)):0;
+ const period=valid?(hour>=12?'PM':'AM'):(name==='amIn'?'AM':'PM');
+ const display=valid?String(hour%12||12)+':'+value.slice(3):'';
+ return '<div class="field time-field"><label for="time_'+name+'">'+(name.endsWith('In')?'Time in':'Time out')+'</label><div class="time-control"><input type="text" inputmode="numeric" maxlength="5" autocomplete="off" id="time_'+name+'" data-time-text="'+name+'" placeholder="--:--" value="'+safe(display)+'" aria-label="'+safe(label)+'"><button type="button" class="time-period" data-action="period" data-id="'+name+'" data-period="'+period+'" aria-label="'+label+' period '+period+', tap to switch">'+period+'</button><input type="hidden" name="'+name+'" value="'+safe(value||'')+'"></div></div>';
+}
+function syncTimeFields(f){
+ const off=f.elements.status.value!=='Present';let invalid='';
+ for(const [name,label] of Object.entries(timeLabels)){
+  const text=f.querySelector('[data-time-text="'+name+'"]'),period=f.querySelector('[data-action="period"][data-id="'+name+'"]'),hidden=f.elements[name];
+  text.disabled=off;period.disabled=off;hidden.disabled=off;
+  if(off){text.value='';hidden.value='';continue}
+  const value=parseTypedTime(text.value,period.dataset.period);
+  hidden.value=value===null?'invalid':value;
+  text.setAttribute('aria-invalid',String(value===null));
+  if(value===null&&!invalid)invalid=label+': enter an hour from 1–12 and valid minutes (e.g. 8:30).';
+ }
+ return invalid;
+}
+function manageLogs(id){let day=state.entries.find(e=>e.date===id);if(!day)return;const credits=logCredits(day);showDialog('<div class="dialog-head"><div><h2>Work logs · '+safe(short(id))+'</h2><small>'+hr(calculate(day).minutes)+' credited · '+logsOf(day).length+' logs</small></div><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><div class="log-manager">'+logsOf(day).map((l,i)=>'<div class="row"><span class="r-icon tone-clock">'+ico('clock')+'</span><div class="row-body"><strong>Log '+(i+1)+' · '+hr(credits[i].credited)+' credited</strong><small>'+(credits[i].entered!==credits[i].credited?hr(credits[i].entered)+' recorded · overlap excluded · ':'')+safe(l.notes||'No accomplishment')+'</small></div><div class="rowaction"><button data-action="editLog" data-id="'+id+'|'+i+'" aria-label="Edit log '+(i+1)+'">'+ico('edit')+'</button><button class="delete" data-action="deleteLog" data-id="'+id+'|'+i+'" aria-label="Delete log '+(i+1)+'">'+ico('trash')+'</button></div></div>').join('')+'</div><div class="form-actions"><button class="btn secondary" data-action="close">Close</button><button class="btn primary" data-action="addDate" data-id="'+id+'">'+ico('plus')+'Add work log</button></div>')}
+function recentTasks(records=entries()){const list=[];for(const e of [...records].reverse()){if(e.status!=='Present')continue;for(const line of String(e.notes||'').split(/\r?\n/)){const t=line.trim();if(t&&t.length<=120&&!list.includes(t))list.push(t);if(list.length===5)return list}}return list}
+function appendRecentTask(i){const f=by('entryForm'),task=recentTasks()[Number(i)];if(!f||!task||f.elements.status.value!=='Present')return;const el=f.elements.notes,lines=el.value.split(/\r?\n/).map(x=>x.trim());if(!lines.includes(task))el.value+=(el.value.trim()?'\n':'')+task;el.focus()}
+function fillStandardShift(){const f=by('entryForm');if(!f||f.elements.status.value!=='Present')return;const pairs={amIn:['8:00','AM'],amOut:['12:00','PM'],pmIn:['1:00','PM'],pmOut:['5:00','PM']};if(Object.keys(pairs).some(k=>f.querySelector('[data-time-text="'+k+'"]').value)){toast('Clear all shift times before using the 8-hour preset.');return}for(const [name,[value,period]] of Object.entries(pairs)){const text=f.querySelector('[data-time-text="'+name+'"]'),button=f.querySelector('[data-action="period"][data-id="'+name+'"]');text.value=value;button.dataset.period=period;button.textContent=period;button.setAttribute('aria-label',timeLabels[name]+' period '+period+', tap to switch')}refreshCalc();toast('Draft filled. Check times before saving.')}
+function recentTaskButtons(){const tasks=recentTasks();return tasks.length?'<div class="quick-task-list"><small>Recent tasks · tap to reuse</small><div>'+tasks.map((t,i)=>'<button type="button" class="task-chip" data-action="recentTask" data-id="'+i+'">'+safe(t)+'</button>').join('')+'</div></div>':''}
+function entryDialog(id,selectedDate=today(),logIndex=null){if(state.profile.start&&state.profile.start>today()&&!id){showDialog('<div class="dialog-head"><h2>Internship has not started</h2><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><p>Your approved first working day is '+safe(dateLabel(state.profile.start))+'. Actual attendance can be logged starting on that date.</p><div class="form-actions">'+btn('Close','close','',true)+'</div>');return}if(!state.profile.start){showDialog('<div class="dialog-head"><h2>Set up internship first</h2><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><p>Enter your approved first day so hours are counted only during your internship.</p><div class="form-actions">'+btn('Go to settings','setup','settings')+'</div>');return}
+let existing=state.entries.find(x=>x.date===id);if(existing?.logs?.length>1&&logIndex===null){manageLogs(id);return}let e=existing&&logIndex!==null?{...existing,...logsOf(existing)[logIndex],logs:undefined}:existing||{date:selectedDate<state.profile.start?state.profile.start:selectedDate,status:'Present',amIn:'',amOut:'',pmIn:'',pmOut:'',scheduled:newLogScheduledHours(selectedDate<state.profile.start?state.profile.start:selectedDate),notes:'',activityRating:''};showDialog('<div class="dialog-head"><div><h2>'+(id?'Edit work log':'New work log')+'</h2><small>Log actual shifts. Overlaps count once.</small></div><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><form id="entryForm" data-old="'+safe(id||'')+'" data-log-index="'+(logIndex===null?'':logIndex)+'"><div class="formgrid">'+inputfield('date','Date','date',e.date,'required min="'+state.profile.start+'" max="'+today()+'"'+(logIndex!==null?' readonly':''))+''+entryStatusField(e.status,logIndex!==null)+'</div><div id="sameDayNotice" class="same-day-notice" role="status" hidden></div><div id="shiftNotice" class="shift-notice" role="status" hidden>'+ico('info')+'<div><strong id="shiftNoticeTitle"></strong><small>To enter AM or PM times, select Present.</small></div></div><div id="shiftFields" class="fields" style="margin-top:16px">'+(!id?'<button type="button" class="btn secondary quick-shift" data-action="standardShift">'+ico('clock')+' Fill 8h draft (8–12, 1–5)</button>':'')+'<fieldset class="time-group"><legend><span class="entry-shift-icon morning">'+ico('sun')+'</span>Morning shift</legend><div class="time-group-grid">'+timeField('amIn',timeLabels.amIn,e.amIn)+timeField('amOut',timeLabels.amOut,e.amOut)+'</div></fieldset><fieldset class="time-group"><legend><span class="entry-shift-icon afternoon">'+ico('clock')+'</span>Afternoon shift</legend><div class="time-group-grid">'+timeField('pmIn',timeLabels.pmIn,e.pmIn)+timeField('pmOut',timeLabels.pmOut,e.pmOut)+'</div></fieldset>'+infoDisclosure('time-entry','How to enter time','Type 800 for 8:00. Tap AM/PM. Leave unused shifts blank.')+'</div><div class="formgrid entry-details-grid" style="margin-top:16px">'+inputfield('scheduled','Scheduled hours','number',e.scheduled,'min="0" max="24" step="0.25" aria-label="Scheduled hours (optional)"')+'<div class="field live-hours"><span>Calculated hours</span><div class="summarybox" aria-live="polite"><output id="calc">'+hrDisplay(calculate(e).minutes)+'</output><small class="auto-calc">Auto-calculated</small></div></div><label class="field full">Work / accomplishments<textarea name="notes" placeholder="One activity per line. What did you accomplish?">'+safe(e.notes)+'</textarea></label>'+(!id?recentTaskButtons():'')+'</div><div id="entryError" class="err"></div><div class="form-actions">'+btn('Cancel','close','',true)+'<button class="btn" type="submit">Save entry</button></div></form>');refreshCalc()}
+function refreshCalc(){let f=by('entryForm');if(!f)return;let disabled=f.elements.status.value!=='Present';by('shiftFields').hidden=disabled;by('shiftNotice').hidden=!disabled;by('shiftNoticeTitle').textContent=disabled?f.elements.status.value+' · 0 credited hours':'';let invalid=syncTimeFields(f),e=Object.fromEntries(new FormData(f)),r=calculate(e);by('calc').innerHTML=hrDisplay(invalid?0:r.minutes);by('entryError').textContent=disabled?'':invalid||(!Object.keys(timeLabels).some(k=>e[k])?'':r.error);let existing=state.entries.find(x=>x.date===e.date),notice=by('sameDayNotice');notice.hidden=!existing||!!f.dataset.old;if(!notice.hidden){let extra=!invalid&&!r.error&&e.status==='Present'&&existing.status==='Present'?spanMinutes([...spansOf(existing),...spansOf(e)])-calculate(existing).minutes:null;notice.textContent='Already logged '+hr(calculate(existing).minutes)+' on this date. '+(extra===null?'New work will be added without duplicating credited time.':'Additional credited time: '+hr(extra)+'. Existing logs stay saved.')}}
+function dl(name,body,type){const url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function csv(es){let headers=['Date','Status','AM in','AM out','PM in','PM out','Hours','Scheduled hours','Undertime','Accomplishments'];let quote=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';return '\ufeff'+[headers,...es.map(e=>[e.date,e.status,slotTimes(e,'am',0),slotTimes(e,'am',1),slotTimes(e,'pm',0),slotTimes(e,'pm',1),calculate(e).minutes/60,e.scheduled,underrun(e)/60,e.notes])].map(row=>row.map(quote).join(',')).join('\r\n')}
+function validBackupObject(v){return !!v&&typeof v==='object'&&!Array.isArray(v)}
+function validBackupRating(v,optional=true){
+ if(v===undefined||v===null||v==='')return optional;
+ if(typeof v!=='string'&&typeof v!=='number')return false;
+ if(typeof v==='string'&&!v.trim())return false;
+ const n=Number(v);return Number.isFinite(n)&&n>=1&&n<=5&&Number.isInteger(n*4)
+}
+function validScheduledHours(v){return typeof v==='string'&&(v===''||(v.trim()!==''&&Number.isFinite(+v)&&+v>=0&&+v<=24))}
+function validateBackup(d){
+ if(d?.checkDetails!==undefined&&!validCheckDetails(d.checkDetails,d.checks||{}))return false;
+ if(d?.documentation!==undefined&&!validDocumentation(d.documentation))return false;
+ if(d?.profile?.weeklySchedule!==undefined&&!isValidWeekSchedule(d.profile.weeklySchedule))return false;
+ if(d?.profile?.localClosures!==undefined&&!validLocalClosures(d.profile.localClosures))return false;
+ if(d?.profilePhoto!==undefined&&d.profilePhoto!==''&&!validProfilePhoto(d.profilePhoto))return false;
+ if(!validBackupObject(d)||d.version!==1||(d.demo&&!DEMO)||!validBackupObject(d.profile)||!Array.isArray(d.entries)||!validBackupObject(d.reviews)||!validBackupObject(d.checks))return false;
+ if(Object.keys(blank().profile).some(k=>typeof d.profile[k]!=='string')||!validScheduledHours(d.profile.schedule))return false;
+ if(d.profile.start&&!validDate(d.profile.start)||d.entries.length&&!d.profile.start)return false;
+ if(d.theme!==undefined&&!['light','dark'].includes(d.theme))return false;
+ if(d.notificationPrefs!==undefined&&(!validBackupObject(d.notificationPrefs)||Object.values(d.notificationPrefs).some(v=>typeof v!=='boolean')))return false;
+ if(d.reminders!==undefined&&(!Array.isArray(d.reminders)||d.reminders.length>500||!d.reminders.every(validReminder)||new Set(d.reminders.map(r=>r.id)).size!==d.reminders.length))return false;
+ if(d.inboxEvents!==undefined&&(!Array.isArray(d.inboxEvents)||d.inboxEvents.length>100||!d.inboxEvents.every(validInboxEvent)))return false;
+ const dates=new Set(),entryMap=new Map();
+ for(const e of d.entries){
+  if(!validBackupObject(e)||!validDate(e.date)||dates.has(e.date)||e.date>today()||!['Present','Absent','Holiday','Day off','Leave'].includes(e.status)||['amIn','amOut','pmIn','pmOut','scheduled','notes'].some(k=>typeof e[k]!=='string')||!validScheduledHours(e.scheduled)||calculate(e).error||e.status!=='Present'&&[e.amIn,e.amOut,e.pmIn,e.pmOut].some(Boolean))return false;
+  if(e.logs!==undefined){
+   if(!Array.isArray(e.logs)||!e.logs.length||e.status!=='Present')return false;
+   const normalized=aggregateDay(e,e.logs);if(['amIn','amOut','pmIn','pmOut','notes'].some(k=>normalized[k]!==e[k]))return false;
+  }
+  dates.add(e.date);entryMap.set(e.date,e)
+ }
+ for(const [key,v] of Object.entries(d.reviews)){
+  if(!validDate(key)||sunday(key)!==key||!validBackupObject(v)||!validBackupRating(v.rating)||v.remarks!==undefined&&typeof v.remarks!=='string')return false;
+  if(v.signed){
+   const worked=d.entries.filter(e=>sunday(e.date)===key).map(e=>e.date).sort();
+   if(!validDate(v.signed)||v.signed>today()||!worked.length||v.signed<worked.at(-1)||!validBackupRating(v.rating,false))return false;
+  }else if(v.signed!==undefined&&v.signed!==null&&v.signed!=='')return false;
+  if(v.activityRatings!==undefined){
+   if(!validBackupObject(v.activityRatings))return false;
+   for(const [rk,score] of Object.entries(v.activityRatings)){
+    const m=/^(\d{4}-\d{2}-\d{2})-(\d+)$/.exec(rk),entry=m&&entryMap.get(m[1]);
+    if(!entry||sunday(entry.date)!==key||Number(m[2])>=activities(entry).length||!validBackupRating(score,false))return false;
+   }
+  }
+ }
+ return Object.entries(d.checks).every(([k,v])=>{const m=/^(\d+)-(\d+)$/.exec(k);return typeof v==='boolean'&&!!m&&!!groups[Number(m[1])]&&Number(m[2])<groups[Number(m[1])][1].length})
+}
+function confirmAction(title,message,action,id=''){showDialog('<div class="dialog-head"><h2>'+safe(title)+'</h2><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><p>'+safe(message)+'</p><div class="form-actions">'+btn('Cancel','close','',true)+'<button class="btn danger" data-action="'+action+'" data-id="'+safe(id)+'">Confirm</button></div>')}
+let restoreData=null;
+// Daily photo documentation is separate from the small attendance record store.
+// Each date has up to three compressed JPEGs. One versioned IndexedDB snapshot
+// enables safe, atomic photo changes and complete backup/restore.
+const DOC_DB=KEY+'-documentation-v1',DOC_PHOTO_MAX=131072,DOC_TOTAL_MAX=48*1024*1024,DOC_BACKUP_MAX=64*1024*1024,DOC_PRINT_LIMIT=96;
+let docSnapshot={revision:0,days:{}},docReady=false,docError=false,docBusy=false,docPending=null,docReportMonth='',docReturn=null,docDbPromise=null;
+function validDocPhoto(photo){
+ return validBackupObject(photo)&&typeof photo.id==='string'&&/^[a-z0-9-]{1,80}$/i.test(photo.id)&&typeof photo.caption==='string'&&photo.caption.length<=240&&typeof photo.data==='string'&&photo.data.length<=DOC_PHOTO_MAX&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(photo.data);
+}
+function documentationSize(days){return Object.values(days).flat().reduce((n,p)=>n+p.data.length,0)}
+function validDocumentation(days){
+ if(!validBackupObject(days)||Object.keys(days).length>1000)return false;
+ const ids=new Set();
+ for(const [date,list] of Object.entries(days)){
+  if(!validDate(date)||date>today()||!Array.isArray(list)||!list.length||list.length>3)return false;
+  for(const p of list){if(!validDocPhoto(p)||ids.has(p.id))return false;ids.add(p.id)}
+ }
+ return documentationSize(days)<=DOC_TOTAL_MAX;
+}
+function openDocDB(){
+ if(!docDbPromise)docDbPromise=new Promise((resolve,reject)=>{
+  if(typeof indexedDB==='undefined'){reject(Error('Photo storage unavailable'));return}
+  const req=indexedDB.open(DOC_DB,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('snapshots'))req.result.createObjectStore('snapshots')};
+  req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>{db.close();docDbPromise=null};resolve(db)};
+  req.onerror=()=>reject(req.error||Error('Photo storage unavailable'));req.onblocked=()=>reject(Error('Close other tracker tabs'));
+ }).catch(e=>{docDbPromise=null;throw e});
+ return docDbPromise;
+}
+async function readDocumentation(key='current'){
+ const db=await openDocDB();return new Promise((resolve,reject)=>{
+  const tx=db.transaction('snapshots','readonly'),req=tx.objectStore('snapshots').get(key);
+  req.onsuccess=()=>resolve(req.result??null);req.onerror=()=>reject(req.error||Error('Photo read failed'));
+ });
+}
+async function writeDocumentation(days,{expected=docSnapshot.revision,recovery,clearRecovery=false,restoreRevision=null,journal,clearJournal=false}={}){
+ if(!validDocumentation(days))throw Error('Documentation limit or invalid photo');
+ const db=await openDocDB();
+ const next={revision:restoreRevision===null?Date.now()+Math.random():restoreRevision,days};
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('snapshots','readwrite'),store=tx.objectStore('snapshots'),check=store.get('current');let problem=null;
+  check.onsuccess=()=>{try{
+   const current=check.result||{revision:0,days:{}};
+   if(current.revision!==expected){problem=Error('Records changed in another window. Reopen and try again.');tx.abort();return}
+   if(recovery!==undefined)store.put(recovery,'recovery');else if(clearRecovery)store.delete('recovery');
+   if(journal!==undefined)store.put(journal,'journal');else if(clearJournal)store.delete('journal');
+   store.put(next,'current');
+  }catch(e){problem=e;tx.abort()}};
+  tx.oncomplete=()=>{docSnapshot=next;docReady=true;resolve(next)};
+  tx.onabort=()=>reject(problem||tx.error||Error('Photo save failed'));tx.onerror=()=>{};
+ });
+}
+async function clearDocumentationJournal(){
+ const db=await openDocDB();return new Promise((resolve,reject)=>{let tx=db.transaction('snapshots','readwrite');tx.objectStore('snapshots').delete('journal');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||Error('Restore finalization failed'))});
+}
+async function recoverDocumentationJournal(){
+ const j=await readDocumentation('journal');if(!j)return;
+ const raw=localStorage.getItem(KEY),saved=await readDocumentation();
+ if(!saved||!j.old||!validDocumentation(j.old.days))throw Error('Photo recovery unavailable');
+ if(raw===j.priorRaw){
+  await writeDocumentation(j.old.days,{expected:saved.revision,restoreRevision:j.old.revision,recovery:j.oldRecovery??undefined,clearRecovery:!j.oldRecovery,clearJournal:true});
+  if(j.oldRecoveryRaw===null)localStorage.removeItem(RECOVERY_KEY);else localStorage.setItem(RECOVERY_KEY,j.oldRecoveryRaw);
+ }else if(raw===j.targetRaw)await clearDocumentationJournal();
+ else throw Error('Interrupted restore: keep current data and export recovery.');
+}
+async function loadDocumentation(){
+ try{await recoverDocumentationJournal();const saved=await readDocumentation();if(saved&&(!Number.isFinite(saved.revision)||!validDocumentation(saved.days)))throw Error('Invalid stored photos');
+  docSnapshot=saved||{revision:0,days:{}};docReady=true;docError=false;
+ }catch(e){docError=true;docReady=false}
+ if(typeof document!=='undefined'&&typeof window!=='undefined'&&['daily','weekly','attendance','documentation','backup','profile','overview','inbox'].includes(screen)&&!by('dialog')?.open&&!by('reviewForm')&&!document.activeElement?.matches('input,textarea,select')){
+  const y=window.scrollY||0;render();window.scrollTo({top:y,behavior:'instant'});
+ }else if(typeof document!=='undefined'&&typeof window!=='undefined')updateInboxBadge();
+}
+function docList(date){return docSnapshot.days[date]||[]}
+function docCount(){return Object.values(docSnapshot.days).reduce((n,v)=>n+v.length,0)}
+function docStorageLabel(){const bytes=documentationSize(docSnapshot.days)*.75;return (bytes<1048576?Math.round(bytes/1024)+'KB':(bytes/1048576).toFixed(1)+'MB')+' used'}
+function docDateButton(date){
+ return '<button type="button" class="doc-tag no-print" data-action="docDay" data-id="'+safe(date)+'" aria-label="Documentation for '+safe(dateLabel(date))+'">'+ico('camera')+'<span>Photos'+(docReady?' · '+docList(date).length+'/3':'')+'</span></button>';
+}
+function documentationShortcut(){
+ return '<button type="button" class="card doc-shortcut no-print" data-action="docReport"><span class="doc-shortcut-icon">'+ico('image')+'</span><span class="doc-shortcut-copy"><strong>Documentation</strong><small>'+(docReady?docCount()+' photo'+(docCount()===1?'':'s')+' · Saved on this device':docError?'Photo storage unavailable':'Loading photos…')+'</small></span>'+ico('chevron')+'</button>';
+}
+function docDay(date){
+ if(!validDate(date)||date>today())return;
+ // Photos remain available even if their matching attendance record is removed.
+ if(!allEntries().some(e=>e.date===date)&&!docList(date).length){toast('Save the attendance entry first.');return}
+ const photos=docList(date),allowed=docReady&&photos.length<3&&!docBusy;
+ showDialog('<div class="dialog-head"><div><h2>Documentation</h2><small>'+safe(dateLabel(date))+' · '+photos.length+'/3 photos</small></div><button type="button" class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div>'+
+ (!docReady?'<p>'+ (docError?'Photo storage is unavailable. Your attendance records are unchanged.':'Loading photos…')+'</p>':'')+
+ (photos.length?'<div class="doc-photo-list">'+photos.map((p,i)=>'<article class="doc-photo"><button type="button" class="doc-image-button" data-action="docPreview" data-id="'+safe(date+'|'+p.id)+'" aria-label="View photo '+(i+1)+'"><img src="'+safe(p.data)+'" alt="'+safe(p.caption||'Documentation photo')+'" loading="eager"></button><div class="doc-photo-content"><div class="doc-photo-copy"><strong>Photo '+(i+1)+'</strong><p>'+safe(p.caption||'No caption')+'</p></div><div class="doc-photo-actions"><button type="button" data-action="docCaption" data-id="'+safe(date+'|'+p.id)+'" aria-label="Edit caption" title="Edit caption">'+ico('edit')+'</button><button type="button" class="doc-remove" data-action="docRemove" data-id="'+safe(date+'|'+p.id)+'" aria-label="Delete photo">'+ico('trash')+'</button></div></div></article>').join('')+'</div>':'<div class="doc-empty">'+ico('image')+'<strong>No photos yet</strong><small>Save optional evidence of your daily work.</small></div>')+
+ (allowed?'<label class="field doc-caption-field">Caption (optional)<input id="docNewCaption" maxlength="240" placeholder="e.g. Assisted with inventory"></label><div class="doc-upload-actions"><button type="button" class="btn secondary soft" data-action="docCamera" data-id="'+safe(date)+'">'+ico('camera')+' Take photo</button><button type="button" class="btn primary" data-action="docGallery" data-id="'+safe(date)+'">'+ico('image')+' Gallery</button></div>':photos.length>=3?'<p class="doc-note">Maximum of 3 photos per date. Remove one to add another.</p>':'')+
+ ''+infoDisclosure('photo-privacy','Authorized photos only','Keep only authorized, non-confidential work photos. Photos are compressed and saved locally.')+'<div class="form-actions"><button type="button" class="btn secondary" data-action="close">Done</button></div>');
+}
+function makeDocPhoto(data,caption='',id='p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)){
+ return {id,data,caption:String(caption).trim().slice(0,240)};
+}
+function docAddToDays(days,date,photo){
+ if(!validDate(date)||date>today()||!validDocPhoto(photo))throw Error('Invalid photo');
+ const list=days[date]||[];if(list.length>=3)throw Error('Maximum of 3 photos per date.');
+ const next={...days,[date]:[...list,photo]};if(!validDocumentation(next))throw Error('Photo storage limit reached. Export a backup and remove unused photos.');
+ return next;
+}
+async function docPhotoResult(data){
+ const pending=docPending;docPending=null;
+ if(!pending)return false;
+ if(!data){docBusy=false;restoreDocDraft(pending);return false}
+ try{
+  if(!allEntries().some(e=>e.date===pending.date)&&!docList(pending.date).length)throw Error('The attendance date no longer exists.');
+  const photo=makeDocPhoto(data,pending.caption);
+  await writeDocumentation(docAddToDays(docSnapshot.days,pending.date,photo));
+  docBusy=false;render();docDay(pending.date);updateInboxBadge();toast('Photo saved');return true;
+ }catch(e){docBusy=false;restoreDocDraft(pending);toast(e?.message||'Photo could not be saved. Existing photos are unchanged.');return false}
+}
+function restoreDocDraft(pending){
+ if(!by('dialog')?.open||!by('docNewCaption'))return;
+ docDay(pending.date);
+ const caption=by('docNewCaption');if(caption)caption.value=pending.caption;
+}
+async function compressDocFile(file){
+ if(!file?.type?.startsWith('image/')||file.size>30*1024*1024)throw Error('Choose a valid image under 30MB.');
+ const url=URL.createObjectURL(file);
+ try{
+  const img=new Image();img.src=url;await img.decode();
+  if(!img.width||!img.height||img.width*img.height>100000000)throw Error('Invalid image');
+  const canvas=document.createElement('canvas'),c=canvas.getContext('2d');
+  for(const max of [1024,864,720,576,448]){
+   const scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.drawImage(img,0,0,canvas.width,canvas.height);
+   for(const quality of [.83,.72,.62,.50]){const data=canvas.toDataURL('image/jpeg',quality);if(data.length<=DOC_PHOTO_MAX)return data}
+  }
+  throw Error('Could not compress this photo.');
+ }finally{URL.revokeObjectURL(url)}
+}
+function selectDocPhoto(date,camera){
+ if(!docReady||docBusy||docList(date).length>=3||!validDate(date)||date>today())return;
+ docPending={date,caption:by('docNewCaption')?.value||''};docBusy=true;
+ if(typeof OJTNative!=='undefined'&&typeof OJTNative.selectDocumentationPhoto==='function'){OJTNative.selectDocumentationPhoto(!!camera);return}
+ const input=document.createElement('input');input.type='file';input.accept='image/*';if(camera)input.setAttribute('capture','environment');input.hidden=true;
+ input.onchange=async()=>{try{if(!input.files?.[0]){await docPhotoResult('');return}const data=await compressDocFile(input.files[0]);await docPhotoResult(data)}catch(e){await docPhotoResult('');toast(e?.message||'Unable to open this photo.')}finally{input.remove()}};
+ input.addEventListener('cancel',()=>{docPhotoResult('');input.remove()},{once:true});document.body.appendChild(input);input.click();
+}
+function docPreview(key){
+ const [date,id]=key.split('|'),photo=docList(date).find(p=>p.id===id);if(!photo)return;
+ showDialog('<div class="dialog-head"><h2>Photo preview</h2><button type="button" class="icon" data-action="docDay" data-id="'+safe(date)+'" aria-label="Back">'+ico('back')+'</button></div><div class="doc-large-preview"><img src="'+safe(photo.data)+'" alt="'+safe(photo.caption||'Documentation photo')+'"><p>'+safe(photo.caption||'')+'</p></div><div class="form-actions"><button type="button" class="btn secondary" data-action="docDay" data-id="'+safe(date)+'">Back to photos</button></div>');
+}
+function docEditCaption(key){
+ const [date,id]=key.split('|'),photo=docList(date).find(p=>p.id===id);if(!photo)return;
+ showDialog('<div class="dialog-head"><h2>Edit caption</h2><button class="icon" type="button" data-action="docDay" data-id="'+safe(date)+'" aria-label="Back">'+ico('back')+'</button></div><form id="docCaptionForm" data-date="'+safe(date)+'" data-id="'+safe(id)+'"><label class="field">Caption<textarea name="caption" maxlength="240" rows="3">'+safe(photo.caption)+'</textarea></label><div class="form-actions"><button type="button" class="btn secondary" data-action="docDay" data-id="'+safe(date)+'">Cancel</button><button class="btn primary" type="submit">Save</button></div></form>');
+}
+async function saveDocCaption(form){
+ if(docBusy)return;const date=form.dataset.date,id=form.dataset.id,caption=String(new FormData(form).get('caption')||'').trim().slice(0,240);
+ if(!docList(date).some(p=>p.id===id))return;
+ docBusy=true;try{await writeDocumentation({...docSnapshot.days,[date]:docList(date).map(p=>p.id===id?{...p,caption}:p)});docBusy=false;docDay(date);toast('Caption saved')}catch(e){docBusy=false;toast(e.message||'Unable to save caption')}
+}
+function confirmDocRemoval(key){
+ const [date,id]=key.split('|');if(!docList(date).some(p=>p.id===id))return;
+ showDialog('<div class="dialog-head"><h2>Remove this photo?</h2></div><p>The selected photo will be deleted. Your hours and other photos remain saved.</p><div class="form-actions"><button type="button" class="btn secondary" data-action="docDay" data-id="'+safe(date)+'">Cancel</button><button type="button" class="btn danger" data-action="docRemoveConfirm" data-id="'+safe(key)+'">Remove</button></div>');
+}
+async function removeDocPhoto(key){
+ if(docBusy)return;const [date,id]=key.split('|');if(!docList(date).some(p=>p.id===id))return;
+ const days={...docSnapshot.days},remaining=docList(date).filter(p=>p.id!==id);if(remaining.length)days[date]=remaining;else delete days[date];
+ docBusy=true;try{await writeDocumentation(days);docBusy=false;render();if(allEntries().some(e=>e.date===date)||remaining.length)docDay(date);else{closeDialog();render()}updateInboxBadge();toast('Photo removed')}catch(e){docBusy=false;toast(e.message||'Unable to remove photo')}
+}
+function docReportDates(month=docReportMonth){return Object.keys(docSnapshot.days).filter(d=>!month||d.startsWith(month+'-')).sort()}
+function openDocReport(){
+ docReturn=profileLocation();docReportMonth='';navigate('documentation');
+}
+function documentation(){
+ const dates=docReportDates(),months=[...new Set(Object.keys(docSnapshot.days).map(d=>d.slice(0,7)))].sort().reverse();
+ const photoTotal=dates.reduce((n,d)=>n+docList(d).length,0);
+ let selectors='<div class="doc-report-controls no-print"><button class="btn secondary soft" type="button" data-action="docBack">'+ico('back')+' Daily log</button><button class="btn primary" type="button" data-action="docPrint" '+(!docReady||!dates.length||photoTotal>DOC_PRINT_LIMIT?'disabled':'')+'>'+ico('printer')+' Print / PDF</button></div>';
+ return heading('Documentation','Daily photos and captions.')+selectors+(photoTotal>DOC_PRINT_LIMIT?'<div class="banner no-print">'+ico('info')+'<div>For large collections, select a month for printing. The complete backup contains every photo.</div></div>':'')+
+ '<section class="card no-print doc-report-list">'+section('Photo records',photoTotal+' photo'+(photoTotal===1?'':'s')+' · '+dates.length+' day'+(dates.length===1?'':'s')+' · '+docStorageLabel()+' of 36MB')+
+ '<label class="field">Date range<select id="docReportMonth"><option value="">All dates</option>'+months.map(m=>'<option value="'+safe(m)+'" '+(m===docReportMonth?'selected':'')+'>'+safe(dateObj(m+'-01').toLocaleDateString('en-PH',{month:'long',year:'numeric',timeZone:'UTC'}))+'</option>').join('')+'</select></label>'+
+ (!docReady?'<p class="doc-note">'+(docError?'Photo storage unavailable. Existing records are unchanged.':'Loading photos…')+'</p>':dates.length?dates.slice().reverse().map(d=>'<button class="doc-report-date" type="button" data-action="docDay" data-id="'+safe(d)+'"><span class="doc-shortcut-icon">'+ico('image')+'</span><span><strong>'+safe(dateLabel(d))+'</strong><small>'+docList(d).length+' photo'+(docList(d).length===1?'':'s')+'</small></span>'+ico('chevron')+'</button>').join(''):empty('No documentation yet','Open a saved attendance entry and tap Photos to add pictures.'))+'</section><div id="docPrintArea" class="doc-print-area"></div>';
+}
+function buildDocPrint(dates=docReportDates()){
+ const p=state.profile,period=dates.length?dateLabel(dates[0])+(dates.length>1?' – '+dateLabel(dates.at(-1)):''):'—';
+ const header='<div class="doc-print-title"><h1>INTERNSHIP PHOTO DOCUMENTATION</h1>'+(DEMO?'<p class="doc-print-demo">DEMO · Fictional sample records</p>':'')+'<div class="doc-print-meta"><div><b>Student intern</b><span>'+safe(p.name||'Not set')+'</span></div><div><b>Host establishment</b><span>'+safe(p.host||'Not set')+'</span></div><div><b>Department</b><span>'+safe(p.department||'Not set')+'</span></div><div><b>Direct supervisor</b><span>'+safe(p.supervisor||'Not set')+'</span></div><div class="doc-print-period"><b>Documentation period</b><span>'+safe(period)+'</span></div></div></div>';
+ return header+dates.map(date=>{
+  const entry=allEntries().find(e=>e.date===date),photos=docList(date),detail=entry?entry.status+' · '+(activeEntry(entry)?hr(calculate(entry).minutes):'Not credited'):'Documentation only';
+  return '<section class="doc-print-day"><div class="doc-print-day-header"><h2>'+safe(dateLabel(date))+'</h2><span>'+safe(detail)+'</span></div>'+
+   (entry?.notes?'<p class="doc-print-notes"><b>Accomplishments:</b> '+safe(entry.notes).replace(/\n/g,'<br>')+'</p>':'')+
+   '<div class="doc-print-grid" data-count="'+photos.length+'">'+photos.map((photo,i)=>'<figure><img src="'+safe(photo.data)+'" alt="'+safe(photo.caption||'Photo '+(i+1))+'"><figcaption><b>Photo '+(i+1)+'.</b>'+(photo.caption?' '+safe(photo.caption):'')+'</figcaption></figure>').join('')+'</div></section>'
+ }).join('')+'<p class="doc-print-footer">Personal documentation · Actual attendance and supervisor-approved reports remain the official basis for credit.</p>';
+}
+async function printDocumentation(){
+ if(!docReady||docBusy||!docReportDates().length)return;
+ if(docReportDates().reduce((n,d)=>n+docList(d).length,0)>DOC_PRINT_LIMIT){toast('Select a month for printing this large collection.');return}
+ const area=by('docPrintArea');if(!area)return;
+ docBusy=true;area.innerHTML=buildDocPrint();
+ try{
+  await Promise.all([...area.querySelectorAll('img')].map(img=>typeof img.decode==='function'?img.decode():img.complete&&img.naturalWidth?Promise.resolve():new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject})));
+  if(typeof OJTNative!=='undefined'&&typeof OJTNative.printDocument==='function')OJTNative.printDocument();else window.print();
+ }catch(e){toast('One or more photos could not be printed. Try a smaller date range.')}finally{docBusy=false}
+}
+// Preserve the existing official-style forms; combine copies for convenient printing.
+function portfolioPeriods(){return [...new Set([...entries().map(e=>e.date.slice(0,7)),...docReportDates('').map(d=>d.slice(0,7))])].sort()}
+function portfolioSelection(period=''){
+ const es=entries().filter(e=>!period||e.date.startsWith(period)),months=[...new Set(es.map(e=>e.date.slice(0,7)))].sort();
+ const reportWeeks=weeks().filter(w=>w.es.some(e=>!period||e.date.startsWith(period)));
+ const dates=docReportDates(period),photos=dates.reduce((n,d)=>n+docList(d).length,0);
+ return {months,weeks:reportWeeks.map(w=>w.key),dates,photos,tooLarge:photos>DOC_PRINT_LIMIT||reportWeeks.length>60||months.length>24}
+}
+function openPrintOptions(){
+ const periods=portfolioPeriods();
+ showDialog('<div class="dialog-head"><div><h2>Print reports</h2><small>Choose the documents to include.</small></div><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><div class="profile-group"><button class="profile-row" type="button" data-action="printSelected"><span class="profile-row-icon">'+ico('printer')+'</span><span class="profile-row-copy"><strong>Selected weekly report</strong><small>Print the current week as before.</small></span><span class="profile-next">'+ico('chevron')+'</span></button></div><form id="portfolioPrintForm"><label class="field">Portfolio date range<select name="period"><option value="">All recorded dates</option>'+periods.map(m=>'<option value="'+safe(m)+'">'+safe(monthName(m))+'</option>').join('')+'</select></label>'+infoDisclosure('portfolio','What the portfolio includes','Combine monthly attendance, full weekly reports that touch the selected month, and photo documentation. For large photo collections, select one month. Supervisor signatures remain required.')+'<div class="err" id="portfolioError"></div><div class="form-actions"><button class="btn secondary" type="button" data-action="close">Cancel</button><button class="btn primary" type="submit">'+ico('printer')+' Print portfolio</button></div></form>')
+}
+function clearPortfolioPrint(){document.body.classList.remove('portfolio-printing');by('portfolioPrintArea')?.remove()}
+function buildPortfolioMarkup(sel){
+ const prev={month,attendanceSelected,calendarMode,weekSelected,reviewMode};
+ const es=entries().filter(e=>sel.months.includes(e.date.slice(0,7))),p=state.profile;
+ const cover='<section class="portfolio-section portfolio-summary"><h1>Internship portfolio</h1><p>Student-prepared summary · Supervisor verification required</p><dl><dt>Student</dt><dd>'+safe(p.name||'Not recorded')+'</dd><dt>Host training establishment</dt><dd>'+safe(p.host||'Not recorded')+'</dd><dt>Period</dt><dd>'+safe(sel.months.join(', ')||'Documentation only')+'</dd><dt>Recorded hours</dt><dd>'+safe(hr(total(es)))+'</dd><dt>Worked days</dt><dd>'+es.filter(e=>calculate(e).minutes>0).length+'</dd><dt>Absences</dt><dd>'+es.filter(e=>e.status==='Absent').length+'</dd><dt>Undertime</dt><dd>'+safe(hr(es.reduce((n,e)=>n+underrun(e),0)))+'</dd><dt>Weekly reports included</dt><dd>'+sel.weeks.length+'</dd></dl><h2>Accomplishments recorded</h2><ul>'+[...new Set(es.filter(e=>e.status==='Present').flatMap(e=>String(e.notes||'').split(/\r?\n/).map(t=>t.trim()).filter(Boolean)))].slice(0,18).map(t=>'<li>'+safe(t)+'</li>').join('')+'</ul><p>Selected summary; full details follow in the weekly reports. This is not an official evaluation.</p></section>';
+ const out=[cover],scratch=document.createElement('div');
+ const extract=html=>{scratch.innerHTML=html;const doc=scratch.querySelector('.print-doc');if(doc)out.push('<section class="portfolio-section">'+doc.outerHTML+'</section>')};
+ try{
+  for(const m of sel.months){month=m;attendanceSelected='';calendarMode='month';extract(attendance())}
+  reviewMode=false;for(const w of sel.weeks){weekSelected=w;extract(weekly())}
+  if(sel.dates.length)out.push('<section class="portfolio-section portfolio-photos">'+buildDocPrint(sel.dates)+'</section>');
+  return out.join('')
+ }finally{({month,attendanceSelected,calendarMode,weekSelected,reviewMode}=prev)}
+}
+async function printPortfolio(form){
+ if(docBusy)return;
+ if(!docReady){by('portfolioError').textContent='Photo storage is not ready. Reopen the app before printing.';return}
+ const period=String(new FormData(form).get('period')||'');if(period&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(period))return;
+ const sel=portfolioSelection(period);if(sel.tooLarge){by('portfolioError').textContent='Select a month for a smaller portfolio.';return}
+ if(!sel.months.length&&!sel.weeks.length&&!sel.dates.length){by('portfolioError').textContent='No records available for this period.';return}
+ docBusy=true;
+ try{
+  clearPortfolioPrint();const area=document.createElement('div');area.id='portfolioPrintArea';area.innerHTML=buildPortfolioMarkup(sel);main().append(area);
+  await Promise.all([...area.querySelectorAll('img')].map(img=>typeof img.decode==='function'?img.decode():img.complete&&img.naturalWidth?Promise.resolve():new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject})));
+  closeDialog();document.body.classList.add('portfolio-printing');
+  if(typeof OJTNative!=='undefined'&&typeof OJTNative.printDocument==='function')OJTNative.printDocument();else window.print()
+ }catch(e){clearPortfolioPrint();toast('Unable to prepare the portfolio. Try a smaller date range.')}finally{docBusy=false}
+}
+function serializeDocumentationBackup(data){const body=JSON.stringify(data);if(typeof Blob!=='undefined'&&new Blob([body]).size>DOC_BACKUP_MAX)throw Error('Backup file exceeds the supported size. Remove unused photos and retry.');return body}
+async function fullBackupData(base=state,days=docSnapshot.days){
+ if(!docReady)throw Error('Photo storage not ready. Reopen before exporting.');
+ const stored=await readDocumentation();if((stored?.revision||0)!==docSnapshot.revision)throw Error('Photos changed in another window. Reopen before exporting.');
+ if(!validDocumentation(days))throw Error('Invalid documentation.');
+ return {...base,documentation:days,...(DEMO?{demo:true}:{})};
+}
+async function restoreWithDocumentation(data){
+ if(!validateBackup(data)||docBusy)return false;if(!docReady){toast('Photo storage is not ready. Reopen before restoring.');return false}
+ const hasDocs=Object.hasOwn(data,'documentation'),old=docSnapshot;
+ let oldRecovery=null,journal=null,changed=false;
+ docBusy=true;
+ try{
+  oldRecovery=await readDocumentation('recovery');
+  const clean={...data};delete clean.documentation;
+  const priorRaw=localStorage.getItem(KEY),oldRecoveryRaw=localStorage.getItem(RECOVERY_KEY);
+  if(priorRaw!==lastPersisted)throw Error('Another tab changed the records. Reload before restoring.');
+  const targetRaw=JSON.stringify({...blank(),...clean,profile:{...blank().profile,...clean.profile}});
+  journal={priorRaw,targetRaw,old,oldRecovery,oldRecoveryRaw};
+  await writeDocumentation(hasDocs?data.documentation:old.days,{expected:old.revision,recovery:{revision:old.revision,days:old.days},journal});changed=true;
+  if(!restoreSafely(clean))throw Error('Record restore failed. Existing records were retained.');
+  try{await clearDocumentationJournal()}catch(e){/* Reopen will finish the committed restore. */}
+  return true;
+ }catch(e){
+  if(changed&&journal&&localStorage.getItem(KEY)===journal.priorRaw){
+   try{await writeDocumentation(old.days,{expected:docSnapshot.revision,restoreRevision:old.revision,recovery:oldRecovery??undefined,clearRecovery:!oldRecovery,clearJournal:true});if(journal.oldRecoveryRaw===null)localStorage.removeItem(RECOVERY_KEY);else localStorage.setItem(RECOVERY_KEY,journal.oldRecoveryRaw)}catch(err){docReady=false;docError=true;toast('Restore paused. Reopen the app to recover prior photos.');return false}
+  }
+  toast(e.message||'Restore failed. Existing records were not changed.');return false;
+ }finally{docBusy=false}
+}
+async function exportRecoveryDocumentation(){
+ const c=readRecoveryCopy();if(!c)return;
+ try{const r=await readDocumentation('recovery'),data={...c.data,...(r?{documentation:r.days}:{})};dl((DEMO?'DEMO_':'')+'OJT_Recovery_'+eventDate(c.at)+'.json',serializeDocumentationBackup(data),'application/json')}catch(e){toast('Unable to export the recovery file.')}
+}
+
+document.addEventListener('click',ev=>{const el=ev.target.closest('[data-screen],[data-action]');if(!el)return; if(el.dataset.screen){if(by('dialog').open)closeDialog();navigate(el.dataset.screen);return}let a=el.dataset.action,id=el.dataset.id;if(['openEvent','openReminder'].includes(a)&&el.dataset.noticeKey)setNoticeStatus(el.dataset.noticeKey,'read');switch(a){case 'targetPlan':openTargetPlan();break;case 'standardShift':fillStandardShift();break;case 'recentTask':appendRecentTask(id);break;case 'shareBackup':prepareShareBackup();break;case 'docDay':docDay(id);break;case 'docReport':openDocReport();break;case 'docBack':navigate(docReturn?.screen||'daily',docReturn||null);docReturn=null;break;case 'docCamera':selectDocPhoto(id,true);break;case 'docGallery':selectDocPhoto(id,false);break;case 'docPreview':docPreview(id);break;case 'docCaption':docEditCaption(id);break;case 'docRemove':confirmDocRemoval(id);break;case 'docRemoveConfirm':removeDocPhoto(id);break;case 'docPrint':printDocumentation();break;case 'openWorkSchedule':editWorkSchedule();break;case 'editClosure':editLocalClosure(id);break;case 'quickSetup':openQuickSetup();break;case 'completionNext':checkTab=2;navigate('checklist');break;case 'checkAppUpdate':checkAppUpdate();break;case 'copyAppLink':copyAppLink();break;case 'shareAppLink':shareAppLink();break;case 'shareInstaller':if(canShareInstaller())OJTNative.shareInstaller();break;case 'editProfilePhoto':openPhotoOptions();break;case 'takeProfilePhoto':selectProfilePhoto(true);break;case 'chooseProfilePhoto':selectProfilePhoto(false);break;case 'removeProfilePhoto':profilePhotoResult('');break;case 'pickStatusFilter':openStatusFilter();break;case 'chooseStatusFilter':if(statusChoices.includes(id)){statusFilter=id;page=1;closeDialog();render();by('statusFilter')?.focus({preventScroll:true})}break;case 'toggleEntryStatus':{const list=by('entryStatusOptions');if(list){list.hidden=!list.hidden;el.setAttribute('aria-expanded',String(!list.hidden))}break}case 'chooseEntryStatus':chooseEntryStatus(id);break;case 'noticeReadAll':readAllNotices();render();break;case 'noticeMenu':openNoticeMenu(el.dataset.noticeKey);break;case 'noticeRead':case 'noticeUnread':case 'noticeHide':setNoticeStatus(el.dataset.noticeKey,a==='noticeRead'?'read':a==='noticeUnread'?'unread':'hidden');closeDialog();render();break;case 'pickRating':openRatingPicker(id);break;case 'chooseRating':chooseRating(id);break;case 'period':{let f=by('entryForm');if(f&&Object.hasOwn(timeLabels,id)&&!el.disabled){el.dataset.period=el.dataset.period==='AM'?'PM':'AM';el.textContent=el.dataset.period;el.setAttribute('aria-label',timeLabels[id]+' period '+el.dataset.period+', tap to switch');refreshCalc()}break}case 'reminderAdd':editReminder();break;case 'reminderEdit':editReminder(id);break;case 'reminderToggle':{const before=state.reminders;state.reminders=reminderItems().map(r=>r.id===id?{...r,done:!r.done}:r);if(!save()){state.reminders=before;break}render();break}case 'reminderDelete':confirmAction('Delete reminder?','This removes the reminder only. Your internship records are unchanged.','reminderDeleteConfirm',id);break;case 'reminderDeleteConfirm':{const before=state.reminders;state.reminders=reminderItems().filter(r=>r.id!==id);if(!save()){state.reminders=before;break}closeDialog();render();toast('Reminder deleted');break}case 'openHistory':{const t=el.dataset.target;if(!validDate(t))break;if(id==='attendance'){month=t.slice(0,7);attendanceSelected=t;calendarMode='month';navigate('attendance')}else if(id==='weekly'){weekSelected=t;navigate('weekly')}break}case 'openEvent':{const events=inboxEvents(),e=events.find(x=>JSON.stringify(['event',x.kind,x.at,x.title,x.desc,x.date||'',x.week||'',x.tab??''])===el.dataset.noticeKey);if(e)openEventTarget(e);else{render();toast('Notification changed. Choose the latest update.')}break}case 'openReminder':if(id==='attendance'&&validDate(el.dataset.date)){month=el.dataset.date.slice(0,7);attendanceSelected=el.dataset.date;calendarMode='month'}if(el.dataset.week)weekSelected=el.dataset.week;if(el.dataset.tab!==undefined)checkTab=Number(el.dataset.tab);navigate(id);if(id==='settings'&&!profileReady())openQuickSetup();else if(id==='attendance'&&validDate(el.dataset.date)&&!state.entries.some(e=>e.date===el.dataset.date)&&el.dataset.date>=state.profile.start&&el.dataset.date<=today()){openDailyDate(el.dataset.date);entryDialog(null,el.dataset.date)}else if(id==='weekly'&&el.dataset.week&&weeks().find(w=>w.key===el.dataset.week&&!w.review.signed)){reviewMode=true;render();}break;case 'editAccount':editAccount(id);break;case 'setAppearance':{if(!['dark','light'].includes(id))break;const old=state.theme;state.theme=id;if(!save())state.theme=old;applyTheme();updateAppearanceControl();break}case 'toggleNotice':{if(!Object.hasOwn(blank().notificationPrefs,id))break;const old=state.notificationPrefs;state.notificationPrefs={...blank().notificationPrefs,...old,[id]:!pref(id)};if(!save())state.notificationPrefs=old;el.setAttribute('aria-checked',String(pref(id)));el.querySelector('.profile-switch').classList.toggle('on',pref(id));updateInboxBadge();break}case 'more':showDialog('<div class="dialog-head"><div><h2>More</h2><small>Manage your internship.</small></div><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><div class="more-menu"><button data-screen="checklist"><span class="r-icon tone-list">'+ico('list')+'</span><span><strong>Requirements</strong><small>Documents and checklist</small></span></button><button data-screen="settings"><span class="r-icon tone-settings">'+ico('settings')+'</span><span><strong>Settings</strong><small>Internship details and backup</small></span></button></div>');break;case 'add':entryDialog(null,defaultEntryDate());break;case 'openDailyDate':openDailyDate(id);break;case 'addDate':entryDialog('',id);break;case 'chartWeek':{const d=add(chartWeek,7*Number(id));if(d<=monday(today())&&d>=monday(state.profile.start||today())){chartWeek=d;render()}break}case 'overviewDate':if(validDate(id)){month=id.slice(0,7);attendanceSelected=id;calendarMode='month';navigate('attendance')}break;case 'calendarStep':month=monthStep(month,Number(id));attendanceSelected='';render();break;case 'calendarMode':calendarMode=id==='year'?'year':'month';render();break;case 'calendarMonth':if(/^\d{4}-(0[1-9]|1[0-2])$/.test(id)){month=id;calendarMode='month';attendanceSelected='';render()}break;case 'calendarToday':month=today().slice(0,7);attendanceSelected=today();calendarMode='month';render();break;case 'attendanceDate':if(validDate(id)&&id.startsWith(month+'-')){attendanceSelected=id;render();main().querySelector('[data-action=attendanceDate][aria-pressed=true]')?.focus({preventScroll:true})}break;case 'edit':entryDialog(id);break;case 'editLog':{let [day,n]=id.split('|');entryDialog(day,day,Number(n));break}case 'deleteLog':confirmAction('Delete this work log?','Other work logs for this date will stay saved. Recorded supervisor ratings and sign-off for this week will be cleared.','deleteLogConfirm',id);break;case 'deleteLogConfirm':{let [d,n]=id.split('|'),day=state.entries.find(e=>e.date===d);if(!day)break;let ls=logsOf(day).filter((_,i)=>i!==Number(n));state.entries=state.entries.filter(e=>e.date!==d);if(ls.length)state.entries.push(aggregateDay(day,ls));invalidate(d);if(!save({kind:'delete',title:'Work log deleted',desc:dateLabel(d),date:d}))break;closeDialog();render();toast('Work log deleted');break}case 'delete':{const day=state.entries.find(e=>e.date===id);if(!day)break;confirmAction(day.logs?.length>1?'Delete all logs for this date?':'Delete this entry?',day.logs?.length>1?'All work logs and credited hours for '+dateLabel(id)+' will be removed. Any recorded weekly ratings and sign-off will be cleared.':'The credited hours and entry will be removed. Any recorded weekly ratings and sign-off will be cleared.'+(docList(id).length?' Photos remain in Documentation.':''),'deleteConfirm',id);break;}case 'deleteConfirm':state.entries=state.entries.filter(e=>e.date!==id);invalidate(id);if(!save({kind:'delete',title:'Attendance entry deleted',desc:dateLabel(id),date:id}))break;closeDialog();render();toast('Entry deleted');break;case 'setup':closeDialog();navigate('settings');if(!profileReady())openQuickSetup();break;case 'close':closeDialog();break;case 'daily':navigate('daily');break;case 'reviewJump':reviewMode=true;render();window.scrollTo({top:0,behavior:'instant'});break;case 'reviewCancel':reviewMode=false;render();window.scrollTo({top:0,behavior:'instant'});break;case 'resetFilters':filter='';statusFilter='All';page=1;render();break;case 'prev':case 'next':{page+=a==='prev'?-1:1;render();const control=document.querySelector('.pagination [data-action='+a+']');(control&&!control.disabled?control:document.querySelector('.pagination button:not(:disabled)'))?.focus({preventScroll:true});break}case 'printOptions':openPrintOptions();break;case 'printSelected':closeDialog();clearPortfolioPrint();window.print();break;case 'print':clearPortfolioPrint();window.print();break;case 'csv':dl((DEMO?'DEMO_':'')+'OJT_Attendance_'+month+'.csv',csv(entries().filter(e=>e.date.startsWith(month))),'text/csv;charset=utf-8');break;case 'csvall':dl((DEMO?'DEMO_':'')+'OJT_Daily_Log.csv',csv(entries()),'text/csv;charset=utf-8');break;case 'backup':exportCurrentBackup();break;case 'backupRecordsOnly':exportRecordsOnly();break;case 'restore':by('restoreFile').click();break;case 'restoreConfirm':if(restoreData&&!docBusy){const pending=restoreData;restoreWithDocumentation(pending).then(ok=>{if(!ok)return;restoreData=null;applyTheme();closeDialog();render();toast('Backup restored · Recovery copy saved')})}break;case 'recoveryDownload':exportRecoveryDocumentation();break;case 'checktab':previousCheckTab=checkTab;checkTab=Number(id);render();break;}});
+document.addEventListener('toggle',ev=>{const el=ev.target;if(!el?.dataset?.infoKey)return;if(el.open)expandedInfo.add(el.dataset.infoKey);else expandedInfo.delete(el.dataset.infoKey)},true);
+document.addEventListener('input',ev=>{if(ev.target.closest('#entryForm')){if(ev.target.name==='scheduled')ev.target.closest('#entryForm').dataset.scheduleEdited='yes';if(ev.target.dataset.timeText&&/^\d{4}$/.test(ev.target.value))ev.target.value=ev.target.value.slice(0,2)+':'+ev.target.value.slice(2);refreshCalc();}if(ev.target.id==='search'){let pos=ev.target.selectionStart;filter=ev.target.value;page=1;render();by('search').focus();by('search').setSelectionRange(pos,pos)}});
+document.addEventListener('focusout',ev=>{const t=ev.target;if(!t.dataset?.timeText||t.disabled)return;const f=by('entryForm'),name=t.dataset.timeText,p=f?.querySelector('[data-action="period"][data-id="'+name+'"]');if(!p)return;const value=parseTypedTime(t.value,p.dataset.period);if(value){const hour=Number(value.slice(0,2));t.value=String(hour%12||12)+':'+value.slice(3);refreshCalc()}});
+document.addEventListener('change',ev=>{let t=ev.target;if(t.name==='date'&&t.closest('#entryForm')){const f=t.closest('#entryForm');if(!f.dataset.old&&!f.dataset.scheduleEdited&&validDate(t.value)){f.elements.scheduled.value=newLogScheduledHours(t.value);refreshCalc()}}if(t.id==='statusFilter'){statusFilter=t.value;page=1;render()}if(t.id==='month'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(t.value)&&t.value>='1900-01'&&t.value<='2100-12'){month=t.value;calendarMode='month';attendanceSelected='';render()}if(t.id==='week'){weekSelected=t.value;render()}if(t.dataset.check){const key=t.dataset.check,prev=state.checks[key],[phase,index]=key.split('-').map(Number);if(persistChecklistToggle(key,t.checked))render();else{t.checked=!!prev}}if(t.closest('#entryForm'))refreshCalc()});
+document.addEventListener('submit',ev=>{let f=ev.target;if(f.id==='targetPlanForm'){ev.preventDefault();showTargetPlan(f);return}if(f.id==='docCaptionForm'){ev.preventDefault();saveDocCaption(f);return}if(f.id==='reminderForm'){ev.preventDefault();saveReminder(f);return}if(f.id==='quickSetupForm'){ev.preventDefault();saveQuickSetup(f);return}if(f.id==='workScheduleForm'){ev.preventDefault();saveWorkSchedule(f);return}if(f.id==='closureForm'){ev.preventDefault();saveLocalClosure(f);return}if(f.id==='portfolioPrintForm'){ev.preventDefault();printPortfolio(f);return}if(f.id==='profileFieldForm'){ev.preventDefault();saveAccountField(f);return}if(!['entryForm','reviewForm'].includes(f.id))return;ev.preventDefault();if(f.id==='entryForm'){const invalid=syncTimeFields(f);if(invalid){by('entryError').textContent=invalid;return}}let data=Object.fromEntries(new FormData(f));if(f.id==='entryForm'){data={amIn:'',amOut:'',pmIn:'',pmOut:'',...data};let old=f.dataset.old,idx=f.dataset.logIndex,existing=state.entries.find(e=>e.date===data.date),err=validateEntry(data,state.profile,old||data.date);if(err){by('entryError').textContent=err;return}let updated=data,added=calculate(data).minutes;if(idx!==''){if(!existing||old!==data.date||data.status!=='Present'){by('entryError').textContent='Keep this work log on its saved date with Present status.';return}let ls=logsOf(existing);ls[Number(idx)]=logFrom(data);updated=aggregateDay({...existing,scheduled:data.scheduled},ls);added=calculate(updated).minutes-calculate(existing).minutes}else if(!old&&existing){let r=mergeDay(existing,data);if(r.error){by('entryError').textContent=r.error;return}updated=r.day;added=r.added}else if(old&&existing&&old!==data.date){by('entryError').textContent='That date already has records. Add a new work log there instead.';return}if(old&&reviewFingerprint(state.entries.find(e=>e.date===old))===reviewFingerprint(updated)){closeDialog();toast('No changes');return}if(!confirmReviewImpact(f,reviewedEntryImpact(old,updated)))return;if(old)invalidate(old);invalidate(updated.date);state.entries=state.entries.filter(e=>e.date!==old&&e.date!==updated.date);state.entries.push(updated);if(!save({kind:'log',title:old?'Attendance updated':existing?'Work log added':'Attendance saved',desc:dateLabel(updated.date)+' · '+(updated.status==='Present'?hr(calculate(updated).minutes)+' credited':updated.status),date:updated.date})){by('entryError').textContent='Not saved. Reload after exporting your backup if necessary.';return}closeDialog();render();toast(existing&&!old?'Work log added · '+hr(added)+' additional': 'Saved · '+hr(calculate(updated).minutes)+' for the day')}else{if(data.signed&&!data.rating){by('reviewError').textContent='Record the overall rating before the signed date.';return}if(data.signed&&(!validDate(data.signed)||data.signed>today())){by('reviewError').textContent='Enter a valid signed date.';return}const w=weeks().find(w=>w.key===weekSelected);if(!w)return;if(data.signed&&data.signed<(w.es.at(-1)?.date||w.start)){by('reviewError').textContent='Signed date cannot precede the logged activity.';return}let activityRatings={};for(let [k,v] of Object.entries(data))if(k.startsWith('rate_')&&v)activityRatings[k.slice(5)]=v;state.reviews[weekSelected]={rating:data.rating,signed:data.signed,remarks:data.remarks,activityRatings};if(!save({kind:'review',title:data.signed?'Supervisor sign-off recorded':'Weekly review saved',desc:'Week '+w.index+' · '+short(w.start)+' – '+short(w.end),week:w.key})){by('reviewError').textContent='Not saved. Reload this tab before retrying.';return}reviewMode=false;render();window.scrollTo({top:0,behavior:'instant'});toast('Supervisor review saved')}});
+by('restoreFile').addEventListener('change',async ev=>{let file=ev.target.files[0];ev.target.value='';if(!file)return;try{if(file.size>DOC_BACKUP_MAX)throw Error('large');let d=JSON.parse(await file.text());if(!validateBackup(d))throw Error('invalid');restoreData=d;confirmAction('Restore backup?','This replaces your records and, if included in the backup, documentation photos. A local recovery copy will be saved first.','restoreConfirm')}catch(e){toast('Invalid backup file. Existing records were not changed.')}});
+function applyTheme(){document.documentElement.classList.toggle('dark',state.theme==='dark');}
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=ico(e.dataset.icon));by('menu').onclick=()=>{by('sidebar').classList.add('open');by('veil').hidden=false;by('menu').setAttribute('aria-expanded','true')};by('closeMenu').onclick=closeMenu;by('veil').onclick=closeMenu;by('profile').onclick=()=>navigate('profile');by('profileBack').onclick=profileGoBack;by('railToggle').onclick=()=>{railPinned=!railPinned;syncRail()};by('sidebar').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){railMouse=true;syncRail()}});by('sidebar').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){railMouse=false;syncRail()}});by('sidebar').addEventListener('focusin',()=>syncRail());by('sidebar').addEventListener('focusout',()=>queueMicrotask(syncRail));desktopQuery.addEventListener('change',()=>{railPinned=false;railMouse=false;syncRail()});syncRail();document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeMenu()});const resumeView=readViewState();if(screen==='inbox')stampedNotices();applyTheme();render();if(resumeView){requestAnimationFrame(()=>window.scrollTo({top:resumeView.y,behavior:'instant'}))}window.addEventListener('pagehide',rememberView);setInterval(refreshLiveClock,15000);
+document.addEventListener('visibilitychange',refreshLiveClock);
+window.addEventListener('focus',refreshLiveClock);
+window.addEventListener('pageshow',refreshLiveClock);
+by('dialog').addEventListener('cancel',ev=>{if(returnFromPhotoSubdialog())ev.preventDefault()});
+by('dialog').addEventListener('close',()=>setTimeout(refreshLiveClock,0));
+document.addEventListener('focusout',()=>setTimeout(refreshLiveClock,0));
+
+function updateNavScroll(){document.body.classList.toggle("nav-scrolled",(window.scrollY||document.scrollingElement?.scrollTop||0)>12)}
+window.addEventListener("scroll",updateNavScroll,{passive:true});updateNavScroll();
+
+if(DEMO_SETUP&&!profileReady()){navigate('overview');openQuickSetup();}
+
+// Initialize photo storage only after the first page has rendered.
+document.addEventListener('change',ev=>{if(ev.target.id==='docReportMonth'){docReportMonth=ev.target.value;render()}});loadDocumentation();

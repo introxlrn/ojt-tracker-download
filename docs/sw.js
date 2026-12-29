@@ -1,0 +1,10 @@
+const CACHE="ojt-tracker-download-shell-v108";
+const SHELL=["./","index.html","workspace.html","app.js","style.css","logo.png","release-config.js","release-qr.svg","welcome.js","offline.js","privacy.html","fonts/InterVariable.woff2"];
+const allowed=new Set(SHELL.map(p=>new URL(p,self.registration.scope).pathname));
+self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("ojt-tracker-download-shell-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{
+ const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==self.location.origin||!allowed.has(u.pathname))return;
+ const key=u.origin+u.pathname;
+ e.respondWith(fetch(e.request).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put(key,r.clone())}return r}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(key)||new Response("Open Tracker once while online to prepare offline use.",{status:503})}));
+});
