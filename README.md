@@ -41,7 +41,7 @@ This public repository contains the downloadable APK and web edition, not the co
 - Optional Google Drive backups with recovery JSON and separate viewable JPEG documentation organized by date. Drive needs internet, Google authorization and compatible Google Play services on Android. Google may restrict access until OAuth publishing and review are complete.
 - Developer credits, privacy policy and terms of service.
 
-The APK is signed with the original release certificate. APK file SHA-256 (download integrity): `690b4931c7b4177dd55501ed8aeefe3e45ce1ba9aa979d2bea66755091b7d5d5`.
+The Android installer is signed for verification by your device.
 
 ## Web edition (v125)
 
