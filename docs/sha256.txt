@@ -1,6 +1,6 @@
-OJT Time Tracker official Android release v1.1.11
+OJT Time Tracker official Android release v1.1.12
 APK file: OJT_Tracker.apk
-SHA-256: 8094e773f4002e73a05f0cee9d861ceffb28978a060041e72f436913a8932cc3
+SHA-256: c386d95e4fb128a535f1df234f933e685478d410dd5f2c2cfe477bc7366f0d41
 Android signing certificate SHA-256: 0e7f412036dd27a379eff569703bddaaa37a808e81468e4bbc1d6bec5605c091
 Package identity: ph.ojttrack.app.preview
 Download only from https://introxlrn.github.io/ojt-tracker-download/
