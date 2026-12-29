@@ -3580,3 +3580,19 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 
 .doc-protected{display:flex;align-items:flex-start;gap:6px;font-size:.72rem;line-height:1.4;margin:8px 0 0}
 .doc-protected svg{width:14px;height:14px;flex:0 0 14px;margin-top:1px;color:var(--blue)}
+
+#workScheduleForm .schedule-editor{border-radius:15px;padding:0 10px}
+#workScheduleForm .schedule-row{padding:7px 0;gap:7px}
+#workScheduleForm .schedule-row strong{font-size:.82rem}
+#workScheduleForm .schedule-number{gap:5px}
+#workScheduleForm .schedule-number input{height:37px;border-radius:11px;width:63px;font-size:.84rem}
+#workScheduleForm .schedule-number>span{font-size:.72rem}
+.weekend-schedule{margin-top:8px;border:1px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--surface2)}
+.weekend-schedule summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.weekend-schedule summary::-webkit-details-marker{display:none}
+.weekend-schedule summary strong,.weekend-schedule summary small{display:block;line-height:1.3}
+.weekend-schedule summary strong{font-size:.8rem}
+.weekend-schedule summary small{font-size:.68rem;color:var(--muted);margin-top:2px}
+.weekend-schedule summary svg{width:15px;height:15px;flex:none;color:var(--blue);transition:transform .18s}
+.weekend-schedule[open] summary svg{transform:rotate(90deg)}
+.weekend-schedule[open] .schedule-editor{margin-top:8px}
