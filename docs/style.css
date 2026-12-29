@@ -2452,10 +2452,6 @@ textarea:focus{
 .planner-grid>div{border-radius:12px;background:var(--panel);padding:10px;display:grid;gap:4px}
 .planner-grid b{font-size:1.05rem}
 .quick-shift{align-self:start;max-width:100%;white-space:normal;font-size:.85rem}
-.quick-task-list{display:grid;gap:6px;margin-top:4px}
-.quick-task-list>div{display:flex;flex-wrap:wrap;gap:6px}
-.task-chip{max-width:100%;padding:7px 10px;border-radius:13px;background:var(--bg);border:1px solid var(--line);text-align:left;color:var(--ink);font-size:.76rem;overflow-wrap:anywhere}
-.task-chip:hover{background:var(--blue-soft)}
 @media print{
  .portfolio-summary{padding:0;color:#111;font:11pt/1.45 "Times New Roman",serif}
  .portfolio-summary h1{font:700 20pt/1.2 "Times New Roman",serif;letter-spacing:normal;margin-bottom:10pt}
@@ -2465,7 +2461,6 @@ textarea:focus{
  .portfolio-summary li{padding:2pt 0;break-inside:avoid;overflow-wrap:anywhere}
 }
 
-.quick-task-list{grid-column:1/-1}
 
 /* Target planner: compact and high-contrast on both themes. */
 .planner-result:not(:empty){background:transparent;padding:0;gap:12px}
@@ -2545,8 +2540,6 @@ textarea:focus{
 #entryForm .entry-details-grid>.field:has(input[name=scheduled]),#entryForm .entry-details-grid>.live-hours{align-self:start;justify-content:start;font-size:.82rem;line-height:1.2;gap:7px}
 #entryForm .entry-details-grid>.field:has(input[name=scheduled]) input,#entryForm .entry-details-grid>.live-hours .summarybox{height:46px;min-height:46px;border-radius:16px}
 #entryForm .entry-details-grid>.field.full textarea{min-height:82px;resize:vertical;border-radius:17px}
-#entryForm .quick-task-list{border-top:1px solid var(--line);padding-top:10px;margin:0}
-#entryForm .task-chip{background:var(--surface2,var(--bg));border-radius:14px;padding:7px 10px}
 #entryForm .form-actions{border-top:1px solid var(--line);margin-top:13px;padding-top:12px;gap:8px}
 #entryForm .form-actions .btn{flex:1;justify-content:center;min-width:0}
 @media(max-width:650px){#entryForm #shiftFields{gap:10px}#entryForm .time-group:nth-of-type(2){border-top:1px solid var(--line);padding-top:9px}}
@@ -3465,3 +3458,39 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  [data-journal-ai-content] p{margin-top:5px;color:var(--ink)}
  .journal-ai-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 }
+
+/* Compact writing assist and one contextual next step per applicable screen. */
+#entryForm .journal-ai{padding:10px;gap:7px;border-radius:15px}
+.journal-ai-heading{gap:8px}
+.journal-ai-heading div{gap:1px}
+.journal-ai-heading strong{font-size:.83rem}
+.journal-ai-icon{width:29px;height:29px;flex-basis:29px;border-radius:10px}
+.journal-ai .journal-ai-privacy{font-size:.69rem;line-height:1.35;margin:0}
+.journal-ai-actions,.journal-ai-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.journal-ai-actions .btn,.journal-ai-buttons .btn{min-height:42px;padding:7px 5px;font-size:.71rem;line-height:1.2}
+.journal-ai .journal-local-hint,.journal-ai-status{font-size:.69rem;line-height:1.35}
+.journal-ai-preview{gap:7px;padding-top:7px}
+.journal-ai-review{gap:2px}
+.journal-ai-review strong{font-size:.82rem}
+[data-journal-ai-content]{gap:0}
+[data-journal-ai-content]>div{padding:8px 1px;background:none;border-radius:0;border-bottom:1px solid var(--line)}
+[data-journal-ai-content]>div:first-child{padding-top:3px}
+[data-journal-ai-content]>div:last-child{border:0;padding-bottom:4px}
+[data-journal-ai-content] strong{font-size:.72rem}
+[data-journal-ai-content] p{margin-top:3px;font-size:.77rem;line-height:1.4}
+.journal-ai.reviewing-draft .journal-ai-actions,.journal-ai.reviewing-draft .journal-ai-privacy,.journal-ai.reviewing-draft .journal-local-hint{display:none!important}
+.journal-ai.reviewing-draft .journal-ai-status.draft-ready{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#entryForm label.field:has(textarea[name=learned]),#entryForm label.field:has(textarea[name=conclusion]){gap:4px}
+#entryForm textarea[name=notes],#entryForm textarea[name=learned],#entryForm textarea[name=conclusion]{min-height:72px; font-size:.86rem;line-height:1.46;resize:vertical}
+.assistant-next{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:16px;display:grid;grid-template-columns:36px minmax(0,1fr) 16px;align-items:center;gap:10px;padding:11px 12px;text-align:left;color:var(--ink);margin:0 0 12px;cursor:pointer}
+.assistant-next:hover,.assistant-next:focus-visible{border-color:var(--blue)}
+.assistant-next-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;color:var(--blue);background:var(--blue-soft)}
+.assistant-next-icon svg{width:18px;height:18px}
+.assistant-next-copy{display:grid;gap:3px;min-width:0}
+.assistant-next-copy small{color:var(--muted);font-size:.65rem;font-weight:650}
+.assistant-next-copy strong{font-size:.83rem;line-height:1.2}
+.assistant-next-copy>span{color:var(--muted);font-size:.71rem;line-height:1.36;overflow-wrap:anywhere}
+.assistant-next-arrow{color:var(--blue);display:grid;place-items:center}
+.assistant-next-arrow svg{width:16px;height:16px}
+@media(max-width:340px){.assistant-next{grid-template-columns:32px minmax(0,1fr) 14px;gap:7px;padding:9px}.assistant-next-icon{width:32px;height:32px}.journal-ai-actions .btn,.journal-ai-buttons .btn{font-size:.66rem;padding:6px 3px}}
+@media print{.assistant-next{display:none!important}}

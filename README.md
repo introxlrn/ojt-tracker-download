@@ -2,13 +2,14 @@
 
 A lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.4)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.4)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.5)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.5)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
 - **Time tracking:** configurable start date, work schedule, Philippine holidays, 8-hour daily credit cap and projected completion.
 - **Attendance & reports:** daily work logs, weekly accomplishments, supervisor ratings (including INC), formatted Excel and printable PDF reports.
 - **Documentation:** attach photos, observations, lessons learned and conclusions, organize records by date, and compile an internship portfolio.
+- **Proactive offline help:** contextual next steps on relevant screens, based on actual saved data and schedule; no automatic cloud requests.
 - **Writing assistant:** optional online paragraph drafting using a free, rate-limited Cloudflare Workers AI service; local formatting and writing tips remain available offline. Review generated drafts before saving.
 - **Offline access:** edit profile, track hours and export records without internet. Optional Google Drive backup requires internet and Google authorization.
 - **Simple navigation:** responsive light/dark interface, compact lists, contextual notifications and guided setup.
@@ -17,21 +18,21 @@ A lightweight, offline-first internship tracker for students. Record attendance,
 
 | Edition | Version | Availability |
 | --- | --- | --- |
-| Web | v139 | Latest published web edition |
-| Android | v1.1.4 | Latest signed installer (Android 8.0+) |
+| Web | v140 | Latest published web edition |
+| Android | v1.1.5 | Latest signed installer (Android 8.0+) |
 
-The link and QR above download the same v1.1.4 installer. The QR uses the permanent direct APK address. No account is required.
+The link and QR above download the same v1.1.5 installer. The QR uses the permanent direct APK address. No account is required.
 
 ### Moving from v1.0.90
 
-The original v1.0.90 has a different installation identity; Android installs v1.1.4 alongside it rather than updating it.
+The original v1.0.90 has a different installation identity; Android installs v1.1.5 alongside it rather than updating it.
 
 1. In the old app, open **Profile → Data & backup** and export a complete JSON backup including photos. Save a copy outside the app.
-2. Install v1.1.4 without uninstalling the old app.
+2. Install v1.1.5 without uninstalling the old app.
 3. In the new app, navigate to **Profile → Data & backup → Restore** and select the backup.
 4. Verify attendance, hours, notes, ratings and photos. Create a fresh backup, then you may remove the old app if no data remains unique to it.
 
-The [original v1.0.90 installer](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/legacy/OJT_Tracker_1.0.90.apk) remains available for recovery. Newer backups may require v1.1.4 or later.
+The [original v1.0.90 installer](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/legacy/OJT_Tracker_1.0.90.apk) remains available for recovery. Newer backups may require v1.1.5 or later.
 
 ### Install on Android
 
@@ -39,7 +40,7 @@ The [original v1.0.90 installer](https://raw.githubusercontent.com/introxlrn/ojt
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tracker account is not required.
 
-If you are using the newer app (1.0.91–1.1.3), install v1.1.4 directly over it; do not uninstall. Always save a separate backup before updating.
+If you are using the newer app (1.0.91–1.1.4), install v1.1.5 directly over it; do not uninstall. Always save a separate backup before updating.
 
 ## Technology
 
