@@ -2,7 +2,7 @@
 
 A lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.0.90)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.90)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.0)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.0)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
@@ -16,10 +16,21 @@ A lightweight, offline-first internship tracker for students. Record attendance,
 
 | Edition | Version | Availability |
 | --- | --- | --- |
-| Web | v134 | Latest published web edition |
-| Android | v1.0.90 | Public signed installer (Android 8.0+) |
+| Web | v135 | Latest published web edition |
+| Android | v1.1.0 | Latest signed installer (Android 8.0+) |
 
-The newer Android app, **OJT Time Tracker v1.1.0**, is prepared separately; it has a different installation identity from the original public APK. The public download and QR above still point to v1.0.90. Do not uninstall an existing app to switch versions without first exporting and verifying a complete backup.
+The link and QR above download the same v1.1.0 installer. No account is required.
+
+### Moving from v1.0.90
+
+The original v1.0.90 has a different installation identity; Android installs v1.1.0 alongside it rather than updating it.
+
+1. In the old app, open **Profile → Data & backup** and export a complete JSON backup including photos. Save a copy outside the app.
+2. Install v1.1.0 without uninstalling the old app.
+3. In the new app, navigate to **Profile → Data & backup → Restore** and select the backup.
+4. Verify attendance, hours, notes, ratings and photos. Create a fresh backup, then you may remove the old app if no data remains unique to it.
+
+The [original v1.0.90 installer](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/legacy/OJT_Tracker_1.0.90.apk) remains available for recovery. Newer backups may require v1.1.0 or later.
 
 ### Install on Android
 
@@ -27,7 +38,7 @@ The newer Android app, **OJT Time Tracker v1.1.0**, is prepared separately; it h
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tracker account is not required.
 
-Existing v1.0.90 users should install compatible updates over the existing app, rather than uninstalling. Keep a separate backup before any update.
+If you are using the newer app (1.0.91–1.0.100), install v1.1.0 directly over it; do not uninstall. Always save a separate backup before updating.
 
 ## Technology
 
