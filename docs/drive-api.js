@@ -13,7 +13,7 @@ function create(token,request=fetch){
  async function call(endpoint,options={}){
    const u=new URL(endpoint);if(u.protocol!=="https:"||u.hostname!=="www.googleapis.com"||u.port||u.username||u.password)throw Error("Invalid Drive endpoint.");
    const res=await request(endpoint,{...options,redirect:"error",credentials:"omit",cache:"no-store",headers:{...options.headers,Authorization:"Bearer "+token}});
-   if(!res.ok){let m="Google Drive request failed ("+res.status+").";if(res.status===401)m="Google Drive connection expired. Reconnect to continue.";if(res.status===403)m="Google Drive access or quota is restricted.";if(res.status===429)m="Google Drive is busy. Try again later.";throw new DriveError(res.status,m)}
+   if(!res.ok){let m="Google Drive request failed ("+res.status+").";if(res.status===400){const operation=u.pathname.startsWith("/upload/")?"file upload":u.pathname.endsWith("/files")&&options.method==="POST"?"folder creation":u.pathname.endsWith("/files")?"folder/file lookup":"file access";m="Google Drive rejected the "+operation+" (400). Local records are safe.";}if(res.status===401)m="Google Drive connection expired. Reconnect to continue.";if(res.status===403)m="Google Drive access or quota is restricted.";if(res.status===429)m="Google Drive is busy. Try again later.";throw new DriveError(res.status,m)}
    return res;
  }
  async function list(q,fields="nextPageToken,files(id,name,modifiedTime,size,mimeType,appProperties)",limit=100){
@@ -74,26 +74,24 @@ function create(token,request=fetch){
  async function copyDocumentation(folder,days,progress=()=>{}){
   const root=await photoRoot(folder),entries=Object.entries(days||{}).sort(([a],[b])=>a.localeCompare(b)),total=entries.reduce((n,[,photos])=>n+photos.length,0);
   let copied=0,reused=0;
-  const dateFolders=await list("'me' in owners and trashed = false and "+qlit(root)+" in parents and mimeType = "+qlit(MIME)+" and appProperties has { key='trackerPhotoDate' }","nextPageToken,files(id,name,shared,appProperties,createdTime)",1000);
-  const folderMap=new Map();
-  for(const f of dateFolders.sort((a,b)=>String(a.createdTime).localeCompare(String(b.createdTime)))){
-   const date=f.appProperties?.trackerPhotoDate;if(goodId(f.id)&&!folderMap.has(date))folderMap.set(date,f);
-  }
-  const photos=await list("'me' in owners and trashed = false and mimeType = 'image/jpeg' and appProperties has { key='trackerPhoto' and value="+qlit(MARKER)+" }","nextPageToken,files(id,parents,size,shared,appProperties)",3000);
+  // Drive appProperties searches require an exact key/value. Scope to each
+  // date folder rather than issuing an unsupported key-only search across Drive.
   for(const [date,images] of entries){
    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(images)||images.length>3)throw Error("Invalid documentation date.");
-   const found=folderMap.get(date);if(found&&found.shared!==false)throw Error("A documentation date folder is shared. Make it private before copying photos.");
-   const day=found?.id||await taggedFolder(root,date,"trackerPhotoDate",date);
+   if(!images.length)continue;
+   const day=await taggedFolder(root,date,"trackerPhotoDate",date);
+   const photos=await list("'me' in owners and trashed = false and "+qlit(day)+" in parents and mimeType = 'image/jpeg' and appProperties has { key='trackerPhoto' and value="+qlit(MARKER)+" }","nextPageToken,files(id,parents,size,shared,appProperties)",1000);
    for(const [i,p] of images.entries()){
     if(!goodId(p.id))throw Error("Invalid documentation photo identity.");
     const image=jpegBlob(p.data),bytes=await image.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join("");
-    const same=photos.find(x=>x.shared===false&&Array.isArray(x.parents)&&x.parents.includes(day)&&x.appProperties?.trackerPhotoId===p.id&&x.appProperties?.trackerPhotoHash===hash&&Number(x.size)===image.size);
+    const photoId=p.id.length<=100?p.id:Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p.id))),n=>n.toString(16).padStart(2,"0")).join("");
+    const same=photos.find(x=>x.shared===false&&Array.isArray(x.parents)&&x.parents.includes(day)&&x.appProperties?.trackerPhotoId===photoId&&x.appProperties?.trackerPhotoHash===hash&&Number(x.size)===image.size);
     if(same){reused++;progress(copied+reused,total);continue;}
-    const name=date+"_Photo_"+String(i+1).padStart(2,"0")+"_"+p.id.slice(-8)+".jpg",metadata={name,mimeType:"image/jpeg",parents:[day],description:String(p.caption||"").slice(0,240),appProperties:{trackerPhoto:MARKER,trackerPhotoId:p.id,trackerPhotoHash:hash}};
-    const boundary="tracker_"+hash.slice(0,48);
-    const body=new Blob(["--"+boundary+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(metadata)+"\r\n--"+boundary+"\r\nContent-Type: image/jpeg\r\n\r\n",image,"\r\n--"+boundary+"--\r\n"],{type:"multipart/related; boundary="+boundary});
-    const result=await(await call(url(UPLOAD+"/files",{uploadType:"multipart",fields:"id,name,size,shared"}),{method:"POST",headers:{"Content-Type":body.type},body})).json();
-    if(!goodId(result.id)||Number(result.size)!==image.size||result.shared!==false)throw Error("Photo copy could not be verified. Retry backup.");
+    const name=date+"_Photo_"+String(i+1).padStart(2,"0")+"_"+p.id.slice(-8)+".jpg",metadata={name,mimeType:"image/jpeg",parents:[day],description:String(p.caption||"").slice(0,240),appProperties:{trackerPhoto:MARKER,trackerPhotoId:photoId,trackerPhotoHash:hash}};
+    const start=await call(url(UPLOAD+"/files",{uploadType:"resumable",fields:"id,name,size,shared,mimeType"}),{method:"POST",headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":"image/jpeg","X-Upload-Content-Length":String(image.size)},body:JSON.stringify(metadata)});
+    const loc=start.headers.get("Location");if(!loc)throw Error("Drive did not return a photo upload session.");
+    const result=await(await call(uploadLocation(loc),{method:"PUT",headers:{"Content-Type":"image/jpeg"},body:image})).json();
+    if(!goodId(result.id)||Number(result.size)!==image.size||result.shared!==false||result.mimeType!=="image/jpeg")throw Error("Photo copy could not be verified. Retry backup.");
     copied++;photos.push({...result,parents:[day],appProperties:metadata.appProperties});progress(copied+reused,total);
    }
   }

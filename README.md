@@ -1,8 +1,8 @@
 # OJT Tracker
 
-**[Download Tracker for Android](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.83)**
+**[Download Tracker for Android](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.84)**
 
-Version **1.0.83** · Android 8.0+ · 2.76 MB
+Version **1.0.84** · Android 8.0+ · 2.76 MB
 
 1. Open the download link on your Android phone.
 2. Open the downloaded APK. If prompted, allow installation from your browser or file manager, then tap Install.
@@ -12,12 +12,14 @@ If updating, export a JSON backup first. Install over the existing app; do not u
 
 ## What's new
 
+- Fixed Drive photo date-folder search and switched JPEG copies to verified resumable uploads. Incomplete copies can be retried without discarding the JSON backup.
+
 - 8-hour maximum credited per day, with flexible approved shifts. Actual working time remains in the records.
 - Streamlined setup through Profile and compact expandable information.
 - Optional Google Drive backups with recovery JSON and separate viewable JPEG documentation organized by date. Drive needs internet, Google authorization and compatible Google Play services on Android. Google may restrict access until OAuth publishing and review are complete.
 - Developer credits, privacy policy and terms of service.
 
-The APK is signed with the original release certificate. SHA-256: `40de40c3185f5839924a5afb5ab8fcbbe9496109861d37076533af6ea77f128a`.
+The APK is signed with the original release certificate. SHA-256: `cdaf63ce894a5d145c725091d3add8ff07d28f44aa2c859b12114c40e374e2d9`.
 
 ## Web edition
 

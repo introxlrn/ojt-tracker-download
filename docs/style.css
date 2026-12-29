@@ -2656,3 +2656,24 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 .info-disclosure[open]>summary strong{color:var(--blue)}
 
 .drive-photo-status{font-size:.77rem;color:var(--muted);text-align:center;overflow-wrap:anywhere}
+
+/* Contextual help: one consistent 44px circular control, expanded inline. */
+@media screen {
+ .info-disclosure{border-radius:16px;margin-block:8px 0;max-width:100%;min-width:0;justify-self:end;align-self:start}
+ .info-disclosure:not([open]){position:relative;width:44px;height:44px;margin-inline-start:auto;background:transparent!important;border:0;overflow:visible}
+ .info-disclosure:not([open])>summary{position:relative;width:44px;height:44px;min-height:44px;padding:0;gap:0;border-radius:50%;justify-content:center}
+ .info-disclosure:not([open])>summary strong{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+ .info-disclosure:not([open]) .info-disclosure-icon{width:42px;height:42px;flex:0 0 42px;color:var(--blue);background:var(--blue-soft);border:1px solid var(--line);border-radius:50%}
+ .info-disclosure .info-disclosure-icon svg{width:20px;height:20px}
+ .info-disclosure>summary:focus-visible{outline:2px solid var(--blue);outline-offset:1px;border-radius:50%}
+ .info-disclosure[open]{width:100%;margin-inline-start:0;background:var(--blue-soft);border:1px solid var(--line);justify-self:stretch}
+ .info-disclosure[open]>summary{min-height:48px;justify-content:space-between;padding:8px 10px 8px 13px}
+ .info-disclosure[open]>summary strong{order:0;color:var(--ink);font-weight:650}
+ .info-disclosure[open] .info-disclosure-icon{order:1;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:var(--panel);border:1px solid var(--line)}
+ .info-disclosure[open]>summary:focus-visible{border-radius:14px}
+ .info-disclosure[open] .info-disclosure-body{margin:0 13px;padding:10px 0 13px;animation:info-note-enter .18s ease-out both}
+ #entryForm #shiftFields>.info-disclosure:not([open]),.calendar-panel>.info-disclosure:not([open]),.drive-panel>.info-disclosure:not([open]){margin-inline-start:auto}
+ .profile-layout>.info-disclosure:not([open]):first-child{margin-block:0}
+ @keyframes info-note-enter{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+ @media(prefers-reduced-motion:reduce){.info-disclosure[open] .info-disclosure-body{animation:none}}
+}
