@@ -35,7 +35,7 @@ If updating, export a JSON backup first. Install over the existing app; do not u
 
 The APK is signed with the original release certificate. SHA-256: `690b4931c7b4177dd55501ed8aeefe3e45ce1ba9aa979d2bea66755091b7d5d5`.
 
-## Web edition (v123)
+## Web edition (v124)
 
 - A brief animated original dotless OJT logo on a fresh workspace opening; reduced-motion preferences skip it.
 - Unboxed settings icons and subtle row press feedback.
