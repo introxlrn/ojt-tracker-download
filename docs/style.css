@@ -3432,3 +3432,15 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  .drive-progress progress{width:100%;height:7px;accent-color:var(--blue);border-radius:6px;overflow:hidden}
  @media(max-width:300px){.drive-actions{grid-template-columns:1fr}.drive-link-row{gap:7px;padding-inline:9px}}
 }
+
+@media screen{
+ #entryForm textarea[name=learned],#entryForm textarea[name=conclusion]{min-height:74px}
+ #entryForm .entry-details-grid>.field>small{font-size:.68rem;font-weight:500}
+ .journal-reflection{margin-top:8px;padding-top:7px;border-top:1px solid var(--line)}
+ .journal-reflection>small{font-size:.72rem;font-weight:650;color:var(--muted)}
+}
+
+@media screen{
+ #entryForm .live-hours,#entryForm .live-hours .summarybox{min-width:0;max-width:100%}
+ #entryForm .live-hours #calcDetail{white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+}
