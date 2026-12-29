@@ -1,11 +1,13 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.28 · Web v163
+Android v1.1.29 · Web v164
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.28)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.29)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
+
+Navbar wordmark has been scaled to match the title typography.
 
 The navbar now uses a responsive graduation wordmark that automatically adapts its color to Light and Dark appearances. Disclosure chevrons sit beside their labels, with balanced divider spacing in the Daily Log.
 

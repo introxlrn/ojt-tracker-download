@@ -3879,3 +3879,12 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  @media(max-width:370px){#main[data-view=overview] .recent-main-line{grid-template-columns:24px max-content max-content minmax(0,1fr);gap:5px}}
  @media(max-width:300px){#main[data-view=overview] .recent-main-line{grid-template-columns:21px max-content max-content minmax(0,1fr);gap:4px}}
 }
+
+/* Scale brand letters with the title rather than independently. */
+@media screen{
+ .topbar .navbar-brand-lockup{font-size:1rem;gap:5px}
+ .topbar .navbar-wordmark{width:1.875em;height:1.5em;flex:0 0 1.875em}
+ .topbar .navbar-brand-text{font-size:inherit}
+ @media(max-width:350px){.topbar .navbar-brand-lockup{font-size:.9rem;gap:4px}}
+ @media(max-width:300px){.topbar .navbar-brand-lockup{font-size:.83rem}}
+}
