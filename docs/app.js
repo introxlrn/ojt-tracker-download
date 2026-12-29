@@ -346,7 +346,6 @@ function positionInfoControls(root){
    case 'backup-safety':host=page.querySelector('#backupSection .row-body strong');break;
    case 'drive-backup-privacy':host=source.closest('.drive-panel')?.querySelector('.drive-copy strong');break;
    case 'tool-limitations':host=group('About');break;
-   case 'account-details-guide':host=document.getElementById('profilePageTitle');break;
    default:host=dialog?.querySelector('.dialog-head h2')||page.querySelector('.heading h1');break;
   }
   // Fallback is a relevant nearby title, never a new full-width row or a nested interactive element.
@@ -861,7 +860,7 @@ async function exportCurrentBackup(){
  if(!native){recordBackupExport(sig,false);render();toast('Backup download requested · Check your downloads')}}catch(e){pendingBackupSignature='';toast(e?.message||'Unable to export backup')}
 }
 function backupStatusCard(){const b=backupStatus();return '<section class="card backup-status-card"><span class="r-icon tone-calendar">'+ico('shield')+'</span><div><strong>'+(!b?'No backup exported yet':b.signature===backupSignature()?(b.confirmed?'Backup up to date':'Backup download requested'):'Records changed since last export')+'</strong><small>'+(b?(b.confirmed?'Last saved ':'Last download requested ')+safe(dateLabel(eventDate(b.at)))+' · Keep a separate copy.':'Export a JSON backup to protect your internship records.')+'</small></div></section>'}
-function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 125'}catch{return 'OJT Tracker'}}
+function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 126'}catch{return 'OJT Tracker'}}
 function updateVersionCard(){const url=releaseLink(),native=canShareInstaller();return profileGroup('Version & updates','<div class="profile-row profile-static"><span class="profile-row-icon">'+ico('device')+'</span><span class="profile-row-copy"><strong>'+safe(releaseVersionLabel())+'</strong><small>'+(native?'Android app':'Web edition')+'</small></span></div>'+(native&&url?'<button type="button" class="profile-row" data-action="checkAppUpdate"><span class="profile-row-icon">'+ico('download')+'</span><span class="profile-row-copy"><strong>Check for updates</strong><small>View the latest version</small></span><span class="profile-next">'+ico('chevron')+'</span></button>':'<p class="profile-page-note">Download the Android app from Share app.</p>'))}
 function checkAppUpdate(){const url=typeof OJT_RELEASE==='object'?OJT_RELEASE.page:'';if(url&&typeof OJTNative!=='undefined'&&typeof OJTNative.openReleasePage==='function')OJTNative.openReleasePage(url)}
 
@@ -915,17 +914,19 @@ function persistQuickSetup(data){
 
 function accountValue(k){if(k==='schedule')return scheduleSummary();let v=state.profile[k];if(v===undefined||v==='')return 'Not set';return k==='start'?dateLabel(v):k==='schedule'?v+' h':v}
 function settings(){
- return profilePage((!profileReady()?'<div class="profile-info account-info">'+ico('info')+'<div><strong>Complete your internship details</strong><p>Tap the student name, host establishment, and approved first day below. You can fill in confirmed details one at a time.</p></div></div>':'')+infoDisclosure('account-details-guide','Internship details & training target','Use the internship details confirmed by your adviser. Tap a field to edit it. The target is 486h; scheduled hours are optional. Only actual work counts, with maximum 8h credited per day.')+'<div class="account-details">'+accountFields.map(([k,label])=>{
+ const p=state.profile,missing=[!p.name?'Student name':'',!p.host?'Host establishment':'',!validDate(p.start)?'Approved first day':''].filter(Boolean);
+ const guidance=missing.length?'<details class="account-guidance"><summary><span class="account-guidance-icon">'+ico('info')+'</span><span class="account-guidance-title">Internship details incomplete</span><span class="account-guidance-chevron">'+ico('chevron')+'</span></summary><div class="account-guidance-body"><p><strong>Still needed:</strong> '+safe(missing.join(' · '))+'</p><p>Save confirmed details individually. You can go back and complete the rest later. Set your approved first day before logging actual attendance.</p></div></details>':'';
+ return profilePage(guidance+'<div class="account-details">'+accountFields.map(([k,label])=>{
  const value=accountValue(k);
  const content='<span class="account-text"><small>'+safe(label)+'</small><strong class="'+(value==='Not set'?'not-set':'')+'">'+safe(value)+'</strong></span><span class="account-edit">'+ico('edit')+'</span>';
  return '<button type="button" class="account-detail" data-action="editAccount" data-id="'+k+'" aria-label="'+safe('Edit '+label.toLowerCase())+'">'+content+'</button>';
- }).join('')+'</div>'+'')
+ }).join('')+'</div><div class="account-finish"><button type="button" class="btn" data-screen="overview">'+(missing.length?'Continue setup later':'Done')+'</button></div>')
 }
 function editAccount(k){
  if(k==='schedule'){editWorkSchedule();return}
  const field=accountFields.find(x=>x[0]===k);if(!field)return;
  const [,label,type]=field;let extra=k==='schedule'?'min="0" max="24" step="0.25"':k==='name'?'autocomplete="name"':'';
- showDialog('<div class="dialog-head"><h2>Edit '+safe(label.toLowerCase())+'</h2><button class="icon" type="button" data-action="close" aria-label="Close">'+ico('x')+'</button></div><form id="profileFieldForm" data-field="'+k+'">'+inputfield('value',label,type,state.profile[k]||'',extra)+(k==='start'?'<p class="profile-page-note">Choose any approved date. Earlier entries stay saved under Before OJT and count as zero. Changing the date recalculates progress, reporting weeks and projected completion. Affected weekly reviews may need sign-off again.</p>':infoDisclosure('account-field','Editing this field','Leave blank if not yet confirmed.'))+'<div class="err" id="profileFieldError"></div><div class="form-actions"><button type="button" class="btn secondary" data-action="close">Cancel</button><button type="submit" class="btn">Save</button></div></form>');
+ showDialog('<div class="dialog-head"><h2>Edit '+safe(label.toLowerCase())+'</h2><button class="icon" type="button" data-action="close" aria-label="Close">'+ico('x')+'</button></div><form id="profileFieldForm" data-field="'+k+'">'+inputfield('value',label,type,state.profile[k]||'',extra)+(k==='start'?'<p class="profile-page-note">Choose any approved date. Earlier entries stay saved under Before OJT and count as zero. Changing the date recalculates progress, reporting weeks and projected completion. Affected weekly reviews may need sign-off again.</p>':'')+'<div class="err" id="profileFieldError"></div><div class="form-actions"><button type="button" class="btn secondary" data-action="close">Cancel</button><button type="submit" class="btn">Save</button></div></form>');
 }
 function saveAccountField(f){
  let k=f.dataset.field;if(!accountFields.some(x=>x[0]===k))return;

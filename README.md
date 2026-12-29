@@ -43,8 +43,9 @@ This public repository contains the downloadable APK and web edition, not the co
 
 The Android installer is signed for verification by your device.
 
-## Web edition (v125)
+## Web edition (v126)
 
+- Account details has one expandable incomplete-setup note, direct field editing, and Done / Continue setup later navigation.
 - Landing page previews actual app screens in light and dark themes; no invented attendance figures.
 
 - A brief animated original blue dotless OJT logo on a white opening screen; reduced-motion preferences skip it.

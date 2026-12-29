@@ -3120,3 +3120,21 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
   .landing-preview-tabs{gap:1px}
  }
 }
+
+/* Account guidance: compact by default; no duplicated header or field help. */
+@media screen{
+ .account-guidance{margin:0 0 3px;border:1px solid var(--line);border-radius:19px;background:var(--blue-soft);color:var(--ink);min-width:0;overflow:hidden}
+ .account-guidance summary{display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;padding:11px 14px;min-height:44px;font-size:.83rem;font-weight:650}
+ .account-guidance summary::-webkit-details-marker{display:none}
+ .account-guidance summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px;border-radius:18px}
+ .account-guidance-icon,.account-guidance-chevron{display:grid;place-items:center;flex:0 0 21px;color:var(--blue)}
+ .account-guidance-icon svg,.account-guidance-chevron svg{width:18px;height:18px}
+ .account-guidance-title{flex:1;min-width:0;overflow-wrap:anywhere}
+ .account-guidance-chevron{transition:transform .2s ease}
+ .account-guidance[open] .account-guidance-chevron{transform:rotate(90deg)}
+ .account-guidance-body{padding:10px 15px 13px;border-top:1px solid var(--line);color:var(--muted);font-size:.79rem;line-height:1.5}
+ .account-guidance-body p{margin:0}.account-guidance-body p+p{margin-top:6px}
+ @media(prefers-reduced-motion:reduce){.account-guidance-chevron{transition:none}}
+}
+
+@media screen{.account-finish{display:flex;justify-content:flex-end;padding:3px 0 4px}.account-finish .btn{width:min(100%,270px);min-height:46px;border-radius:16px}@media(max-width:850px){.account-finish .btn{width:100%}}}
