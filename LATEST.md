@@ -7,7 +7,7 @@ Android v1.1.29 · Web v164
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
 
-Navbar wordmark has been scaled to match the title typography.
+Navbar wordmark has been scaled to match the title typography. The public landing page prioritizes the APK download, retains a quiet web-app link and uses rounded preview tabs.
 
 The navbar now uses a responsive graduation wordmark that automatically adapts its color to Light and Dark appearances. Disclosure chevrons sit beside their labels, with balanced divider spacing in the Daily Log.
 

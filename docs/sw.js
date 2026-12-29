@@ -1,4 +1,4 @@
-const CACHE="ojt-tracker-download-shell-v164";
+const CACHE="ojt-tracker-download-shell-v164-landing2";
 const SHELL=["./","index.html","workspace.html","app.js","style.css","logo.png","release-config.js","release-qr.svg","welcome.js","offline.js","drive-api.js","drive-ui.js","privacy.html","terms.html","fonts/InterVariable.woff2","offline-guide.js","tour/dashboard-dark.png","tour/dashboard-light.png","tour/progress-dark.png","tour/progress-light.png","tour/requirements-dark.png","tour/requirements-light.png","tour/worklog-dark.png","tour/worklog-light.png"];
 const allowed=new Set(SHELL.map(p=>new URL(p,self.registration.scope).pathname));
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(path=>new Request(new URL(path,self.registration.scope),{cache:"reload"}))))));

@@ -3888,3 +3888,24 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  @media(max-width:350px){.topbar .navbar-brand-lockup{font-size:.9rem;gap:4px}}
  @media(max-width:300px){.topbar .navbar-brand-lockup{font-size:.83rem}}
 }
+
+/* Download-first landing: unobtrusive web links and fully rounded preview tabs. */
+@media screen{
+ .welcome-page .landing-cta{gap:12px;align-items:center;margin-top:16px}
+ .welcome-page .landing-cta .landing-tour{display:inline-flex;align-items:center;gap:5px;padding:7px 0;color:var(--blue);font-size:.83rem;font-weight:650;white-space:nowrap}
+ .welcome-page .landing-cta .landing-tour svg{width:14px;height:14px}
+ .welcome-page .landing-preview-tabs{border-radius:999px;padding:4px;gap:3px}
+ .welcome-page .landing-preview-tabs button{border-radius:999px;min-height:36px}
+ @media(max-width:350px){.welcome-page .landing-cta{gap:9px}.welcome-page .landing-cta .landing-tour{font-size:.76rem;gap:3px}.welcome-page .landing-preview-tabs{padding:3px;gap:1px}.welcome-page .landing-preview-tabs button{min-height:34px}}
+}
+
+@media screen{
+ .welcome-page .landing-release{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:19px;min-width:0}
+ .welcome-page .landing-release .landing-release-download{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;min-height:44px;max-width:100%;border-radius:999px;background:var(--blue);color:#fff;font-size:.86rem;font-weight:700;white-space:nowrap;text-decoration:none}
+ .welcome-page .landing-release .landing-release-download svg{width:18px;height:18px}
+ .welcome-page .download-version-pill{font-size:.72rem;font-weight:650;padding:4px 7px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff}
+ .welcome-page .landing-release>small{font-size:.72rem;color:var(--muted);line-height:1.3}
+ .welcome-page .landing-cta{margin-top:8px}
+ .dark .welcome-page .landing-release .landing-release-download,.dark.welcome-page .landing-release .landing-release-download{background:#205ecf;color:#fff}
+ @media(max-width:350px){.welcome-page .landing-release{gap:6px;margin-top:15px}.welcome-page .landing-release .landing-release-download{padding:9px 12px;font-size:.8rem;gap:6px}.welcome-page .landing-release>small{font-size:.67rem}}
+}
