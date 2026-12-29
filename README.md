@@ -15,3 +15,7 @@ This release adds configurable seven-day work schedules, local closures, an auto
 The APK is signed. SHA-256: `315c4f7449123d83dc5cddf1608c5db785900442a0672c5a3a2b7c431d9fe123`.
 
 This is a personal internship tracking tool, not an officially endorsed university system. Personal records and signing credentials are not included.
+
+## Web edition
+
+[Open OJT Tracker in your browser](https://introxlrn.github.io/ojt-tracker-download/) — no account required for local use. The web edition uses local browser storage; export a backup before moving devices or clearing storage. Optional Google Drive backup is an early-access feature for configured Google test users only. It does not yet provide live multi-device sync. [Privacy policy](https://introxlrn.github.io/ojt-tracker-download/privacy.html).

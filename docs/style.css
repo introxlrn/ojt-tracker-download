@@ -2626,3 +2626,26 @@ details[open]>summary .disclosure-show{display:none}
 details[open]>summary .disclosure-hide{display:inline}
 details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:12px}
 .guide-faq summary .disclosure-state,.excluded-entries summary .disclosure-state{margin-left:auto}
+
+/* Drive privacy-first backup panel */
+.drive-panel{padding:15px;display:grid;gap:12px;min-width:0}
+.drive-head{display:flex;align-items:center;gap:10px}
+.drive-head .profile-row-icon{flex:0 0 40px;color:var(--blue);background:var(--blue-soft);border-radius:50%;display:grid;place-items:center;width:40px;height:40px}
+.drive-head .profile-row-icon svg{width:22px;height:22px}
+.drive-copy{display:grid;gap:3px;flex:1;min-width:0}
+.drive-copy strong{font-size:.93rem;color:var(--ink)}.drive-copy small{font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}
+.drive-status{font-size:.69rem;font-weight:650;flex-shrink:0;border-radius:99px;padding:5px 8px;background:var(--surface2,var(--bg));color:var(--muted)}
+.drive-status.online{color:var(--green);background:var(--green-soft)}
+.drive-summary,.drive-error{margin:0;font-size:.81rem;line-height:1.5;color:var(--muted)}
+.drive-error{border-radius:12px;padding:9px 11px;background:var(--blue-soft);color:var(--ink)}
+.drive-meta{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:10px}
+.drive-meta small{font-size:.73rem;color:var(--muted)}.drive-meta strong{font-size:.85rem}
+.drive-toggle{border:1px solid var(--line);border-radius:14px;padding:9px 12px;min-width:0;background:var(--panel)}
+.drive-actions{display:flex;gap:8px;flex-wrap:wrap}.drive-actions .btn{flex:1 1 125px;justify-content:center}
+.drive-connect{justify-content:center;width:100%}
+.drive-folder,.drive-disconnect{font-size:.81rem;text-align:center;color:var(--blue);padding:3px;border:0;background:transparent;font-weight:600}
+.drive-disconnect{color:var(--muted)}
+.drive-file-list{display:grid;gap:6px;max-height:50vh;overflow:auto}
+.drive-file-list .profile-row{border:1px solid var(--line);border-radius:14px}
+.drive-panel>.info-disclosure{margin:0}
+@media(max-width:350px){.drive-head{gap:7px}.drive-status{padding:4px 6px}.drive-panel{padding:12px}}

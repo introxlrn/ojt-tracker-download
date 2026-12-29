@@ -1,0 +1,118 @@
+/* Optional Google Drive integration, only on the public web edition. */
+const TrackerDriveUI=(()=>{
+"use strict";
+const CLIENT_ID="1098826103188-848n3jvcgddcbi4m3rfalea1u41td1au.apps.googleusercontent.com";
+const SCOPE="https://www.googleapis.com/auth/drive.file";
+const HOST="https://introxlrn.github.io";
+const POLL=60000,MIN_AUTO=86400000,RETRY=300000;
+let loading=false,ready=false,connected=false,busy=false,auto=false,token="",expiry=0,api=null,folder="",user=null,files=[],lastAt=0,lastSignature="",attemptAt=0,epoch=0,error="",shown=false;
+let script=null,authTimeout=0;
+function supported(){return location.origin===HOST&&typeof OJTNative==="undefined"&&typeof TrackerDrive!=="undefined"}
+function active(){return connected&&!!api&&Date.now()<expiry}
+function safeText(t){return String(t??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function displayTime(t){return t?new Intl.DateTimeFormat("en-PH",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Manila"}).format(t):"No backup found"}
+function refresh(){const el=document.getElementById("driveBackupPanel");if(el)el.outerHTML=card()}
+function say(msg){if(typeof toast==="function")toast(msg)}
+function status(msg){error=msg;refresh()}
+function card(){
+ if(!supported())return "";
+ if(DEMO)return '<section class="profile-group drive-panel"><div class="drive-copy"><strong>Google Drive backup</strong><small>Not available in demo mode. Your sample records never upload.</small></div></section>';
+ const current=active(),disabled=busy?' disabled':'';
+ return '<section id="driveBackupPanel" class="profile-group drive-panel" aria-label="Google Drive backup">'+
+ '<div class="drive-head"><span class="profile-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 17a4 4 0 0 1-.3-8 6 6 0 0 1 11.5 1.3 3.5 3.5 0 0 1 0 7H6Z"/><path d="m9 14 3-3 3 3m-3-3v7"/></svg></span><div class="drive-copy"><strong>Google Drive backup</strong><small>'+safeText(current?(user?.emailAddress||user?.displayName||"Connected to your Drive"):connected?"Connection expired · Reconnect":"Optional · Google test users only")+'</small></div><span class="drive-status '+(current?"online":"")+'">'+(current?"Connected":"Offline")+'</span></div>'+
+ (current?'<div class="drive-meta"><small>Latest Drive backup</small><strong>'+safeText(displayTime(lastAt))+'</strong></div><button type="button" class="profile-row profile-toggle-row drive-toggle" data-drive="auto" role="switch" aria-checked="'+auto+'"'+disabled+'><span class="profile-row-copy"><strong>Automatic backup</strong><small>Daily when changed · Tracker must be open</small></span><span class="profile-switch '+(auto?"on":"")+'"><i></i></span></button><div class="drive-actions"><button type="button" class="btn primary" data-drive="save"'+disabled+'>Back up now</button><button type="button" class="btn secondary soft" data-drive="list"'+disabled+'>Restore from Drive</button></div><a class="drive-folder" href="https://drive.google.com/drive/folders/'+encodeURIComponent(folder)+'" target="_blank" rel="noopener noreferrer">Open backup folder</a><button type="button" class="drive-disconnect" data-drive="disconnect"'+disabled+'>Disconnect</button>':'<p class="drive-summary">Create a private backup folder in your Google Drive. Only files created for this app are accessible. Records and photos are uploaded only when you choose backup or turn on automatic backup.</p><button type="button" class="btn primary drive-connect" data-drive="connect"'+(busy||loading?' disabled':'')+'>'+(loading?"Preparing Google authorization…":busy?"Connecting…":ready?"Continue with Google":"Connect Google Drive")+'</button>')+
+ (error?'<p class="drive-error" role="status">'+safeText(error)+'</p>':'')+
+ '<details class="info-disclosure no-print"><summary><span class="info-disclosure-icon">'+ico('info')+'</span><strong>Backup & privacy</strong>'+disclosureState()+'</summary><div class="info-disclosure-body">Backups contain your records and photos as unencrypted JSON. Keep your Drive folder private. Google permissions are optional; offline data remains on this device. Automatic backups run at most once a day after changes while the app is open and the Google connection is valid. Reconnect after the session expires. Restore replaces existing records only after confirmation.</div></details></section>';
+}
+async function loadGIS(){
+ if(typeof google!=="undefined"&&google.accounts?.oauth2){ready=true;refresh();return}
+ loading=true;refresh();
+ try{
+  await new Promise((resolve,reject)=>{
+   script=document.createElement("script");script.src="https://accounts.google.com/gsi/client";script.async=true;
+   const timer=setTimeout(()=>reject(Error("Google authorization timed out. Try again when online.")),15000);
+   script.onload=()=>{clearTimeout(timer);resolve()};script.onerror=()=>{clearTimeout(timer);reject(Error("Unable to load Google authorization."))};document.head.append(script)
+  });
+  ready=typeof google!=="undefined"&&!!google.accounts?.oauth2;if(!ready)throw Error("Google authorization unavailable.");
+  error="Tap Continue with Google to choose your account.";
+ }catch(e){script?.remove();script=null;ready=false;error=e.message}
+ finally{loading=false;refresh()}
+}
+function clearSession(){clearTimeout(authTimeout);epoch++;connected=false;busy=false;auto=false;token="";expiry=0;api=null;folder="";user=null;files=[];lastAt=0;lastSignature="";attemptAt=0}
+function authError(msg){clearSession();status(msg)}
+function connect(){
+ if(!supported()||DEMO||loading||busy)return;
+ if(!navigator.onLine){status("No internet connection. Your offline records are safe.");return}
+ if(!ready){loadGIS();return}
+ clearSession();const gen=epoch;busy=true;error="";refresh();
+ try{
+ const c=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,include_granted_scopes:false,callback:async resp=>{
+  if(gen!==epoch||!supported()||DEMO)return;
+  if(resp.error||!resp.access_token||!google.accounts.oauth2.hasGrantedAllScopes(resp,SCOPE)){authError("Google Drive access not granted. Offline mode still works.");return}
+  try{
+   token=resp.access_token;expiry=Date.now()+Math.max(0,Number(resp.expires_in||3600)-60)*1000;
+   const transport=TrackerDrive.create(token);
+   const owner=await transport.account();if(gen!==epoch)return;
+   const f=await transport.ensureFolder();if(gen!==epoch)return;
+   const recent=await transport.backupFiles(f);if(gen!==epoch)return;
+   lastAt=recent.length?Math.max(0,...recent.map(x=>Date.parse(x.modifiedTime)||0)):0;
+   clearTimeout(authTimeout);api=transport;folder=f;user=owner;connected=true;busy=false;error="";refresh();say("Google Drive connected");
+  }catch(e){authError(e.message||"Unable to connect to Drive.")}
+ },error_callback:()=>{if(gen===epoch)authError("Google sign-in canceled or blocked. Tap Connect to retry.")}});
+ authTimeout=setTimeout(()=>{if(gen===epoch&&!connected)authError('Google authorization timed out. Connect again to retry.')},120000);
+ c.requestAccessToken({prompt:"select_account"});
+ }catch(e){authError("Google authorization unavailable. Please retry.")}
+}
+function onFailure(e){if(e?.status===401){clearSession();status("Google session expired. Reconnect to continue.")}else status(e?.message||"Drive operation failed. Local records were not changed.")}
+async function digest(text){const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,"0")).join("")}
+async function saveBackup(automatic=false){
+ if(DEMO||busy||!active())return;
+ if(!navigator.onLine){if(!automatic)status("Offline. Backup is pending until you reconnect.");return}
+ if(!docReady||docBusy){if(!automatic)status("Photo storage not ready. Reopen before exporting.");return}
+ const sig=backupSignature();if(automatic&&sig===lastSignature)return;
+ if(automatic&&!state.entries.length&&!docCount()&&!Object.values(state.checks||{}).some(Boolean)&&!profileReady())return;
+ const gen=epoch;busy=true;attemptAt=Date.now();error="";refresh();
+ try{
+  // Snapshot must not include demo or another device's unsaved changes.
+  const data=await fullBackupData();if(data.demo||!validateBackup(data))throw Error("Backup validation failed. Existing records are safe.");
+  const body=serializeDocumentationBackup(data),id=await digest(body);if(gen!==epoch||!active())return;
+  const r=await api.upload(folder,body,id);
+  if(gen!==epoch)return;
+  lastAt=Date.now();lastSignature=sig;recordBackupExport(sig,true);error="";
+  say("Backup saved to Google Drive");if(automatic)error="Automatic backup saved.";
+ }catch(e){if(gen===epoch)onFailure(e)}
+ finally{if(gen===epoch){busy=false;refresh()}}
+}
+async function listBackups(){
+ if(DEMO||busy||!active())return;
+ const gen=epoch;busy=true;error="";refresh();
+ try{files=await api.backupFiles(folder);if(gen!==epoch)return;
+ showDialog('<div class="dialog-head"><h2>Restore from Google Drive</h2><button class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div><p class="muted">Choose a dated backup from your connected account. You will confirm before any records change.</p><div class="drive-file-list">'+(files.length?files.map(x=>'<button class="profile-row" data-drive="restore" data-file="'+safeText(x.id)+'"><span class="profile-row-icon">'+ico('file')+'</span><span class="profile-row-copy"><strong>'+safeText(x.modifiedTime?displayTime(Date.parse(x.modifiedTime)):x.name)+'</strong><small>'+safeText((Number(x.size)/1024/1024).toFixed(2))+' MB · JSON backup</small></span><span class="profile-next">'+ico('chevron')+'</span></button>').join(""):'<p>No backups found. Back up your records first.</p>')+'</div><div class="form-actions"><button type="button" class="btn secondary" data-action="close">Close</button></div>');
+ }catch(e){if(epoch===gen)onFailure(e)}
+ finally{if(epoch===gen){busy=false;refresh()}}
+}
+async function restore(id){
+ if(DEMO||busy||!active()||!files.some(x=>x.id===id))return;
+ const gen=epoch;busy=true;auto=false;error="";refresh();
+ try{
+ const data=await api.download(folder,id);if(epoch!==gen)return;
+ if(data.demo||!validateBackup(data))throw Error("Invalid or incompatible Google Drive backup. Local records were not changed.");
+ restoreData=data;confirmAction("Restore Google Drive backup?","This replaces your records and documentation photos if included. A local recovery copy will be saved first.","restoreConfirm");
+ }catch(e){if(gen===epoch){onFailure(e);say(error)}}
+ finally{if(gen===epoch){busy=false;refresh()}}
+}
+function disconnect(){if(busy)return;const old=token;clearSession();if(old&&ready)try{google.accounts.oauth2.revoke(old,()=>{})}catch{}error="Disconnected. Your existing Drive backups were not deleted.";refresh();say("Google Drive disconnected")}
+function tick(){
+ if(!supported()||DEMO||!connected)return;
+ if(!active()){clearSession();status("Google session expired. Reconnect to resume backup.");return}
+ if(auto&&!document.hidden&&!document.getElementById('dialog')?.open&&!busy&&navigator.onLine&&Date.now()-lastAt>=MIN_AUTO&&Date.now()-attemptAt>=RETRY)saveBackup(true);
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-drive]");if(!b||!supported()||DEMO)return;
+ e.preventDefault();const a=b.dataset.drive;if(a==="connect")connect();else if(a==="save")saveBackup();else if(a==="list")listBackups();else if(a==="restore")restore(b.dataset.file);else if(a==="disconnect")disconnect();else if(a==="auto"&&active()&&!busy){
+ auto=!auto;error=auto?"Automatic backup enabled for this connected session.":"Automatic backup paused.";refresh();if(auto&&Date.now()-lastAt>=MIN_AUTO)saveBackup(true)
+ }
+});
+setInterval(tick,POLL);window.addEventListener("online",tick);
+return {card};
+})();
