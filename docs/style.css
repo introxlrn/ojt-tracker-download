@@ -3704,7 +3704,7 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 
 /* Compact release identity and status. No additional network request until requested. */
 @media screen{
- #main[data-view=overview]>.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+ #main[data-view=overview]>.heading{display:block}
  #main[data-view=overview]>.heading>div{min-width:0;flex:1}
  .version-badge{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;flex:none;min-height:36px;padding:5px 8px;border:1px solid var(--line);background:var(--panel);color:var(--blue);border-radius:12px;font-size:.73rem;font-weight:650}
  .version-badge svg{height:13px;width:13px}
@@ -3839,4 +3839,43 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
   .record-history-item .history-date-year{font-size:.58rem}
   .record-history-item .history-meta>small{font-size:.65rem;grid-template-columns:56px minmax(0,1fr)}
  }
+}
+
+/* Theme-aware vector wordmark, not a duplicate bitmap or white icon tile. */
+@media screen{
+ .topbar .navbar-brand-lockup{display:flex;align-items:center;gap:5px;white-space:nowrap;min-width:0;overflow:visible;--wordmark-ink:#1952c8;--wordmark-gold:#e9a112;--wordmark-cap-line:var(--panel)}
+ .dark .topbar .navbar-brand-lockup{--wordmark-ink:#96bbff;--wordmark-gold:#ffd061;--wordmark-cap-line:var(--panel)}
+ .topbar .navbar-wordmark{display:block;width:39px;height:32px;flex:0 0 39px;color:var(--wordmark-ink);stroke:none;fill:none;transition:color .2s ease;overflow:visible}
+ .topbar .navbar-wordmark .navbar-cap{color:var(--wordmark-gold);transition:color .2s ease}
+ .topbar .navbar-brand-text{font-size:1rem;font-weight:760;letter-spacing:-.042em;line-height:1.2;color:var(--ink);white-space:nowrap}
+ @media(max-width:350px){.topbar .navbar-brand-lockup{gap:4px}.topbar .navbar-wordmark{width:34px;height:28px;flex-basis:34px}.topbar .navbar-brand-text{font-size:.9rem}}
+ @media(max-width:300px){.topbar .navbar-wordmark{width:30px;height:25px;flex-basis:30px}.topbar .navbar-brand-text{font-size:.83rem}}
+ @media(prefers-reduced-motion:reduce){.topbar .navbar-wordmark,.topbar .navbar-wordmark .navbar-cap{transition:none}}
+}
+/* Disclosure arrows stay beside their actual label, not at the edge of a fixed-width slot. */
+@media screen{
+ #main[data-view=daily] .daily-note-toggle,.weekly-activity-expand{width:auto;max-width:100%;min-width:0;justify-content:flex-start;justify-self:start;align-self:flex-start;gap:4px;min-height:26px}
+ #main[data-view=daily] .daily-note-toggle svg,.weekly-activity-expand svg{flex:0 0 13px;width:13px;height:13px}
+ #main[data-view=daily] .work-log-notes .daily-shift-note:last-child{padding-bottom:0}
+ #main[data-view=daily] .daily-log-meta{width:100%;min-width:0;margin:6px 0 0;padding:7px 0 0;border-top:1px solid var(--line);align-items:center}
+ #main[data-view=daily] .daily-action-row{margin-left:auto;gap:6px;align-items:center}
+ @media(max-width:350px){#main[data-view=daily] .daily-action-row{gap:5px}}
+}
+
+/* Read the preview first. The left-aligned control stays below it in either state. */
+@media screen{
+ #main[data-view=daily] .daily-note-disclosure .daily-note-preview{display:block;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;line-height:1.45;font-size:.83rem}
+ #main[data-view=daily] .daily-note-disclosure[open] .daily-note-preview{display:block}
+ #main[data-view=daily] .daily-note-disclosure[open] .daily-preview-ellipsis{visibility:hidden}
+ #main[data-view=daily] .daily-note-rest{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:3px}
+ .weekly-activity-details[open] .weekly-collapsed-shifts{display:grid}
+ .weekly-activity-details[open] .weekly-activity-preview{display:-webkit-box}
+ .weekly-expanded-details{margin-top:7px;border-top:1px solid var(--line);padding-top:8px}
+ .weekly-details-label{display:block;color:var(--muted);font-size:.72rem;font-weight:650;margin-bottom:5px}
+}
+@media screen{
+ #main[data-view=overview] .recent-main-line{grid-template-columns:28px max-content max-content minmax(0,1fr);gap:7px}
+ #main[data-view=overview] .recent-credit{justify-self:end}
+ @media(max-width:370px){#main[data-view=overview] .recent-main-line{grid-template-columns:24px max-content max-content minmax(0,1fr);gap:5px}}
+ @media(max-width:300px){#main[data-view=overview] .recent-main-line{grid-template-columns:21px max-content max-content minmax(0,1fr);gap:4px}}
 }

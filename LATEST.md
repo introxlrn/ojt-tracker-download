@@ -1,15 +1,17 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.27 · Web v162
+Android v1.1.28 · Web v163
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.27)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.28)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
 
+The navbar now uses a responsive graduation wordmark that automatically adapts its color to Light and Dark appearances. Disclosure chevrons sit beside their labels, with balanced divider spacing in the Daily Log.
+
 The new blue-and-gold graduation logo is used consistently across the app, launcher, welcome animation, landing page and QR. See More / See Less stays left-aligned above its expandable content without moving. Calendar Work Logs use uniform journal sections and session ranges; weekly collapsed previews retain the session names and times. Recent Activity uses a single date/status/credit row with a divider and compact notes. Record History now has smaller rounded cards with full-width change and first-save metadata.
 
-Version information is visible in the landing page, Dashboard and About. Check for Updates verifies the published release online; offline users retain the installed version.
+The latest release is visible on the landing page; the installed version and update checks remain in About. Check for Updates verifies the published release online; offline users retain the installed version.
 
 Calendar holidays retain the holiday-category tile color when attendance status changes. A separate colored dot indicates the saved attendance status.
 
