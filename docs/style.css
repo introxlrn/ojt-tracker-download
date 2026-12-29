@@ -3687,3 +3687,17 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 .record-history-item>summary .history-chevron{width:16px;height:24px;align-self:center}
 .record-history-item>summary .history-chevron svg{width:14px;height:14px}
 @media(max-width:340px){.record-history-item>summary{gap:4px}.record-history-item .history-record-date{min-width:48px;padding:4px}.record-history-item .history-record-date small{font-size:.55rem}.record-history-item .history-record-date b{font-size:.68rem}}
+
+/* The calendar tile represents the holiday category, not the logged attendance status.
+   The small circular marker independently represents the saved status. */
+.calendar-day.holiday-regular,.calendar-day.holiday-regular:hover{background:var(--holiday-regular-soft);color:var(--holiday-regular)}
+.calendar-day.holiday-special,.calendar-day.holiday-special:hover{background:var(--holiday-special-soft);color:var(--holiday-special)}
+.calendar-day.holiday-working,.calendar-day.holiday-working:hover{background:var(--holiday-working-soft);color:var(--holiday-working)}
+.calendar-day.holiday-local,.calendar-day.holiday-local:hover{background:var(--holiday-local-soft);color:var(--holiday-local)}
+.calendar-day[class*="holiday-"].selected{border-color:var(--blue)}
+.calendar-day[class*="holiday-"].present i{background:var(--green)}
+.calendar-day[class*="holiday-"].absent i{background:var(--danger)}
+.calendar-day[class*="holiday-"].holiday i,.calendar-day[class*="holiday-"].other i{background:var(--orange)}
+.calendar-day[class*="holiday-"].dayoff i{background:var(--tone-neutral)}
+.calendar-day[class*="holiday-"].leave i{background:var(--tone-violet)}
+.calendar-day[class*="holiday-"].unlogged i{opacity:0}
