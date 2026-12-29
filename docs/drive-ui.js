@@ -6,7 +6,7 @@ const SCOPE="https://www.googleapis.com/auth/drive.file";
 const HOST="https://introxlrn.github.io";
 const POLL=60000,MIN_AUTO=86400000,RETRY=300000;
 let loading=false,ready=false,connected=false,busy=false,auto=false,token="",expiry=0,api=null,folder="",photoFolder="",photoStatus="",reportFolder="",reportFile="",reportStatus="",user=null,files=[],lastAt=0,lastSignature="",attemptAt=0,photoPending=false,epoch=0,error="",shown=false;
-let script=null,authTimeout=0,operation="",step=0,photoDone=0,photoTotal=0;
+let script=null,authTimeout=0,operation="",step=0,photoDone=0,photoTotal=0,filesDone=0,filesTotal=0;
 function supported(){return location.origin===HOST&&typeof OJTNative==="undefined"&&typeof TrackerDrive!=="undefined"}
 function active(){return connected&&!!api&&Date.now()<expiry}
 function safeText(t){return String(t??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
@@ -21,10 +21,12 @@ function driveRow(icon,title,detail,href){
 function operationProgress(){
  if(!busy||!operation)return '';
  const backup=operation==='backup',title=backup?['Preparing records','Backing up records','Copying documentation photos','Saving accomplishments PDF'][step]:operation==='list'?'Finding Drive backups':'Downloading backup';
- const counter=backup?(step===2&&photoTotal?photoDone+' / '+photoTotal+' photos':'Step '+(Math.max(1,step))+' of 3'):'';
- const detail=backup?(step===0?'Validating your data':step===1?'Uploading complete restore file':step===2?'Saving viewable JPG copies':'Preparing and uploading PDF'):'Please wait. Your local records remain safe.';
- const progress=backup&&step===2&&photoTotal?'<progress max="'+photoTotal+'" value="'+photoDone+'" aria-label="Photos copied"></progress>':'<progress aria-label="'+safeText(title)+'"></progress>';
- return '<div class="drive-progress" role="status" aria-live="polite"><div class="drive-progress-heading"><strong>'+safeText(title)+'</strong><small>'+safeText(counter)+'</small></div>'+progress+'<small>'+safeText(detail)+'</small></div>';
+ const measured=backup&&filesTotal>0,percent=measured?Math.floor(Math.min(filesDone,filesTotal)/filesTotal*1000)/10:null;
+ const value=percent===null?'':percent.toFixed(1).replace(/\.0$/,'')+'%';
+ const count=measured?filesDone+' / '+filesTotal+' files verified':(backup?'Preparing…':'Please wait');
+ const detail=backup?(step===0?'Validating your data':step===1?'Uploading complete restore file':step===2?(photoTotal?photoDone+' / '+photoTotal+' photos copied':'Checking documentation photos'):'Preparing and uploading PDF'):'Your local records remain safe.';
+ const progress=measured?'<progress max="'+filesTotal+'" value="'+Math.min(filesDone,filesTotal)+'" aria-label="Backup files verified"></progress>':'<progress aria-label="'+safeText(title)+'"></progress>';
+ return '<div class="drive-progress" role="status" aria-live="polite"><div class="drive-progress-heading"><strong>'+safeText(title)+'</strong>'+(measured?'<span class="drive-progress-percent">'+safeText(value)+'</span>':'')+'</div>'+progress+'<div class="drive-progress-detail"><small>'+safeText(detail)+'</small><small>'+safeText(count)+'</small></div></div>';
 }
 function card(){
  if(!supported())return "";
@@ -50,7 +52,7 @@ async function loadGIS(){
  }catch(e){script?.remove();script=null;ready=false;error=e.message}
  finally{loading=false;refresh()}
 }
-function clearSession(){operation="";step=0;photoDone=0;photoTotal=0;clearTimeout(authTimeout);epoch++;connected=false;busy=false;auto=false;token="";expiry=0;api=null;folder="";photoFolder="";photoStatus="";reportFolder="";reportFile="";reportStatus="";user=null;files=[];lastAt=0;lastSignature="";attemptAt=0;photoPending=false}
+function clearSession(){operation="";step=0;photoDone=0;photoTotal=0;filesDone=0;filesTotal=0;clearTimeout(authTimeout);epoch++;connected=false;busy=false;auto=false;token="";expiry=0;api=null;folder="";photoFolder="";photoStatus="";reportFolder="";reportFile="";reportStatus="";user=null;files=[];lastAt=0;lastSignature="";attemptAt=0;photoPending=false}
 function authError(msg){clearSession();status(msg)}
 function connect(){
  if(!supported()||DEMO||loading||busy)return;
@@ -84,21 +86,22 @@ async function saveBackup(automatic=false){
  if(!docReady||docBusy){if(!automatic)status("Photo storage not ready. Reopen before exporting.");return}
  const sig=backupSignature();if(automatic&&sig===lastSignature&&!photoPending)return;
  if(automatic&&!state.entries.length&&!docCount()&&!Object.values(state.checks||{}).some(Boolean)&&!profileReady())return;
- const gen=epoch;busy=true;operation="backup";step=0;photoDone=0;photoTotal=0;attemptAt=Date.now();error="";refresh();
+ const gen=epoch;busy=true;operation="backup";step=0;photoDone=0;photoTotal=0;filesDone=0;filesTotal=0;attemptAt=Date.now();error="";refresh();
  try{
   // Snapshot must not include demo or another device's unsaved changes.
   const data=await fullBackupData();if(data.demo||!validateBackup(data))throw Error("Backup validation failed. Existing records are safe.");
+  photoTotal=Object.values(data.documentation||{}).reduce((n,list)=>n+list.length,0);const expectsPDF=!!(data.entries.length||photoTotal);filesTotal=1+photoTotal+(expectsPDF?1:0);refresh();
   const body=serializeDocumentationBackup(data),id=await digest(body);if(gen!==epoch||!active())return;
   step=1;refresh();const r=await api.upload(folder,body,id);
   if(gen!==epoch)return;
-  lastAt=Date.now();recordBackupExport(sig,true);photoPending=true;
+  filesDone=1;lastAt=Date.now();recordBackupExport(sig,true);photoPending=true;
   const backupCard=document.querySelector('.backup-status-card');if(backupCard&&typeof backupStatusCard==='function')backupCard.outerHTML=backupStatusCard();
   step=2;photoStatus="Records backup saved · Copying JPGs…";reportStatus="Preparing accomplishments PDF…";reportFile="";refresh();
   const failures=[];
   try{
-   const result=await api.copyDocumentation(folder,data.documentation||{},(n,total)=>{if(gen===epoch){photoDone=n;photoTotal=total;photoStatus="Photos "+n+" / "+total;refresh();}});
+   const result=await api.copyDocumentation(folder,data.documentation||{},(n,total)=>{if(gen===epoch){photoDone=Math.min(photoTotal,Math.max(0,n));filesDone=1+photoDone;photoStatus="Photos "+photoDone+" / "+photoTotal;refresh();}});
    if(gen!==epoch)return;
-   photoFolder=result.folder;photoStatus=result.total?result.total+" documentation photo"+(result.total===1?"":"s")+" available in Drive.":"No documentation photos yet.";
+   photoDone=photoTotal;filesDone=1+photoDone;photoFolder=result.folder;photoStatus=result.total?result.total+" documentation photo"+(result.total===1?"":"s")+" available in Drive.":"No documentation photos yet.";
   }catch(e){if(gen!==epoch)return;photoStatus="Photo copy incomplete · retry backup.";if(e.status===401)throw e;failures.push(e.message||"Photo copy failed.");}
   step=3;refresh();
   try{
@@ -108,13 +111,13 @@ async function saveBackup(automatic=false){
     if(gen!==epoch||!active())return;
     const result=await api.copyAccomplishments(folder,reportId,today(),()=>buildAccomplishmentsPdf(report));
     if(gen!==epoch)return;
-    reportFolder=result.folder;reportFile=result.file;reportStatus=report.rows.some(row=>row.photos?.length)?"Accomplishments PDF with photos available in Drive.":"Accomplishments PDF available in Drive.";
+    filesDone+=1;reportFolder=result.folder;reportFile=result.file;reportStatus=report.rows.some(row=>row.photos?.length)?"Accomplishments PDF with photos available in Drive.":"Accomplishments PDF available in Drive.";
    }else reportStatus="No attendance or documentation to include in a PDF yet.";
   }catch(e){if(gen!==epoch)return;reportStatus="PDF copy incomplete · retry backup.";if(e.status===401)throw e;failures.push(e.message||"PDF copy failed.");}
   if(gen!==epoch)return;
   if(failures.length){error="JSON backup saved. "+failures.join(" ");refresh();return;}
   lastSignature=sig;photoPending=false;error="";
-  say("Records, photos and accomplishments backup saved");if(automatic)error="Automatic backup saved.";
+  say("100% · Backup complete");if(automatic)error="Automatic backup saved.";
 
  }catch(e){if(gen===epoch){if(photoStatus.startsWith('Records backup saved')||photoStatus.startsWith('Photos '))photoStatus='JSON backup saved. Photo copy incomplete; tap Back up now to retry.';onFailure(e)}}
  finally{if(gen===epoch){busy=false;operation="";refresh()}}

@@ -3596,3 +3596,11 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 .weekend-schedule summary svg{width:15px;height:15px;flex:none;color:var(--blue);transition:transform .18s}
 .weekend-schedule[open] summary svg{transform:rotate(90deg)}
 .weekend-schedule[open] .schedule-editor{margin-top:8px}
+
+/* Measured Drive backup progress, based on verified files rather than elapsed time. */
+.drive-progress-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:5px 9px}
+.drive-progress-heading strong{min-width:0;overflow-wrap:anywhere}
+.drive-progress-percent{color:var(--blue);font-size:.82rem;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.4;white-space:nowrap}
+.drive-progress-detail{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:2px 7px}
+.drive-progress-detail small{min-width:0;overflow-wrap:anywhere}
+.drive-progress-detail small:last-child{font-variant-numeric:tabular-nums}
