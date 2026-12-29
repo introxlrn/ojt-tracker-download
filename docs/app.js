@@ -30,6 +30,112 @@ const clockValue=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).pa
 function calculateActual(e){if(!Array.isArray(e.logs))return calculateSingle(e);if(e.status!=='Present'||!e.logs.length)return {minutes:0,error:'Invalid work logs.'};for(let l of e.logs){if(!l||['amIn','amOut','pmIn','pmOut','notes'].some(k=>typeof l[k]!=='string'))return {minutes:0,error:'Invalid work log.'};let r=calculateSingle({...l,status:'Present'});if(r.error)return r}return {minutes:spanMinutes(spansOf(e)),error:''}}
 function calculate(e){const r=calculateActual(e);return {minutes:Math.min(DAILY_CREDIT_CAP,r.minutes),error:r.error}}
 function actualHours(e){return calculateActual(e).minutes}
+// A human-readable, dated report derives from the exact validated backup snapshot.
+// Original records and Unicode text remain restorable in JSON, regardless of PDF size.
+function accomplishmentReportData(data){
+ if(!data||!Array.isArray(data.entries))throw Error('Invalid attendance snapshot.');
+ const profile=data.profile||{};
+ const rows=data.entries.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>{
+  const actual=calculateActual(e),valid=!actual.error&&activeEntry(e,profile.start);
+  const logs=logsOf(e).map(l=>({times:['am','pm'].filter(k=>l[k+'In']&&l[k+'Out']).map(k=>showTime(l[k+'In'])+' – '+showTime(l[k+'Out'])).join('  ·  '),notes:String(l.notes||'')}));
+  return {date:e.date,status:e.status,actual:actual.minutes,credited:valid?Math.min(DAILY_CREDIT_CAP,actual.minutes):0,excluded:!valid,logs};
+ });
+ return {format:1,name:String(profile.name||'Not set'),host:String(profile.host||'Not set'),approvedStart:profile.start||'',rows};
+}
+// Minimal offline A4 PDF serializer: each page is rendered at 144 dpi with the
+// device's installed font fallback (preserves multilingual/emoji glyphs visually).
+// No network dependency, no remote PDF conversion. JSON keeps the exact editable text.
+async function buildAccomplishmentsPdf(report){
+ if(!report?.rows?.length)throw Error('No attendance records to include.');
+ const W=595,H=842,M=40,BOTTOM=H-48,SCALE=2,MAX=24*1024*1024,MAX_PAGES=200;
+ let canvas=document.createElement('canvas');canvas.width=W*SCALE;canvas.height=H*SCALE;
+ const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('PDF graphics unavailable.');
+ ctx.scale(SCALE,SCALE);
+ try{await document.fonts?.ready}catch{}
+ const fonts='Arial, Inter, sans-serif',ink='#142033',muted='#526174',line='#dce3ea',accent='#215cc5',pages=[];
+ let y=0,pageNo=0,imageBytes=0;
+ const font=(size=10.6,weight=400)=>{ctx.font=weight+' '+size+'px '+fonts};
+ const draw=(text,x,yy,size=10.6,weight=400,color=ink)=>{font(size,weight);ctx.fillStyle=color;ctx.fillText(String(text),x,yy)};
+ const rule=(yy)=>{ctx.strokeStyle=line;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(M,yy);ctx.lineTo(W-M,yy);ctx.stroke()};
+ function wrapped(value,width,size=10.6,weight=400){
+  font(size,weight);let out=[];
+  for(const para of String(value??'').replace(/\r\n?/g,'\n').split('\n')){
+   if(!para){out.push('');continue}
+   let l='';
+   for(const word of para.split(/(\s+)/u)){
+    if(!word)continue;
+    if(ctx.measureText(l+word).width<=width){l+=word;continue}
+    if(l.trim())out.push(l.trimEnd());l='';
+    if(!word.trim())continue;
+    if(ctx.measureText(word).width<=width){l=word;continue}
+    // Break a long token by code point rather than clipping or truncating.
+    for(const c of Array.from(word)){if(l&&ctx.measureText(l+c).width>width){out.push(l);l=''}l+=c}
+   }out.push(l.trimEnd());
+  }
+  return out;
+ }
+ function begin(){
+  if(pages.length>=MAX_PAGES)throw Error('Accomplishments PDF exceeds 200 pages. JSON backup is preserved.');
+  pageNo++;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  draw('OJT TRACKER',M,33,9,700,accent);draw('Accomplishments',M,59,22,700);
+  draw('Personal internship records · Not an official university form',M,76,9.3,400,muted);
+  rule(90);y=108;
+ }
+ async function finish(){
+  rule(H-35);draw('OJT Tracker  •  Credited hours capped at 8h/day',M,H-21,8.4,400,muted);
+  draw('Page '+pageNo,W-M-44,H-21,8.4,400,muted);
+  const blob=await new Promise((resolve,reject)=>{canvas.toBlob(b=>b?resolve(b):reject(Error('PDF page could not be rendered.')),'image/jpeg',.85)});
+  const bytes=new Uint8Array(await blob.arrayBuffer());imageBytes+=bytes.length;
+  if(imageBytes>MAX-100000)throw Error('Accomplishments PDF is too large. JSON backup is preserved.');
+  pages.push(bytes);
+ }
+ async function next(){await finish();begin()}
+ async function ensure(height,continuation=null){if(y+height>BOTTOM){await next();if(continuation){draw(continuation,M,y,10,700,muted);y+=18}}}
+ async function textLines(value,{size=10.6,weight=400,color=ink,x=M,step=15,continuation=null}={}){
+  const lines=wrapped(value,W-M-x,size,weight);
+  for(const l of lines){if(y+step>BOTTOM){await next();if(continuation){draw(continuation,M,y,10,700,muted);y+=18}}draw(l,x,y,size,weight,color);y+=step}
+ }
+ const hours=n=>{const min=Math.max(0,Math.round(n||0));return Math.floor(min/60)+'h'+(min%60?' '+String(min%60).padStart(2,'0')+'m':'')};
+ begin();
+ await textLines('Student: '+report.name,{size:11,weight:600,step:16});
+ await textLines('Host: '+report.host,{size:10.4,color:muted,step:15});
+ if(report.approvedStart)await textLines('Approved first day: '+report.approvedStart,{size:10,color:muted,step:15});
+ const credited=report.rows.reduce((n,r)=>n+r.credited,0);
+ await textLines(report.rows.length+' recorded dates   |   '+hours(credited)+' credited total',{size:10,weight:650,color:accent,step:17});
+ y+=7;rule(y);y+=19;
+ for(const row of report.rows){
+  await ensure(64);
+  const label=dateLabel(row.date)+(row.excluded?' · Outside approved period':'');
+  await textLines(label,{size:13,weight:700,step:18});
+  await textLines(row.status+'  |  Actual: '+hours(row.actual)+'  |  Credited: '+hours(row.credited)+(row.actual>row.credited?'  |  Not credited: '+hours(row.actual-row.credited):''),{size:9.5,color:muted,step:15,continuation:label+' (continued)'});
+  for(let i=0;i<row.logs.length;i++){
+   const l=row.logs[i];
+   await ensure(34,label+' (continued)');
+   if(row.logs.length>1||l.times)await textLines((row.logs.length>1?'Log '+(i+1)+(l.times?' · ':''):'')+l.times,{size:9.5,weight:600,color:accent,step:15,continuation:label+' (continued)'});
+   await textLines(l.notes||'No accomplishment note recorded.',{x:M+3,continuation:label+' (continued)'});
+  }
+  y+=6;if(y+4<BOTTOM){rule(y);y+=16}
+ }
+ await finish();canvas.width=1;canvas.height=1;
+ // PDF objects: catalog, pages, then page/image/content objects for each raster page.
+ const enc=new TextEncoder(),parts=[],offsets=[0];let offset=0;
+ const put=value=>{const bytes=typeof value==='string'?enc.encode(value):value;parts.push(bytes);offset+=bytes.byteLength};
+ const obj=(id,body)=>{offsets[id]=offset;put(id+' 0 obj\n');for(const p of Array.isArray(body)?body:[body])put(p);put('\nendobj\n')};
+ const ids=pages.map((_,i)=>3+i*3);put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ obj(2,'<< /Type /Pages /Kids ['+ids.map(i=>i+' 0 R').join(' ')+'] /Count '+pages.length+' >>');
+ for(let i=0;i<pages.length;i++){
+  const id=ids[i],img=pages[i],content='q\n595 0 0 842 0 0 cm\n/Im0 Do\nQ\n';
+  obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>');
+  obj(id+1,['<< /Type /XObject /Subtype /Image /Width '+(W*SCALE)+' /Height '+(H*SCALE)+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.byteLength+' >>\nstream\n',img,'\nendstream']);
+  obj(id+2,'<< /Length '+enc.encode(content).byteLength+' >>\nstream\n'+content+'endstream');
+ }
+ const xref=offset;put('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+ for(let i=1;i<offsets.length;i++)put(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+ put('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+ const result=new Blob(parts,{type:'application/pdf'});if(result.size>MAX)throw Error('Accomplishments PDF is too large. JSON backup is preserved.');return result;
+}
+
 function excessHours(e){return Math.max(0,actualHours(e)-calculate(e).minutes)}
 function actualTotal(es=entries()){return es.reduce((n,e)=>n+actualHours(e),0)}
 function revisedDraftDay(existing,data,old='',index=''){
@@ -352,12 +458,13 @@ function openTargetPlan(){
  const update=()=>{const value=f.elements.deadline.value;if(value===lastValue)return;lastValue=value;showTargetPlan(f)};
  f.elements.deadline.addEventListener('input',update);f.elements.deadline.addEventListener('change',update);update();
 }
+function plannerTone(p){return !p.shortfall?'good':p.remaining>p.days*DAILY_CREDIT_CAP?'critical':'warn'}
 function showTargetPlan(f){
  const p=targetPlan(String(new FormData(f).get('deadline')||'')),el=by('targetPlanResult');
  if(p.status!=='estimate'){const msg=p.status==='complete'?'486-hour target reached.':p.status==='setup'?'Set your approved start and working schedule first.':p.status==='invalid'?'Choose a date from '+dateLabel(p.first)+' within one year.':'No scheduled workdays before the deadline. Choose a later date.';el.innerHTML='<div class="planner-empty">'+ico('info')+'<span>'+safe(msg)+'</span></div>';return}
- const percent=Math.min(100,Math.round(p.capacity/p.remaining*1000)/10),tone=p.shortfall?'warn':'good';
+ const percent=Math.min(100,Math.round(p.capacity/p.remaining*1000)/10),tone=plannerTone(p);
  const metric=(icon,label,value)=>'<div class="plan-metric"><span class="plan-metric-icon">'+ico(icon)+'</span><div><small>'+label+'</small><strong>'+hourText(value)+'</strong></div></div>';
- el.innerHTML='<div class="planner-status '+tone+'"><div class="planner-status-top"><span class="planner-status-icon">'+ico(p.shortfall?'clock':'check')+'</span><div><small>Schedule outlook</small><strong>'+(p.shortfall?'Short by '+hrDisplay(p.shortfall):'On track for target')+'</strong></div><b class="planner-percent">'+percent+'%</b></div><progress aria-label="Scheduled coverage" value="'+percent+'" max="100"></progress><div class="planner-progress-label"><span>'+hrDisplay(p.capacity)+' available</span><span>'+hrDisplay(p.remaining)+' needed</span></div></div><div class="planner-grid">'+metric('calendar','Workdays',p.days)+metric('clock','Scheduled',hr(p.capacity))+metric('clock','Daily needed',hr(p.perDay))+metric('calendar','Weekly avg.',hr(p.perWeek))+'</div>'+infoDisclosure('planner-estimate','How the estimate works',(p.shortfall?'Ask your supervisor about approved extra shifts. ':'')+'Excludes known holidays, local closures and unfinished hours today.'+(p.calendarVerified?'':' Future holiday coverage is incomplete.'));positionInfoControls(el);
+ el.innerHTML='<div class="planner-status '+tone+'"><div class="planner-status-top"><span class="planner-status-icon">'+ico(tone==='critical'?'info':p.shortfall?'clock':'check')+'</span><div><small>'+(tone==='critical'?'Not feasible on scheduled days':tone==='warn'?'Schedule needs adjustment':'On track')+'</small><strong>'+(p.shortfall?'Short by '+hrDisplay(p.shortfall):'On track for target')+'</strong></div><b class="planner-percent">'+percent+'%</b></div><progress aria-label="Scheduled coverage" value="'+percent+'" max="100"></progress><div class="planner-progress-label"><span>'+hrDisplay(p.capacity)+' available</span><span>'+hrDisplay(p.remaining)+' needed</span></div></div><div class="planner-grid">'+metric('calendar','Workdays',p.days)+metric('clock','Scheduled',hr(p.capacity))+metric('clock','Daily needed',hr(p.perDay))+metric('calendar','Weekly avg.',hr(p.perWeek))+'</div>'+infoDisclosure('planner-estimate','How the estimate works',(tone==='critical'?'Not achievable even with 8 credited hours on each scheduled day. Choose a later deadline or ask your supervisor about an approved schedule change. ':p.shortfall?'Ask your supervisor about an approved schedule adjustment within the 8h/day cap. ':'')+'Excludes known holidays, local closures and unfinished hours today.'+(p.calendarVerified?'':' Future holiday coverage is incomplete.'));positionInfoControls(el);
 }
 function completionCard(){
  const p=projectedCompletion(),done=p.status==='complete',estimate=p.status==='estimate';
@@ -373,7 +480,7 @@ function completionCard(){
  return '<section class="card completion-card">'+header+body+(estimate?'<button class="btn secondary planner-btn" data-action="targetPlan">'+ico('calendar')+' Plan target date</button>':'')+'</section>';
 }
 function overview(){let mins=total(),pct=roundPct(mins),remain=Math.max(0,GOAL-mins),days=entries().filter(e=>calculate(e).minutes>0),ws=weeks().filter(w=>w.es.length),pending=ws.filter(w=>!w.review.signed).length,abs=entries().filter(e=>e.status==='Absent').length;
-const recent=entries().slice(-4).reverse();return heading('Dashboard','Your 486-hour internship, one day at a time.')+startBanner()+'<section class="card hero"><div><div class="eyebrow">Internship progress</div><div class="value"><span class="hero-completed">'+fmt(mins)+'<span class="hero-unit">h</span></span><small>/ 486 <span class="hour-unit">h</span></small></div><p class="muted">'+(remain?'Total credited hours':'Target reached. Complete your signed reports and portfolio.')+'</p></div><div class="ring" style="--p:'+pct+'%"><div><b>'+pct+'%</b><small>complete</small></div></div></section><div class="metrics">'+metric('Remaining',hr(remain),'Training hours','clock','daily')+metric('Worked days',days.length,abs+' absences','calendar','attendance')+metric('Reports',pending,'Awaiting sign-off','clipboard','weekly')+'</div>'+completionCard()+'<div class="stack">'+weeklyChart()+'</div><section class="card stack">'+section('Recent activity','Latest recorded days','<button class="action-link" data-screen="daily">View all</button>')+(recent.length?recent.map(recentRow).join(''):empty('No entries yet','Your attendance and accomplishments will appear here.'))+'</section>'}
+const recent=entries().slice(-4).reverse();return heading('Dashboard','Your 486-hour internship, one day at a time.')+startBanner()+'<section class="card hero"><div><div class="eyebrow">Internship progress</div><div class="value"><span class="hero-completed">'+fmt(mins)+'<span class="hero-unit">h</span></span><small>/ 486 <span class="hour-unit">h</span></small></div><p class="muted">'+(remain?'Total credited hours':'Target reached. Complete your signed reports and portfolio.')+'</p></div><div class="ring" style="--p:'+pct+'%"><div><b>'+pct+'%</b><small>complete</small></div></div></section><div class="metrics summary-carousel" role="region" aria-label="Internship summary cards" tabindex="0">'+metric('Remaining',hr(remain),'Training hours','clock','daily')+metric('Worked days',days.length,abs+' absences','calendar','attendance')+metric('Reports',pending,'Awaiting sign-off','clipboard','weekly')+'</div>'+completionCard()+'<div class="stack">'+weeklyChart()+'</div><section class="card stack">'+section('Recent activity','Latest recorded days','<button class="action-link" data-screen="daily">View all</button>')+(recent.length?recent.map(recentRow).join(''):empty('No entries yet','Your attendance and accomplishments will appear here.'))+'</section>'}
 function excludedEntriesCard(){
  const es=excludedEntries();if(!es.length)return '';
  return '<details class="card excluded-entries no-print"><summary><span><strong>Before OJT · Excluded records</strong><small>'+es.length+' saved '+(es.length===1?'record':'records')+' · '+hr(total(es))+' not credited</small></span>'+disclosureState()+'</summary><p class="muted">These dates are outside your approved internship period. They are kept in your backup and are not counted in progress, attendance or reports. Correct the approved start date if they were actual OJT records; delete individual practice entries if you no longer need them.</p>'+es.map(e=>'<div class="row excluded-entry"><span class="r-icon tone-clock">'+ico('clock')+'</span><div class="row-body"><strong>'+safe(dateLabel(e.date))+'</strong><small>'+safe(e.status)+' · '+hr(calculate(e).minutes)+' excluded</small><small>'+safe(e.notes||'No activity notes')+'</small></div><button class="icon delete" data-action="delete" data-id="'+e.date+'" aria-label="Delete excluded record '+e.date+'">'+ico('trash')+'</button></div>').join('')+'</details>';
@@ -697,7 +804,7 @@ async function exportCurrentBackup(){
  if(!native){recordBackupExport(sig,false);render();toast('Backup download requested · Check your downloads')}}catch(e){pendingBackupSignature='';toast(e?.message||'Unable to export backup')}
 }
 function backupStatusCard(){const b=backupStatus();return '<section class="card backup-status-card"><span class="r-icon tone-calendar">'+ico('shield')+'</span><div><strong>'+(!b?'No backup exported yet':b.signature===backupSignature()?(b.confirmed?'Backup up to date':'Backup download requested'):'Records changed since last export')+'</strong><small>'+(b?(b.confirmed?'Last saved ':'Last download requested ')+safe(dateLabel(eventDate(b.at)))+' · Keep a separate copy.':'Export a JSON backup to protect your internship records.')+'</small></div></section>'}
-function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 114'}catch{return 'OJT Tracker'}}
+function releaseVersionLabel(){try{return typeof OJTNative!=='undefined'&&typeof OJTNative.appVersion==='function'?'Version '+OJTNative.appVersion():'Web version 115'}catch{return 'OJT Tracker'}}
 function updateVersionCard(){const url=releaseLink(),native=canShareInstaller();return profileGroup('Version & updates','<div class="profile-row profile-static"><span class="profile-row-icon">'+ico('device')+'</span><span class="profile-row-copy"><strong>'+safe(releaseVersionLabel())+'</strong><small>'+(native?'Android app':'Web edition')+'</small></span></div>'+(native&&url?'<button type="button" class="profile-row" data-action="checkAppUpdate"><span class="profile-row-icon">'+ico('download')+'</span><span class="profile-row-copy"><strong>Check for updates</strong><small>View the latest version</small></span><span class="profile-next">'+ico('chevron')+'</span></button>':'<p class="profile-page-note">Download the Android app from Share app.</p>'))}
 function checkAppUpdate(){const url=typeof OJT_RELEASE==='object'?OJT_RELEASE.page:'';if(url&&typeof OJTNative!=='undefined'&&typeof OJTNative.openReleasePage==='function')OJTNative.openReleasePage(url)}
 
@@ -1023,7 +1130,7 @@ function docDay(date){
  const photos=docList(date),allowed=docReady&&photos.length<3&&!docBusy;
  showDialog('<div class="dialog-head"><div><h2>Documentation</h2><small>'+safe(dateLabel(date))+' · '+photos.length+'/3 photos</small></div><button type="button" class="icon" data-action="close" aria-label="Close">'+ico('x')+'</button></div>'+infoDisclosure('photo-privacy','Authorized photos only','Keep only authorized, non-confidential work photos. Photos are compressed and saved locally.')+
  (!docReady?'<p>'+ (docError?'Photo storage is unavailable. Your attendance records are unchanged.':'Loading photos…')+'</p>':'')+
- (photos.length?'<div class="doc-photo-list">'+photos.map((p,i)=>'<article class="doc-photo"><button type="button" class="doc-image-button" data-action="docPreview" data-id="'+safe(date+'|'+p.id)+'" aria-label="View photo '+(i+1)+'"><img src="'+safe(p.data)+'" alt="'+safe(p.caption||'Documentation photo')+'" loading="eager"></button><div class="doc-photo-content"><div class="doc-photo-copy"><strong>Photo '+(i+1)+'</strong><p>'+safe(p.caption||'No caption')+'</p></div><div class="doc-photo-actions"><button type="button" data-action="docCaption" data-id="'+safe(date+'|'+p.id)+'" aria-label="Edit caption" title="Edit caption">'+ico('edit')+'</button><button type="button" class="doc-remove" data-action="docRemove" data-id="'+safe(date+'|'+p.id)+'" aria-label="Delete photo">'+ico('trash')+'</button></div></div></article>').join('')+'</div>':'<div class="doc-empty">'+ico('image')+'<strong>No photos yet</strong><small>Save optional evidence of your daily work.</small></div>')+
+ (photos.length?'<div class="doc-photo-list photo-carousel" role="region" aria-label="Documentation photos" tabindex="0">'+photos.map((p,i)=>'<article class="doc-photo"><button type="button" class="doc-image-button" data-action="docPreview" data-id="'+safe(date+'|'+p.id)+'" aria-label="View photo '+(i+1)+'"><img src="'+safe(p.data)+'" alt="'+safe(p.caption||'Documentation photo')+'" loading="eager"></button><div class="doc-photo-content"><div class="doc-photo-copy"><strong>Photo '+(i+1)+'</strong><p>'+safe(p.caption||'No caption')+'</p></div><div class="doc-photo-actions"><button type="button" data-action="docCaption" data-id="'+safe(date+'|'+p.id)+'" aria-label="Edit caption" title="Edit caption">'+ico('edit')+'</button><button type="button" class="doc-remove" data-action="docRemove" data-id="'+safe(date+'|'+p.id)+'" aria-label="Delete photo">'+ico('trash')+'</button></div></div></article>').join('')+'</div>':'<div class="doc-empty">'+ico('image')+'<strong>No photos yet</strong><small>Save optional evidence of your daily work.</small></div>')+
  (allowed?'<label class="field doc-caption-field">Caption (optional)<input id="docNewCaption" maxlength="240" placeholder="e.g. Assisted with inventory"></label><div class="doc-upload-actions"><button type="button" class="btn secondary soft" data-action="docCamera" data-id="'+safe(date)+'">'+ico('camera')+' Take photo</button><button type="button" class="btn primary" data-action="docGallery" data-id="'+safe(date)+'">'+ico('image')+' Gallery</button></div>':photos.length>=3?'<p class="doc-note">Maximum of 3 photos per date. Remove one to add another.</p>':'')+
  ''+'<div class="form-actions"><button type="button" class="btn secondary" data-action="close">Done</button></div>');
 }

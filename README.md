@@ -1,8 +1,8 @@
 # OJT Tracker
 
-**[Download Tracker for Android](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.86)**
+**[Download Tracker for Android](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.0.87)**
 
-Version **1.0.86** · Android 8.0+ · 2.76 MB
+Version **1.0.87** · Android 8.0+ · 2.76 MB
 
 1. Open the download link on your Android phone.
 2. Open the downloaded APK. If prompted, allow installation from your browser or file manager, then tap Install.
@@ -11,6 +11,9 @@ Version **1.0.86** · Android 8.0+ · 2.76 MB
 If updating, export a JSON backup first. Install over the existing app; do not uninstall it. New devices start with their own blank records.
 
 ## What's new
+
+- Optional Drive backup now creates readable dated Accomplishments PDF snapshots from saved notes and actual/credited hours. Repeated unchanged reports are reused; JSON remains the restore format.
+- Mobile swipeable summary and photo cards, consistent blue active navigation and clearly clickable document rows, and red/yellow/green schedule feasibility indicators.
 
 - Contextual help is now a compact heading-level icon opening a separate explanation dialog without expanding content or changing the layout. The 8h credit cap uses a compact visible indicator.
 
@@ -23,7 +26,7 @@ If updating, export a JSON backup first. Install over the existing app; do not u
 - Optional Google Drive backups with recovery JSON and separate viewable JPEG documentation organized by date. Drive needs internet, Google authorization and compatible Google Play services on Android. Google may restrict access until OAuth publishing and review are complete.
 - Developer credits, privacy policy and terms of service.
 
-The APK is signed with the original release certificate. SHA-256: `e6cdf339768a1249f32305e46624e65878f961ebec12e47fe05f98864d051b27`.
+The APK is signed with the original release certificate. SHA-256: `471affc8604e91c26784e5e73fc87c5c6b5bdbbb17a4878c45dfb6aec026af5f`.
 
 ## Web edition
 

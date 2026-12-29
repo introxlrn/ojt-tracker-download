@@ -55,14 +55,14 @@ function create(token,request=fetch){
  }
 
  async function taggedFolder(parent,name,key,value){
-  if(!goodId(parent)||!['trackerPhotoFolder','trackerPhotoDate'].includes(key))throw Error('Invalid documentation folder.');
+  if(!goodId(parent)||!['trackerPhotoFolder','trackerPhotoDate','trackerReportsFolder'].includes(key))throw Error('Invalid documentation folder.');
   const q="'me' in owners and trashed = false and "+qlit(parent)+" in parents and mimeType = "+qlit(MIME)+" and appProperties has { key="+qlit(key)+" and value="+qlit(value)+" }";
   const rows=await list(q,"nextPageToken,files(id,name,createdTime,shared,appProperties)",100);
   const valid=rows.filter(x=>goodId(x.id)&&x.shared===false).sort((a,b)=>String(a.createdTime).localeCompare(String(b.createdTime)));
   if(valid.length)return valid[0].id;
-  if(rows.length)throw Error("A documentation folder is shared. Make it private before backing up photos.");
+  if(rows.length)throw Error("A backup subfolder is shared. Make it private before copying files.");
   const result=await(await call(url(BASE+"/files",{fields:"id,name,shared"}),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,mimeType:MIME,parents:[parent],appProperties:{[key]:value}})})).json();
-  if(!goodId(result.id)||result.shared!==false)throw Error("Private documentation folder could not be verified.");return result.id;
+  if(!goodId(result.id)||result.shared!==false)throw Error("Private backup subfolder could not be verified.");return result.id;
  }
  async function photoRoot(folder){return taggedFolder(folder,"Documentation Photos","trackerPhotoFolder",MARKER)}
  function jpegBlob(raw){
@@ -97,7 +97,22 @@ function create(token,request=fetch){
   }
   return {folder:root,copied,reused,total};
  }
- return {account,ensureFolder,backupFiles,upload,download,photoRoot,copyDocumentation};
+ async function copyAccomplishments(folder,reportId,generatedDate,build){
+  if(!goodId(folder)||!/^[a-f0-9]{64}$/.test(reportId)||!/^\d{4}-\d{2}-\d{2}$/.test(generatedDate)||typeof build!=='function')throw Error("Invalid accomplishments report identity.");
+  const root=await taggedFolder(folder,"Accomplishment Reports","trackerReportsFolder",MARKER);
+  const rows=await list("'me' in owners and trashed = false and "+qlit(root)+" in parents and mimeType = 'application/pdf' and appProperties has { key='trackerReportHash' and value="+qlit(reportId)+" }","nextPageToken,files(id,name,size,mimeType,shared,parents,appProperties)",100);
+  const reused=rows.find(x=>goodId(x.id)&&x.shared===false&&x.mimeType==="application/pdf"&&x.parents?.includes(root)&&Number(x.size)>0&&Number(x.size)<=24*1024*1024&&x.appProperties?.trackerReport===MARKER);
+  if(reused)return {folder:root,file:reused.id,reused:true};
+  if(rows.length)throw Error("An existing accomplishments report is shared or cannot be verified private.");
+  const pdf=await build();if(!(pdf instanceof Blob)||pdf.type!=="application/pdf"||pdf.size<32||pdf.size>24*1024*1024||await pdf.slice(0,5).text()!=="%PDF-")throw Error("Invalid accomplishments PDF.");
+  const name="Accomplishments_"+generatedDate+"_"+reportId.slice(0,10)+".pdf",meta={name,mimeType:"application/pdf",parents:[root],appProperties:{trackerReport:MARKER,trackerReportHash:reportId}};
+  const start=await call(url(UPLOAD+"/files",{uploadType:"resumable",fields:"id,name,size,shared,mimeType"}),{method:"POST",headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":"application/pdf","X-Upload-Content-Length":String(pdf.size)},body:JSON.stringify(meta)});
+  const loc=start.headers.get("Location");if(!loc)throw Error("Drive did not return a PDF upload session.");
+  const file=await(await call(uploadLocation(loc),{method:"PUT",headers:{"Content-Type":"application/pdf"},body:pdf})).json();
+  if(!goodId(file.id)||Number(file.size)!==pdf.size||file.shared!==false||file.mimeType!=="application/pdf")throw Error("Accomplishments PDF copy could not be verified.");
+  return {folder:root,file:file.id,reused:false};
+ }
+ return {account,ensureFolder,backupFiles,upload,download,photoRoot,copyDocumentation,copyAccomplishments};
 }
 return {create,DriveError,FOLDER,MAX,goodId};
 });

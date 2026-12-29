@@ -5,7 +5,7 @@ const CLIENT_ID="1098826103188-848n3jvcgddcbi4m3rfalea1u41td1au.apps.googleuserc
 const SCOPE="https://www.googleapis.com/auth/drive.file";
 const HOST="https://introxlrn.github.io";
 const POLL=60000,MIN_AUTO=86400000,RETRY=300000;
-let loading=false,ready=false,connected=false,busy=false,auto=false,token="",expiry=0,api=null,folder="",photoFolder="",photoStatus="",user=null,files=[],lastAt=0,lastSignature="",attemptAt=0,photoPending=false,epoch=0,error="",shown=false;
+let loading=false,ready=false,connected=false,busy=false,auto=false,token="",expiry=0,api=null,folder="",photoFolder="",photoStatus="",reportFolder="",reportFile="",reportStatus="",user=null,files=[],lastAt=0,lastSignature="",attemptAt=0,photoPending=false,epoch=0,error="",shown=false;
 let script=null,authTimeout=0;
 function supported(){return location.origin===HOST&&typeof OJTNative==="undefined"&&typeof TrackerDrive!=="undefined"}
 function active(){return connected&&!!api&&Date.now()<expiry}
@@ -20,9 +20,9 @@ function card(){
  const current=active(),disabled=busy?' disabled':'';
  return '<section id="driveBackupPanel" class="profile-group drive-panel" aria-label="Google Drive backup">'+
  '<div class="drive-head"><span class="profile-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 17a4 4 0 0 1-.3-8 6 6 0 0 1 11.5 1.3 3.5 3.5 0 0 1 0 7H6Z"/><path d="m9 14 3-3 3 3m-3-3v7"/></svg></span><div class="drive-copy"><strong>Google Drive backup</strong><small>'+safeText(current?(user?.emailAddress||user?.displayName||"Connected to your Drive"):connected?"Connection expired · Reconnect":"Optional · Google authorization required")+'</small></div><span class="drive-status '+(current?"online":"")+'">'+(current?"Connected":"Offline")+'</span></div>'+
- (current?'<div class="drive-meta"><small>Latest Drive backup</small><strong>'+safeText(displayTime(lastAt))+'</strong></div><button type="button" class="profile-row profile-toggle-row drive-toggle" data-drive="auto" role="switch" aria-checked="'+auto+'"'+disabled+'><span class="profile-row-copy"><strong>Automatic backup</strong><small>Daily when changed · Retry incomplete copies while open</small></span><span class="profile-switch '+(auto?"on":"")+'"><i></i></span></button><div class="drive-actions"><button type="button" class="btn primary" data-drive="save"'+disabled+'>Back up now</button><button type="button" class="btn secondary soft" data-drive="list"'+disabled+'>Restore from Drive</button></div><a class="drive-folder" href="https://drive.google.com/drive/folders/'+encodeURIComponent(folder)+'" target="_blank" rel="noopener noreferrer">Open backup folder</a>'+(photoFolder?'<a class="drive-folder" href="https://drive.google.com/drive/folders/'+encodeURIComponent(photoFolder)+'" target="_blank" rel="noopener noreferrer">View documentation photos</a>':'')+(photoStatus?'<small class="drive-photo-status" role="status">'+safeText(photoStatus)+'</small>':'')+'<button type="button" class="drive-disconnect" data-drive="disconnect"'+disabled+'>Disconnect</button>':'<p class="drive-summary">Save your internship records and viewable JPG photos in a private Google Drive folder. Nothing uploads until you choose backup or turn on automatic backup.</p><button type="button" class="btn primary drive-connect" data-drive="connect"'+(busy||loading?' disabled':'')+'>'+(loading?"Preparing Google authorization…":busy?"Connecting…":ready?"Continue with Google":"Connect Google Drive")+'</button>')+
+ (current?'<div class="drive-meta"><small>Latest Drive backup</small><strong>'+safeText(displayTime(lastAt))+'</strong></div><button type="button" class="profile-row profile-toggle-row drive-toggle" data-drive="auto" role="switch" aria-checked="'+auto+'"'+disabled+'><span class="profile-row-copy"><strong>Automatic backup</strong><small>Daily when changed · Retry incomplete copies while open</small></span><span class="profile-switch '+(auto?"on":"")+'"><i></i></span></button><div class="drive-actions"><button type="button" class="btn primary" data-drive="save"'+disabled+'>Back up now</button><button type="button" class="btn secondary soft" data-drive="list"'+disabled+'>Restore from Drive</button></div><a class="drive-folder" href="https://drive.google.com/drive/folders/'+encodeURIComponent(folder)+'" target="_blank" rel="noopener noreferrer">Open backup folder</a>'+(photoFolder?'<a class="drive-folder" href="https://drive.google.com/drive/folders/'+encodeURIComponent(photoFolder)+'" target="_blank" rel="noopener noreferrer">View documentation photos</a>':'')+(photoStatus?'<small class="drive-photo-status" role="status">'+safeText(photoStatus)+'</small>':'')+(reportFile?'<a class="drive-folder" href="https://drive.google.com/file/d/'+encodeURIComponent(reportFile)+'/view" target="_blank" rel="noopener noreferrer">View accomplishments PDF</a>':'')+(reportStatus?'<small class="drive-photo-status" role="status">'+safeText(reportStatus)+'</small>':'')+'<button type="button" class="drive-disconnect" data-drive="disconnect"'+disabled+'>Disconnect</button>':'<p class="drive-summary">Save your internship records, viewable JPG photos and accomplishments PDF in a private Google Drive folder. Nothing uploads until you choose backup or turn on automatic backup.</p><button type="button" class="btn primary drive-connect" data-drive="connect"'+(busy||loading?' disabled':'')+'>'+(loading?"Preparing Google authorization…":busy?"Connecting…":ready?"Continue with Google":"Connect Google Drive")+'</button>')+
  (error?'<p class="drive-error" role="status">'+safeText(error)+'</p>':'')+
- infoDisclosure('drive-backup-privacy','Backup & privacy','A JSON file preserves all records and photos for restore. Viewable JPEG copies are saved separately by date in Documentation Photos. Copies are not automatically deleted when local photos are removed. Keep your Drive folder private. Google permissions are optional; offline data remains on this device. Automatic backups run at most once a day after changes while the app is open and the Google connection is valid. Reconnect after the session expires. Restore replaces existing records only after confirmation.')+'</section>';
+ infoDisclosure('drive-backup-privacy','Backup & privacy','A JSON file preserves all records and photos for restore. Viewable JPEG copies are saved separately by date in Documentation Photos. A readable accomplishments PDF is saved in Accomplishment Reports. PDF copies are not used for restore. Copies are not automatically deleted when local records or photos change. Keep your Drive folder private. Google permissions are optional; offline data remains on this device. Automatic backups run at most once a day after changes while the app is open and the Google connection is valid. Reconnect after the session expires. Restore replaces existing records only after confirmation.')+'</section>';
 }
 async function loadGIS(){
  if(typeof google!=="undefined"&&google.accounts?.oauth2){ready=true;refresh();return}
@@ -38,7 +38,7 @@ async function loadGIS(){
  }catch(e){script?.remove();script=null;ready=false;error=e.message}
  finally{loading=false;refresh()}
 }
-function clearSession(){clearTimeout(authTimeout);epoch++;connected=false;busy=false;auto=false;token="";expiry=0;api=null;folder="";photoFolder="";photoStatus="";user=null;files=[];lastAt=0;lastSignature="";attemptAt=0;photoPending=false}
+function clearSession(){clearTimeout(authTimeout);epoch++;connected=false;busy=false;auto=false;token="";expiry=0;api=null;folder="";photoFolder="";photoStatus="";reportFolder="";reportFile="";reportStatus="";user=null;files=[];lastAt=0;lastSignature="";attemptAt=0;photoPending=false}
 function authError(msg){clearSession();status(msg)}
 function connect(){
  if(!supported()||DEMO||loading||busy)return;
@@ -81,12 +81,29 @@ async function saveBackup(automatic=false){
   if(gen!==epoch)return;
   lastAt=Date.now();recordBackupExport(sig,true);photoPending=true;
   const backupCard=document.querySelector('.backup-status-card');if(backupCard&&typeof backupStatusCard==='function')backupCard.outerHTML=backupStatusCard();
-  photoStatus="Records backup saved · Copying JPGs…";refresh();
-  const result=await api.copyDocumentation(folder,data.documentation||{},(n,total)=>{if(gen===epoch){photoStatus="Photos "+n+" / "+total;refresh();}});
+  photoStatus="Records backup saved · Copying JPGs…";reportStatus="Preparing accomplishments PDF…";reportFile="";refresh();
+  const failures=[];
+  try{
+   const result=await api.copyDocumentation(folder,data.documentation||{},(n,total)=>{if(gen===epoch){photoStatus="Photos "+n+" / "+total;refresh();}});
+   if(gen!==epoch)return;
+   photoFolder=result.folder;photoStatus=result.total?result.total+" documentation photo"+(result.total===1?"":"s")+" available in Drive.":"No documentation photos yet.";
+  }catch(e){if(gen!==epoch)return;photoStatus="Photo copy incomplete · retry backup.";if(e.status===401)throw e;failures.push(e.message||"Photo copy failed.");}
+  refresh();
+  try{
+   const report=accomplishmentReportData(data);
+   if(report.rows.length){
+    const reportId=await digest(JSON.stringify(report));
+    if(gen!==epoch||!active())return;
+    const result=await api.copyAccomplishments(folder,reportId,today(),()=>buildAccomplishmentsPdf(report));
+    if(gen!==epoch)return;
+    reportFolder=result.folder;reportFile=result.file;reportStatus="Accomplishments PDF available in Drive.";
+   }else reportStatus="No attendance records to include in a PDF yet.";
+  }catch(e){if(gen!==epoch)return;reportStatus="PDF copy incomplete · retry backup.";if(e.status===401)throw e;failures.push(e.message||"PDF copy failed.");}
   if(gen!==epoch)return;
-  photoFolder=result.folder;photoStatus=result.total?result.total+" documentation photo"+(result.total===1?"":"s")+" available in Drive.":"No documentation photos yet.";
+  if(failures.length){error="JSON backup saved. "+failures.join(" ");refresh();return;}
   lastSignature=sig;photoPending=false;error="";
-  say("Records and documentation backup saved");if(automatic)error="Automatic backup saved.";
+  say("Records, photos and accomplishments backup saved");if(automatic)error="Automatic backup saved.";
+
  }catch(e){if(gen===epoch){if(photoStatus.startsWith('Records backup saved')||photoStatus.startsWith('Photos '))photoStatus='JSON backup saved. Photo copy incomplete; tap Back up now to retry.';onFailure(e)}}
  finally{if(gen===epoch){busy=false;refresh()}}
 }
