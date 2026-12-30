@@ -4857,3 +4857,46 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 
 /* Selected present day: keep Calendar focused on scheduling; Daily Log owns full records. */
 #main[data-view=attendance] .calendar-open-log{display:flex;justify-content:flex-end;margin:0 0 10px}#main[data-view=attendance] .calendar-open-log .btn{min-height:40px;border-radius:16px;padding:8px 12px;gap:6px}#main[data-view=attendance] .calendar-open-log .btn svg{width:14px;height:14px}
+
+@media screen{
+ #main[data-view=weekly] .weekly-day-disclosure{padding:0;border-radius:17px}
+ #main[data-view=weekly] .weekly-day-disclosure>summary{list-style:none;cursor:pointer;padding:10px 12px;min-height:58px;border-radius:17px;gap:8px}
+ #main[data-view=weekly] .weekly-day-disclosure>summary::-webkit-details-marker{display:none}
+ #main[data-view=weekly] .weekly-day-disclosure>summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+ #main[data-view=weekly] .weekly-day-chevron{flex:0 0 15px;display:grid;place-items:center;color:var(--blue)}
+ #main[data-view=weekly] .weekly-day-chevron svg{width:15px;height:15px;transition:transform .18s ease}
+ #main[data-view=weekly] .weekly-day-disclosure[open] .weekly-day-chevron svg{transform:rotate(90deg)}
+ #main[data-view=weekly] .weekly-day-disclosure .weekly-expanded-details{padding:0 12px 10px;min-width:0}
+ #main[data-view=weekly] .weekly-day-disclosure .weekly-activity-list{margin:0}
+ #main[data-view=weekly] .weekly-day-disclosure .weekly-activity-list li:empty{display:none}
+ #main[data-view=weekly] .weekly-day-disclosure .weekly-empty-note{margin:7px 0 0;color:var(--muted);font-size:.72rem;line-height:1.4}
+ #main[data-view=weekly] .weekly-day-disclosure .weekly-report-action{display:flex;justify-content:flex-end;margin:8px 0 0}
+ #main[data-view=weekly] .weekly-day-disclosure .weekly-report-action .record-report-link{min-height:40px;padding:7px 10px;border-radius:14px;font-size:.75rem}
+ #main[data-view=weekly] .weekly-summary{padding:12px 13px;border-radius:19px}
+ #main[data-view=weekly] .weekly-summary>p.weekly-summary-metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:7px;padding:5px}
+ #main[data-view=weekly] .weekly-summary-metric{padding:8px 9px;gap:4px}
+ #main[data-view=weekly] .weekly-summary-metric:has(.rating-summary-value){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);border-radius:0;gap:8px}
+ #main[data-view=weekly] .weekly-summary>p.weekly-summary-detail{padding:8px 2px;gap:3px}
+ #main[data-view=weekly] .weekly-summary-foot{padding-top:7px;font-size:.71rem}
+ @media(max-width:340px){#main[data-view=weekly] .weekly-day-disclosure>summary{padding:9px 10px;gap:6px}#main[data-view=weekly] .weekly-date-icon{width:28px;height:28px;flex-basis:28px}#main[data-view=weekly] .weekly-summary-metric{padding:7px 6px}}
+ @media(prefers-reduced-motion:reduce){#main[data-view=weekly] .weekly-day-chevron svg{transition:none}}
+}
+@media print{.weekly-week-total{display:none!important}}
+
+@media screen{#main[data-view=weekly] .weekly-summary-metric:has(.rating-summary-value)::before{display:none}}
+
+.credits-timeline .credits-milestone-date,.credits-research-title .credits-research-date{font-size:.69rem;font-weight:600;line-height:1.35;color:var(--muted);margin:0;overflow-wrap:anywhere}
+
+.credits-person-photo{display:block;width:42px;height:42px;flex:0 0 42px;object-fit:cover;border-radius:50%;border:0;background:var(--panel)}.credits-person>span:last-child{overflow-wrap:anywhere}.credits-person small{line-height:1.35}@media(max-width:350px){.credits-person-photo{width:38px;height:38px;flex-basis:38px}}
+
+@media screen{
+ #main[data-view=about] .profile-group:has(>.release-check-status){padding:8px 11px;border-radius:21px}
+ #main[data-view=about] .profile-group:has(>.release-check-status)>.profile-row{padding:8px 5px;min-height:50px;gap:9px}
+ #main[data-view=about] .profile-group:has(>.release-check-status) .profile-row-icon{width:34px;height:34px;flex-basis:34px}
+ #main[data-view=about] .profile-group:has(>.release-check-status) .profile-row-icon svg{width:19px;height:19px}
+ #main[data-view=about] .profile-group:has(>.release-check-status) .profile-row-copy{gap:3px}
+ #main[data-view=about] .release-check-status{margin:1px 5px 5px 48px;padding:5px 8px;width:fit-content;max-width:calc(100% - 53px);font-size:.72rem;border-radius:10px;line-height:1.35}
+ #main[data-view=about] .release-notes{padding:9px 5px 5px;font-size:.78rem}
+ #main[data-view=about] .release-notes p{margin-top:4px;line-height:1.4}
+ @media(max-width:350px){#main[data-view=about] .profile-group:has(>.release-check-status){padding:7px 8px}#main[data-view=about] .profile-group:has(>.release-check-status) .profile-row-icon{width:32px;height:32px;flex-basis:32px}#main[data-view=about] .release-check-status{margin-left:46px;max-width:calc(100% - 51px)}}
+}
