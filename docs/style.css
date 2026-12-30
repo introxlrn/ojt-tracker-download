@@ -4900,3 +4900,8 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
  #main[data-view=about] .release-notes p{margin-top:4px;line-height:1.4}
  @media(max-width:350px){#main[data-view=about] .profile-group:has(>.release-check-status){padding:7px 8px}#main[data-view=about] .profile-group:has(>.release-check-status) .profile-row-icon{width:32px;height:32px;flex-basis:32px}#main[data-view=about] .release-check-status{margin-left:46px;max-width:calc(100% - 51px)}}
 }
+
+/* Work Logs manager: subtle padded circular actions, matched to Daily Log. */
+.log-manager .managed-log-actions>button{background:color-mix(in srgb,var(--ink) 6%,transparent)!important}.log-manager .managed-log-actions>button.delete{background:color-mix(in srgb,var(--danger) 8%,transparent)!important}
+
+.entry-status-field .status-readonly{cursor:default}.status-readonly-lock{color:var(--muted);display:grid;place-items:center;flex:0 0 14px}.status-readonly-lock svg{width:14px;height:14px}.status-readonly-hint{font-size:.68rem;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}

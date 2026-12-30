@@ -1,6 +1,8 @@
 # Tanaw
 
-**Latest v1.1.66:** Weekly Reports use a compact expandable preview per date, preserving full notes, session times, ratings, review and signed-week controls. Print table, rendered PDF text and XLSX data are unchanged. Credits include approved project milestones and research snapshot dates, with developer Laurine James C. Maraya and Sherilyn R. Valeriano as Co-developer · Testing & Feedback. Two approved, optimized portraits appear in Credits; no raw originals or photo metadata are included. The Version & Updates card is more compact. Attendance calculations and stored records are unchanged. Responsive browser tests passed; physical Android operation remains unverified.
+**Latest v1.1.67:** Credits introduce Silay, the existing kingfisher mascot. Calendar removes the redundant Present-day Daily Log shortcut and duplicate ordinary missing-day heading, date and description while retaining a compact Open log action, Daily Log tab, holiday information, closures and distinct before-start, future and setup warnings. Work-log manager actions have balanced padding; editable attendance status uses a real touch selection, locked state has a padlock and explanation, and Morning/Afternoon use appropriate sunrise/sun icons. Saved records, credit calculation, portraits, research and existing reports are unchanged. Responsive browser tests passed; physical Android operation remains unverified.
+
+**v1.1.66:** Weekly Reports use a compact expandable preview per date, preserving full notes, session times, ratings, review and signed-week controls. Print table, rendered PDF text and XLSX data are unchanged. Credits include approved project milestones and research snapshot dates, with developer Laurine James C. Maraya and Sherilyn R. Valeriano as Co-developer · Testing & Feedback. Two approved, optimized portraits appear in Credits; no raw originals or photo metadata are included. The Version & Updates card is more compact. Attendance calculations and stored records are unchanged. Responsive browser tests passed; physical Android operation remains unverified.
 
 **v1.1.65:** Reduced duplicate details in Attendance calendar: date/status, holiday context, approved schedule and date-specific Open Daily Log remain. Worked/credited-hour and work-log details remain in Daily Log. The assistant availability label and reminder card are more compact, with all existing routes and closure controls preserved. Attendance calculation and stored records are unchanged. Responsive browser tests passed; physical Android operation remains unverified.
 
@@ -36,11 +38,11 @@ Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-
 
 Tanaw is a lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.66)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.66)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.67)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.67)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
-- **Current assistant (v1.1.66):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
+- **Current assistant (v1.1.67):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
 
 - **Historical assistant reply exports (v1.1.55; superseded):** actual DOCX, XLSX, PPTX, visual PDF, TXT and CSV downloads generated locally. The visual PDF is readable but not selectable-text; real device Android file-picker saving needs verification.
 
@@ -59,10 +61,10 @@ Tanaw is a lightweight, offline-first internship tracker for students. Record at
 
 | Edition | Version | Availability |
 | --- | --- | --- |
-| Web | v201 | Latest published web edition |
-| Android | v1.1.66 | Latest signed installer (Android 8.0+) |
+| Web | v202 | Latest published web edition |
+| Android | v1.1.67 | Latest signed installer (Android 8.0+) |
 
-The dashboard progress card flips to a live clock and session timer, which work offline; hours count only after confirming the work log. The link and QR above download the same v1.1.66 installer. The current QR uses the permanent Tanaw.apk address; the original OJT_Tracker.apk address is retained as an identical copy. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
+The dashboard progress card flips to a live clock and session timer, which work offline; hours count only after confirming the work log. The link and QR above download the same v1.1.67 installer. The current QR uses the permanent Tanaw.apk address; the original OJT_Tracker.apk address is retained as an identical copy. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
 
 ### Install on Android
 
@@ -70,7 +72,7 @@ The dashboard progress card flips to a live clock and session timer, which work 
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tanaw account is not required.
 
-If you are using v1.1.65 or another compatible installation signed with the same Android key, install v1.1.66 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you are using v1.1.66 or another compatible installation signed with the same Android key, install v1.1.67 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 
