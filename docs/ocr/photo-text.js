@@ -1,118 +1,140 @@
-// Local OCR only. No automatic sending or remote OCR.
+// On-device attachment text extraction. No file or image is uploaded, and no automatic chat send.
 (() => {
- const base = new URL('./', document.currentScript.src), root = document.querySelector('#dialogContent');
+ 'use strict';
+ const base=new URL('./',document.currentScript.src), root=document.querySelector('#dialogContent');
  const tr=(a,b)=>window.OJTLocale?.language==='fil'?b:a;
- const mount=()=>{
-   const form=document.querySelector('#assistantChatForm');if(!form||form.querySelector('[data-attachment-mounted]'))return;
-   const menu=form.querySelector('.assistant-attachments');if(!menu)return;menu.dataset.attachmentMounted='';
-   const canRead=!!(window.Worker&&window.WebAssembly&&window.Tesseract);
-   const option=(key,title,sub,icon,handler,enabled=true)=>{
-    const btn=document.createElement('button');btn.type='button';btn.dataset.attachmentAction=key;
-    if(key==='photos')btn.dataset.ocrLab='';
-    btn.disabled=!enabled;
-    const sym=document.createElement('span');sym.className='attachment-icon';sym.innerHTML=ico(icon);
-    const copy=document.createElement('span');copy.className='attachment-copy';
-    const name=document.createElement('strong');name.textContent=title;const small=document.createElement('small');small.textContent=sub;copy.append(name,small);btn.append(sym,copy);menu.append(btn);
-    btn.addEventListener('click',()=>{if(form.getAttribute('aria-busy')!=='true')handler()});
-   };
-   const imageSub=canRead?tr('Read text on device','Basahin ang text sa device'):tr('Photo reader unavailable','Hindi available ang photo reader');
-   option('camera',tr('Camera','Camera'),imageSub,'camera',()=>open(form,'camera'),canRead);
-   option('photos',tr('Photos','Mga larawan'),imageSub,'image',()=>open(form,'photos'),canRead);
-   option('files',tr('Files','Mga file'),tr('TXT or CSV · local preview','TXT o CSV · lokal na preview'),'file',()=>openTextFile(form));
- };
- const openTextFile=form=>{
-   if(form.querySelector('.ocr-test-panel')||form.getAttribute('aria-busy')==='true')return;
-   form.querySelector('.assistant-quick').open=false;
-   const panel=document.createElement('section');panel.className='ocr-test-panel file-text-panel';panel.setAttribute('aria-label',tr('Read text file','Basahin ang text file'));
-   panel.innerHTML='<div class="ocr-test-head"><strong></strong><button type="button" data-cancel aria-label="Cancel">×</button></div><p class="ocr-test-privacy"></p><label class="ocr-file-picker"><span></span><small class="ocr-filename"></small><input class="ocr-file" type="file" accept=".txt,.csv,text/plain,text/csv" aria-label="Choose text or CSV file"></label><p class="ocr-test-status" role="status"></p><label for="file-text"></label><textarea id="file-text" maxlength="600" rows="8"></textarea><button type="button" class="ocr-primary" data-use disabled></button>';
-   panel.querySelector('strong').textContent=tr('Read text file','Basahin ang text file');
-   panel.querySelector('.ocr-test-privacy').textContent=tr('TXT and CSV only. Files stay on this device. Review and choose text before sending.','TXT at CSV lamang. Nananatili sa device ang file. Suriin muna ang text bago ipadala.');
-   panel.querySelector('.ocr-file-picker span').textContent=tr('Choose file','Pumili ng file');
-   panel.querySelector('.ocr-filename').textContent=tr('No file selected','Walang napiling file');
-   panel.querySelector('label[for=file-text]').textContent=tr('Review text','Suriin ang text');
-   const input=panel.querySelector('input'),out=panel.querySelector('textarea'),use=panel.querySelector('[data-use]'),status=panel.querySelector('.ocr-test-status');
-   use.textContent=tr('Use text','Gamitin ang text');
-   form.append(panel);
-   let disposed=false,sequence=0;
-   const close=()=>{disposed=true;sequence++;panel.remove();try{form.querySelector('.assistant-plus').focus()}catch{}};
-   panel.querySelector('[data-cancel]').onclick=close;
-   const obs=new MutationObserver(()=>{if(!panel.isConnected||!document.querySelector('#dialog').open){obs.disconnect();if(!disposed)close()}});obs.observe(document.querySelector('#dialog'),{attributes:true,subtree:true,childList:true});
-   input.onchange=async()=>{const id=++sequence;out.value='';use.disabled=true;status.textContent='';const f=input.files?.[0];if(!f)return;
-    if(!/\.(txt|csv)$/i.test(f.name)||f.size>1024*1024){status.textContent=tr('Choose a TXT or CSV file up to 1 MB.','Pumili ng TXT o CSV hanggang 1 MB.');input.value='';return}
-    try{const v=await f.text();if(disposed||id!==sequence)return;if(!v.trim()||/\u0000|\ufffd/.test(v))throw Error('not text');panel.querySelector('.ocr-filename').textContent=f.name;out.value=v.slice(0,600);use.disabled=!out.value.trim();status.textContent=v.length>600?tr('Preview limited to 600 characters. Select a smaller file or edit the preview.','Hanggang 600 character lang. Pumili ng mas maliit na file o i-edit ang preview.'):tr('Review before using.','Suriin bago gamitin.')}catch(e){if(!disposed&&id===sequence)status.textContent=tr('Could not read this text file.','Hindi mabasa ang file.')}
-   };
-   out.oninput=()=>use.disabled=!out.value.trim();
-   use.onclick=()=>{const q=form.elements.question,merged=[q.value.trim(),out.value.trim()].filter(Boolean).join('\n\n');if(merged.length>600){status.textContent=tr('Your draft exceeds 600 characters. Shorten the text.','Lampas 600 character. Paikliin ang text.');return}q.value=merged;q.dispatchEvent(new Event('input',{bubbles:true}));close();q.focus()};
-   input.click();
- };
- const prepareCanvas=(img,angle,max)=>{const scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),width=Math.round(img.naturalWidth*scale),height=Math.round(img.naturalHeight*scale);const c=document.createElement('canvas');c.width=angle%180?height:width;c.height=angle%180?width:height;const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.translate(c.width/2,c.height/2);ctx.rotate(Math.PI*angle/180);ctx.drawImage(img,-width/2,-height/2,width,height);return c};
- const open=(form,source)=>{
-   if(form.querySelector('.ocr-test-panel'))return;
-   if(form.getAttribute('aria-busy')==='true')return;
-   form.querySelector('.assistant-quick').open=false;
-   const panel=document.createElement('section');panel.className='ocr-test-panel';panel.setAttribute('aria-label',tr('Read text from photo','Basahin ang text sa larawan'));
-   panel.innerHTML='<div class="ocr-test-head"><strong></strong><button type="button" data-cancel aria-label="Cancel">×</button></div><p class="ocr-test-privacy"></p><label class="ocr-file-picker"><span>Choose photo</span><small class="ocr-filename">No photo selected</small><input class="ocr-file" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose photo"></label><img class="ocr-test-preview" alt="Selected photo preview" hidden><div class="ocr-test-actions"><button type="button" data-rotate disabled>↻ Rotate</button><button type="button" data-read class="ocr-primary" disabled>Read text</button></div><p class="ocr-test-status" role="status" aria-live="polite"></p><label for="ocr-text">Review extracted text</label><textarea id="ocr-text" maxlength="600" rows="5" placeholder="Review and edit before inserting"></textarea><div class="ocr-test-actions"><button type="button" data-use class="ocr-primary" disabled>Use text</button></div>';
-   panel.querySelector('strong').textContent=tr('Read text from photo','Basahin ang text sa larawan');
-   panel.querySelector('.ocr-test-privacy').textContent=tr('Offline text reader. The photo stays on this device. Review or remove private details before using text in chat.','Offline na pagbasa ng text. Nananatili sa device ang larawan. Suriin o alisin muna ang pribadong detalye bago gamitin sa chat.');
-   form.append(panel);
-   const filename=panel.querySelector('.ocr-filename'), input=panel.querySelector('input'), preview=panel.querySelector('img'), output=panel.querySelector('textarea'), status=panel.querySelector('.ocr-test-status'), read=panel.querySelector('[data-read]'), rotate=panel.querySelector('[data-rotate]'), use=panel.querySelector('[data-use]');
-   let file=null, url='', angle=0, job=0, worker=null, disposed=false, reading=false;
-   const say=s=>status.textContent=s;
-   const sync=()=>{read.disabled=!file||reading;rotate.disabled=!file||reading;use.disabled=reading||!output.value.trim();};
-   const release=()=>{if(url)URL.revokeObjectURL(url);url='';file=null;preview.removeAttribute('src');preview.hidden=true;output.value='';angle=0;filename.textContent=tr('No photo selected','Walang napiling larawan');};
-   const stop=()=>{++job;reading=false;const w=worker;worker=null;if(w)void w.terminate().catch(()=>{});sync()};
-   const close=()=>{disposed=true;stop();release();panel.remove();try{form.querySelector('.assistant-plus').focus()}catch{}};
-   panel.querySelector('[data-cancel]').onclick=close;
-   // If the parent conversation closes/replaces the form, invalidate in-flight work.
-   const observer=new MutationObserver(()=>{if(!panel.isConnected||!document.querySelector('#dialog').open){observer.disconnect();if(!disposed)close()}});
-   observer.observe(document.querySelector('#dialog'),{attributes:true,childList:true,subtree:true});
-   const choose=async(picked)=>{
-    stop();release();say('');if(!picked){sync();return}
-    if(!['image/jpeg','image/png','image/webp'].includes(picked.type)||picked.size>15*1024*1024){say(tr('Choose a JPG, PNG or WebP up to 15 MB.','Pumili ng JPG, PNG o WebP hanggang 15 MB.'));input.value='';sync();return}
-    const id=++job;const candidate=URL.createObjectURL(picked);const img=new Image();img.src=candidate;
-    try{await img.decode();if(disposed||id!==job){URL.revokeObjectURL(candidate);return}
-      if(img.naturalWidth*img.naturalHeight>25_000_000)throw Error('Image too large');
-      file=picked;url=candidate;filename.textContent=picked.name;preview.src=url;preview.hidden=false;preview.style.transform='none';say(tr('Photo ready. Tap Read text.','Handa ang larawan. Pindutin ang Read text.'));
-    }catch{URL.revokeObjectURL(candidate);if(id===job&&!disposed)say(tr('Could not read this photo. Choose another.','Hindi mabasa ang larawan. Pumili ng iba.'));}
-    sync();
-   };
-   input.onchange=()=>choose(input.files?.[0]);
-   const nativePicker=typeof OJTNative!=='undefined'&&typeof OJTNative.selectDocumentationPhoto==='function';
-   const launch=mode=>{
-    if(disposed||reading)return;
-    if(nativePicker){
-     if(window.OJTChatPhotoPending||(typeof docBusy!=='undefined'&&docBusy)){say(tr('Finish the open photo selection first.','Tapusin muna ang pagpili ng larawan.'));return}
-     say(tr('Opening photo picker…','Binubuksan ang pagpili ng larawan…'));
-     read.disabled=true;rotate.disabled=true;use.disabled=true;
-     window.OJTChatPhotoPending={consume(data){
-      if(disposed)return;
-      if(!data){say(tr('Photo selection canceled.','Kinansela ang pagpili ng larawan.'));sync();return}
-      try{if(typeof data!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(data)||data.length>21*1024*1024)throw Error('invalid');const raw=atob(data.split(',')[1]);const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));void choose(new File([bytes],'Photo.jpg',{type:'image/jpeg'}))}
-      catch{say(tr('Could not read this photo.','Hindi mabasa ang larawan.'));sync()}
-     }};
-     try{OJTNative.selectDocumentationPhoto(mode==='camera')}catch(e){window.OJTChatPhotoPending=null;say(tr('Photo picker unavailable.','Hindi available ang photo picker.'));sync()}
-    }else{input.value='';if(mode==='camera')input.setAttribute('capture','environment');else input.removeAttribute('capture');input.click()}
-   };
-   if(nativePicker){input.style.pointerEvents='none';panel.querySelector('.ocr-file-picker').addEventListener('click',e=>{e.preventDefault();launch('photos')});input.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();launch('photos')})}
-   rotate.onclick=async()=>{if(!file||reading)return;const id=job;angle=(angle+90)%360;const currentAngle=angle;output.value='';sync();say(tr('Rotated. Read text again.','Naikot. Basahin muli ang text.'));try{const img=new Image();img.src=url;await img.decode();if(disposed||job!==id||angle!==currentAngle)return;const c=prepareCanvas(img,currentAngle,640);preview.src=c.toDataURL('image/png');c.width=c.height=1;}catch{if(!disposed&&id===job)say('Preview rotation failed.')}}
-   output.oninput=sync;
-   read.onclick=async()=>{
-    if(!file||reading)return;const id=++job;reading=true;output.value='';sync();say(tr('Preparing local OCR…','Inihahanda ang offline OCR…'));
-    let w=null;try{
-     const img=new Image();img.src=url;await img.decode();if(disposed||id!==job)return;
-     const c=prepareCanvas(img,angle,2048);
-     w=await Tesseract.createWorker('eng',1,{workerPath:new URL('worker.min.js',base).href,corePath:new URL('tesseract-core-lstm.wasm.js',base).href,langPath:base.href,workerBlobURL:false,cacheMethod:'none',logger:m=>{if(!disposed&&id===job)say(tr('Reading on device… ','Binabasa sa device… ')+Math.round((m.progress||0)*100)+'%')}});
-     if(disposed||id!==job){await w.terminate();return}worker=w;
-     const result=await w.recognize(c);c.width=c.height=1;
-     if(disposed||id!==job)return;
-     const detected=result.data.text.trim();
-     if(!detected||result.data.confidence<35){say(tr('No readable text. Try a clearer, closer photo.','Walang malinaw na text. Subukang mas malapit at malinaw na larawan.'));return}
-     output.value=detected.slice(0,600);say(detected.length>600?tr('Only the first 600 characters fit. Review and select a shorter crop.','Hanggang 600 character lang. Suriin o gumamit ng mas maliit na crop.'):tr('Text extracted. Review accuracy before using.','Nakuhang text. Suriin ang accuracy bago gamitin.'));
-    }catch(e){if(!disposed&&id===job)say(tr('Offline OCR failed. Try another photo.','Hindi gumana ang offline OCR. Pumili ng ibang larawan.'))}
-    finally{if(w)await w.terminate().catch(()=>{});if(id===job&&!disposed){worker=null;reading=false;sync()}}
-   };
-   use.onclick=()=>{const text=output.value.trim(),draft=form.querySelector('textarea[name=question]');if(!text||reading||!draft)return;const merged=[draft.value.trim(),text].filter(Boolean).join('\n\n');if(merged.length>600){say(tr('Your draft and extracted text exceed 600 characters. Shorten the extracted text first.','Lampas 600 character ang draft at text. Paikliin muna ang text.'));return}draft.value=merged;draft.dispatchEvent(new Event('input',{bubbles:true}));close();draft.focus();};
-   sync();launch(source||'photos');
- };
+ const MAX_WIRE=600,MAX_PREVIEW=12000,MAX_FILE=8*1024*1024,MAX_XML=2*1024*1024,MAX_ZIP_TOTAL=40*1024*1024;
+ const states=new WeakMap();
+ const clean=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').replace(/\r\n?/g,'\n').trim();
+ function state(form){let s=states.get(form);if(!s){s={serial:0,worker:null,attachment:null,input:null};states.set(form,s)}return s}
+ function announce(form,english,filipino){if(form.isConnected)assistantChatStatus(form,tr(english,filipino))}
+ function stop(s){s.serial++;if(s.worker){const w=s.worker;s.worker=null;void w.terminate().catch(()=>{})}s.input?.remove();s.input=null}
+ function clear(form){const s=state(form);stop(s);s.attachment=null;form.querySelector('.assistant-attachment-chip')?.remove();form.querySelector('.assistant-attachment-preview')?.remove();if(form.isConnected)assistantComposerSync(form)}
+ const current=(form,s,id)=>s.serial===id&&form.isConnected&&document.querySelector('#dialog')?.open;
+ const isBusy=form=>state(form).attachment?.status==='reading';
+ const isReady=form=>state(form).attachment?.status==='ready'&&!!state(form).attachment.text;
+ function makeWire(form){
+  const a=state(form).attachment;if(!a)return null;
+  if(a.status!=='ready'||!a.text)return {error:tr('Wait for the attachment to finish reading.','Hintayin mabasa ang attachment.')};
+  const question=form.elements.question.value.trim()||tr('Explain the useful details in this internship attachment for my accomplishment report.','Ipaliwanag ang mahalagang detalye ng internship attachment para sa ulat ng mga nagawa ko.');
+  const head=question+'\n\nExplain using internship attachment text (possibly incomplete):\n';
+  const room=MAX_WIRE-head.length;if(room<24)return {error:tr('Shorten your question to leave room for attachment text.','Paikliin ang tanong upang magkasya ang attachment text.')};
+  let excerpt=a.text.slice(0,room); // Preserve question; keep any clipping explicit.
+  if(a.kind==='file'&&/\.csv$/i.test(a.name)&&a.text.length>room){const n=excerpt.lastIndexOf('\n');if(n>24)excerpt=excerpt.slice(0,n)}
+  return {wire:head+excerpt,excerpt,partial:!!a.clipped||a.text.length>excerpt.length};
+ }
+ function refresh(form){
+  const s=state(form),a=s.attachment,chip=form.querySelector('.assistant-attachment-chip');if(!chip||!a)return;
+  const label=chip.querySelector('[data-attachment-status]'),preview=chip.querySelector('[data-attachment-preview]');
+  if(a.status==='reading'){label.textContent=a.progress||tr('Reading on device…','Binabasa sa device…');preview.disabled=true;return}
+  if(a.status==='error'){label.textContent=a.error||tr('Unable to read','Hindi mabasa');preview.disabled=true;return}
+  const result=makeWire(form);label.textContent=result.error?result.error:result.partial?tr('Text excerpt · Send shares '+result.excerpt.length+' characters','Bahagi ng text · '+result.excerpt.length+' character ang ipapadala'):tr('Text ready · Send shares text only','Handa ang text · Text lang ang ipapadala');
+  preview.disabled=false;const editor=form.querySelector('.assistant-attachment-preview');if(editor){editor.querySelector('[data-preview-count]').textContent=result.error||tr(result.excerpt.length+' of '+a.text.length+' characters will be sent.','Ipapadala ang '+result.excerpt.length+' sa '+a.text.length+' character.')+(a.clipped?' '+tr('File preview is limited.','Limitado ang preview.'):'')}
+ }
+ function openPreview(form){
+  const s=state(form),a=s.attachment;if(!a||a.status!=='ready'||form.getAttribute('aria-busy')==='true')return;
+  const previous=form.querySelector('.assistant-attachment-preview');if(previous){previous.remove();return}
+  const pane=document.createElement('section');pane.className='assistant-attachment-preview';pane.setAttribute('aria-label',tr('Review attachment text','Suriin ang attachment text'));
+  const head=document.createElement('div'),label=document.createElement('strong'),done=document.createElement('button');
+  label.textContent=tr('Extracted text','Nakuhang text');done.type='button';done.textContent=tr('Done','Tapos');done.onclick=()=>{pane.remove();form.querySelector('[data-attachment-preview]')?.focus()};head.append(label,done);
+  const info=document.createElement('p');info.textContent=tr('Optional: edit the text before Send. Only the excerpt is shared, never the original photo or file.','Opsiyonal: i-edit ang text bago ipadala. Bahagi lang ng text ang ibabahagi, hindi ang orihinal na larawan o file.');
+  const edit=document.createElement('textarea');edit.rows=4;edit.maxLength=MAX_PREVIEW;edit.value=a.text;edit.setAttribute('aria-label',tr('Editable attachment text','Attachment text na maaaring i-edit'));
+  const count=document.createElement('small');count.dataset.previewCount='';pane.append(head,info,edit,count);
+  edit.oninput=()=>{a.text=edit.value;refresh(form);assistantComposerSync(form)};form.querySelector('.assistant-attachment-chip').after(pane);refresh(form);edit.focus();
+ }
+ function renderChip(form){
+  const a=state(form).attachment;if(!a)return;form.querySelector('.assistant-attachment-chip')?.remove();form.querySelector('.assistant-attachment-preview')?.remove();
+  const chip=document.createElement('div');chip.className='assistant-attachment-chip';chip.setAttribute('aria-live','polite');
+  const icon=document.createElement('span');icon.className='attachment-icon';icon.innerHTML=ico(a.kind==='photo'?'image':'file');
+  const copy=document.createElement('span');copy.className='attachment-chip-copy';const name=document.createElement('strong');name.textContent=a.name;const status=document.createElement('small');status.dataset.attachmentStatus='';copy.append(name,status);
+  const preview=document.createElement('button');preview.type='button';preview.dataset.attachmentPreview='';preview.textContent=tr('View','Tingnan');preview.onclick=()=>openPreview(form);preview.setAttribute('aria-label',tr('Review or edit attachment text','Suriin o i-edit ang attachment text'));
+  const remove=document.createElement('button');remove.type='button';remove.className='attachment-remove';remove.innerHTML=ico('x');remove.setAttribute('aria-label',tr('Remove attachment','Alisin ang attachment'));remove.onclick=()=>clear(form);
+  chip.append(icon,copy,preview,remove);form.querySelector('.assistant-compose-row').before(chip);refresh(form);assistantComposerSync(form);
+ }
+ function finish(form,s,id,raw,clipped=false){if(!current(form,s,id))return;let v=clean(raw);if(!v)throw Error('unreadable');s.attachment.text=v.slice(0,MAX_PREVIEW);s.attachment.clipped=clipped||v.length>MAX_PREVIEW;s.attachment.status='ready';refresh(form);assistantComposerSync(form)}
+ function fail(form,s,id,message){if(!current(form,s,id))return;s.attachment.status='error';s.attachment.error=message;refresh(form);assistantComposerSync(form)}
+ async function readPhoto(form,s,id,file){
+  if(!window.Worker||!window.WebAssembly||!window.Tesseract)throw Error('ocr');
+  if(!/^image\/(?:jpeg|png|webp|gif|bmp|heic|heif|avif)$/i.test(file.type)&&!(/\.(?:jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(file.name)&&!file.type))throw Error('image');
+  if(file.size>15*1024*1024)throw Error('size');
+  const url=URL.createObjectURL(file);let w=null,canvas=null;
+  try{
+   const img=new Image();img.src=url;await img.decode();if(!current(form,s,id))return;
+   if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>25_000_000)throw Error('size');
+   const scale=Math.min(1,2048/Math.max(img.naturalWidth,img.naturalHeight));canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   w=await Tesseract.createWorker('eng',1,{workerPath:new URL('worker.min.js',base).href,corePath:new URL('tesseract-core-lstm.wasm.js',base).href,langPath:base.href,workerBlobURL:false,cacheMethod:'none',logger:m=>{if(current(form,s,id)){s.attachment.progress=tr('Reading on device… ','Binabasa sa device… ')+Math.round((m.progress||0)*100)+'%';refresh(form)}}});
+   if(!current(form,s,id))return;s.worker=w;const result=await w.recognize(canvas);
+   if(!current(form,s,id))return;if(!result.data.text?.trim()||result.data.confidence<35)throw Error('unreadable');finish(form,s,id,result.data.text);
+  }finally{URL.revokeObjectURL(url);if(canvas)canvas.width=canvas.height=1;if(w)await w.terminate().catch(()=>{});if(s.worker===w)s.worker=null}
+ }
+ function openZip(bytes){
+  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),n=bytes.length;
+  const u16=o=>v.getUint16(o,true),u32=o=>v.getUint32(o,true);
+  if(n<22)throw Error('zip');let e=-1;for(let p=n-22;p>=Math.max(0,n-65557);p--)if(u32(p)===0x06054b50&&p+22+u16(p+20)===n){e=p;break}
+  if(e<0||u16(e+4)||u16(e+6))throw Error('zip');let count=u16(e+10),size=u32(e+12),start=u32(e+16);
+  if(!count||count>400||u16(e+8)!==count||start+size!==e||size>2*1024*1024)throw Error('zip');
+  const files=new Map(),decoder=new TextDecoder('utf-8',{fatal:true});let at=start,total=0;
+  for(let i=0;i<count;i++){
+   if(at+46>e||u32(at)!==0x02014b50)throw Error('zip');const flags=u16(at+8),method=u16(at+10),compressed=u32(at+20),original=u32(at+24),nameLen=u16(at+28),extra=u16(at+30),comment=u16(at+32),offset=u32(at+42),end=at+46+nameLen+extra+comment;
+   if(end>e||flags&1||u16(at+34)||offset+30>start||![0,8].includes(method)||compressed>MAX_FILE||original>MAX_ZIP_TOTAL||!nameLen)throw Error('zip');
+   const name=decoder.decode(bytes.subarray(at+46,at+46+nameLen));if(name.includes('\\')||name.startsWith('/')||name.split('/').includes('..')||/\u0000/.test(name)||files.has(name))throw Error('zip');
+   total+=original;if(total>MAX_ZIP_TOTAL)throw Error('size');if(/vbaProject|vbaData\.xml/i.test(name))throw Error('macro');
+   if(u32(offset)!==0x04034b50||u16(offset+8)!==method||u16(offset+6)&1)throw Error('zip');
+   const localName=u16(offset+26),localExtra=u16(offset+28),data=offset+30+localName+localExtra;
+   if(data+compressed>start||decoder.decode(bytes.subarray(offset+30,offset+30+localName))!==name)throw Error('zip');
+   files.set(name,{method,compressed,original,data,crc:u32(at+16)});at=end;
+  }
+  if(at!==e||!files.has('[Content_Types].xml'))throw Error('zip');
+  const crcTable=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;crcTable[i]=c>>>0}
+  function check(f,out){let crc=0xffffffff;for(const b of out)crc=crcTable[(crc^b)&255]^(crc>>>8);if(out.length!==f.original||((crc^0xffffffff)>>>0)!==f.crc)throw Error('zip');return decoder.decode(out)}
+  async function xml(name){const f=files.get(name);if(!f||f.original>MAX_XML)throw Error('size');const packed=bytes.subarray(f.data,f.data+f.compressed);if(f.method===0)return check(f,packed);
+   if(typeof DecompressionStream!=='function')throw Error('compression');
+   const read=new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();let len=0,parts=[];
+   try{while(true){const r=await read.read();if(r.done)break;len+=r.value.length;if(len>f.original||len>MAX_XML){await read.cancel();throw Error('size')}parts.push(r.value)}}
+   finally{read.releaseLock()}
+   const full=new Uint8Array(len);let p=0;for(const x of parts){full.set(x,p);p+=x.length}return check(f,full);
+  }
+  return {files,xml};
+ }
+ function safeXml(source){if(/<!DOCTYPE|<!ENTITY/i.test(source))throw Error('xml');const x=new DOMParser().parseFromString(source,'application/xml');if(x.getElementsByTagName('parsererror').length)throw Error('xml');return x}
+ function extractParagraphs(x,namespace){return Array.from(x.getElementsByTagNameNS(namespace,'p'),p=>Array.from(p.getElementsByTagNameNS(namespace,'t'),t=>t.textContent).join('')).filter(x=>x.trim()).join('\n')}
+ async function readDocument(file){
+  if(file.size>MAX_FILE)throw Error('size');
+  const ext=file.name.toLowerCase().split('.').pop();
+  if(ext==='txt'||ext==='csv'){const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());if(/\u0000/.test(text))throw Error('binary');return {text,clipped:false}}
+  if(ext!=='docx'&&ext!=='pptx')throw Error('unsupported');
+  const zip=openZip(new Uint8Array(await file.arrayBuffer())),parts=[];
+  const types=await zip.xml('[Content_Types].xml');safeXml(types);if(/macroEnabled/i.test(types))throw Error('macro');
+  if(ext==='docx'){if(!zip.files.has('word/document.xml'))throw Error('zip');const x=safeXml(await zip.xml('word/document.xml'));parts.push(extractParagraphs(x,'http://schemas.openxmlformats.org/wordprocessingml/2006/main'))}
+  else{const slides=[...zip.files.keys()].filter(k=>/^ppt\/slides\/slide\d+\.xml$/.test(k)).sort((a,b)=>Number(a.match(/slide(\d+)/)[1])-Number(b.match(/slide(\d+)/)[1]));
+   if(!slides.length||slides.length>100)throw Error('zip');for(let i=0;i<slides.length;i++){const x=safeXml(await zip.xml(slides[i]));const t=extractParagraphs(x,'http://schemas.openxmlformats.org/drawingml/2006/main');if(t)parts.push('Slide '+(i+1)+'\n'+t);if(parts.join('\n\n').length>MAX_PREVIEW)return {text:parts.join('\n\n'),clipped:i<slides.length-1}}
+  }
+  return {text:parts.join('\n\n'),clipped:false}
+ }
+ async function picked(form,file,kind){
+  if(!file||form.getAttribute('aria-busy')==='true')return;
+  const s=state(form);stop(s);const id=++s.serial;s.attachment={kind,name:file.name||tr('Photo','Larawan'),status:'reading',text:'',progress:'',clipped:false};renderChip(form);announce(form,'','');
+  try{if(kind==='photo')await readPhoto(form,s,id,file);else{const result=await readDocument(file);finish(form,s,id,result.text,result.clipped)}}
+  catch(e){const msg=e.message==='size'?tr('File or image is too large. Try a smaller one.','Masyadong malaki ang file o larawan. Pumili ng mas maliit.'):kind==='photo'?tr('No readable photo text. Try a clearer image.','Walang malinaw na text. Subukang mas malinaw ang larawan.'):tr('Unable to read this file. Use a valid TXT, CSV, DOCX or PPTX.','Hindi mabasa ang file. Gumamit ng wastong TXT, CSV, DOCX o PPTX.');fail(form,s,id,msg)}
+ }
+ function choose(form,mode){
+  if(form.getAttribute('aria-busy')==='true')return;
+  form.querySelector('.assistant-quick').open=false;const s=state(form);if(s.input)s.input.remove();
+  const input=document.createElement('input');input.type='file';input.className='assistant-hidden-file';input.tabIndex=-1;input.setAttribute('aria-hidden','true');
+  const isPhoto=mode!=='files';input.accept=isPhoto?'image/*':'.txt,.csv,.docx,.pptx,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation';
+  if(mode==='camera')input.setAttribute('capture','environment');
+  s.input=input;form.append(input);
+  const cleanup=()=>{if(s.input===input)s.input=null;input.remove()};input.addEventListener('cancel',cleanup,{once:true});input.addEventListener('change',()=>{const f=input.files?.[0];cleanup();if(f)void picked(form,f,isPhoto?'photo':'file')},{once:true});input.click();
+ }
+ function mount(){
+  const form=document.querySelector('#assistantChatForm');if(!form||form.querySelector('[data-attachment-mounted]'))return;
+  const menu=form.querySelector('.assistant-attachments');if(!menu)return;menu.dataset.attachmentMounted='';
+  const option=(key,title,sub,icon,fn)=>{const b=document.createElement('button');b.type='button';b.dataset.attachmentAction=key;const sym=document.createElement('span');sym.className='attachment-icon';sym.innerHTML=ico(icon);const c=document.createElement('span');c.className='attachment-copy';const h=document.createElement('strong');h.textContent=title;const p=document.createElement('small');p.textContent=sub;c.append(h,p);b.append(sym,c);b.onclick=e=>{e.stopPropagation();if(form.getAttribute('aria-busy')!=='true')fn()};return b};
+  function mainMenu(){menu.replaceChildren();menu.append(option('photo',tr('Photo','Larawan'),tr('Camera or gallery · read text','Camera o gallery · basahin ang text'),'image',photoMenu),option('files',tr('Files','Mga file'),tr('TXT, CSV, Word or PowerPoint','TXT, CSV, Word o PowerPoint'),'file',()=>choose(form,'files')))}
+  function photoMenu(){menu.replaceChildren();menu.append(option('camera',tr('Camera','Camera'),tr('Take a photo','Kumuha ng larawan'),'camera',()=>{choose(form,'camera');mainMenu()}),option('photos',tr('Photos','Mga larawan'),tr('Choose from gallery','Pumili sa gallery'),'image',()=>{choose(form,'photos');mainMenu()}),option('back',tr('Back','Bumalik'),tr('Attachment types','Mga uri ng attachment'),'chevron',mainMenu))}
+  mainMenu();form.querySelector('.assistant-quick').addEventListener('toggle',()=>{if(!form.querySelector('.assistant-quick').open)mainMenu()});
+  document.querySelector('#dialog').addEventListener('close',()=>clear(form),{once:true});
+ }
+ window.OJTAttachment={clear,isReady,isBusy,has:form=>!!state(form).attachment,compose:makeWire,refresh};
  new MutationObserver(mount).observe(root,{childList:true,subtree:true});mount();
 })();

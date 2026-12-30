@@ -4633,3 +4633,30 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 #main[data-view=attendance] .calendar-day{border-radius:11px}
 #main[data-view=attendance] .calendar-grid{column-gap:4px;row-gap:4px}
 @media(max-width:340px){#main[data-view=attendance] .calendar-grid{gap:3px}#main[data-view=attendance] .calendar-day{border-radius:9px}}
+
+/* Chat answer formatting and compact optional downloads. */
+#assistantChatForm .assistant-chat-composer{border-top:0}
+#assistantChatForm .assistant-chat-footer:has(small:empty):has(button[hidden]){display:none}
+#assistantChatForm .assistant-message-body h3{font-size:.88rem;font-weight:750;line-height:1.4;margin:12px 0 4px}
+#assistantChatForm .assistant-message-body h3:first-child{margin-top:2px}
+#assistantChatForm .assistant-message-body ul,#assistantChatForm .assistant-message-body ol{margin:7px 0 9px;padding-left:18px}
+#assistantChatForm .assistant-md-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:9px 0;border:1px solid var(--line);border-radius:12px}
+#assistantChatForm .assistant-md-table{border-collapse:collapse;width:max-content;min-width:100%;max-width:none;font-size:.74rem;line-height:1.45}
+#assistantChatForm .assistant-md-table th,#assistantChatForm .assistant-md-table td{padding:8px 10px;max-width:220px;min-width:75px;white-space:normal;overflow-wrap:anywhere;text-align:left;border-bottom:1px solid var(--line)}
+#assistantChatForm .assistant-md-table tr:last-child td{border-bottom:0}
+#assistantChatForm .assistant-md-table th{background:var(--surface2);font-weight:650;color:var(--ink)}
+#assistantChatForm .assistant-md-table td+td,#assistantChatForm .assistant-md-table th+th{border-left:1px solid var(--line)}
+#assistantChatForm .assistant-reply-downloads{margin:8px 0 0;max-width:100%}
+#assistantChatForm .assistant-reply-downloads summary{list-style:none;display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-size:.68rem;font-weight:620;min-height:30px;cursor:pointer}
+#assistantChatForm .assistant-reply-downloads summary::-webkit-details-marker{display:none}
+#assistantChatForm .assistant-reply-downloads summary svg{width:14px;height:14px;stroke-width:1.9}
+#assistantChatForm .assistant-reply-downloads>div{display:flex;gap:6px;flex-wrap:wrap}
+#assistantChatForm .assistant-reply-downloads button{font-size:.72rem;min-height:35px;padding:5px 9px;border-radius:11px;background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+
+/* Subtle OJT assistant halo. No layout or tap-target change. */
+.assistant-float{animation:ojt-assistant-halo 3.6s ease-in-out infinite}
+@keyframes ojt-assistant-halo{0%,100%{box-shadow:0 3px 12px #163c7a30,0 0 0 0 rgba(46,107,220,.08)}50%{box-shadow:0 5px 18px #245bc555,0 0 0 4px rgba(46,107,220,.14),0 0 14px 5px rgba(70,132,238,.19)}}
+.dark .assistant-float{animation-name:ojt-assistant-halo-dark}
+@keyframes ojt-assistant-halo-dark{0%,100%{box-shadow:0 3px 12px #0007,0 0 0 0 rgba(115,169,255,.13)}50%{box-shadow:0 4px 18px #0009,0 0 0 4px rgba(115,169,255,.21),0 0 14px 5px rgba(95,150,255,.30)}}
+.assistant-float.dragging{animation:none}
+@media(prefers-reduced-motion:reduce){.assistant-float,.dark .assistant-float{animation:none;box-shadow:0 3px 12px #163c7a30,0 0 0 3px rgba(46,107,220,.12)}}
