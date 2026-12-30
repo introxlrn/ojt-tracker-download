@@ -4215,15 +4215,18 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 
 /* Minimal repeat affordance, shared compact progress/timer card. */
 @media screen {
- .dashboard-flip .flip-icon-only{width:31px;height:31px;min-height:31px;padding:0;border:0;background:transparent;color:#fff;opacity:.63;border-radius:50%;margin:0;position:absolute;top:8px;right:9px;z-index:2}
- .dashboard-flip .flip-icon-only svg{width:17px;height:17px}
- .dashboard-flip .flip-icon-only:hover,.dashboard-flip .flip-icon-only:focus-visible{opacity:1;background:#ffffff16}
- .flip-session-dot{position:absolute;right:2px;top:2px;width:6px;height:6px;border-radius:50%;background:#b2f5d4;box-shadow:0 0 0 1px #194780}
- .dashboard-progress-face .flip-icon-only{position:absolute;top:8px;right:9px}
+ .dashboard-flip .flip-icon-only{width:32px;height:32px;min-height:32px;padding:0;border:0;background:transparent;color:#fff;opacity:1;border-radius:50%;margin:0;position:absolute;top:1px;right:3px;z-index:2}
+ .dashboard-flip .flip-icon-only::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#ffffff1c;pointer-events:none}
+ .dashboard-flip .flip-icon-only svg{width:13px;height:13px;position:relative;opacity:.66}
+ .dashboard-flip .flip-icon-only:hover,.dashboard-flip .flip-icon-only:focus-visible{background:transparent}
+ .dashboard-flip .flip-icon-only:hover::before,.dashboard-flip .flip-icon-only:focus-visible::before{background:#ffffff32}
+ .dashboard-flip .flip-icon-only:hover svg,.dashboard-flip .flip-icon-only:focus-visible svg{opacity:1}
+ .flip-session-dot{position:absolute;right:5px;top:5px;width:5px;height:5px;border-radius:50%;background:#b2f5d4;box-shadow:0 0 0 1px #194780}
+ .dashboard-progress-face .flip-icon-only{position:absolute;top:1px;right:3px}
  #main .dashboard-flip .dashboard-clock-face{min-height:0;gap:3px;padding:10px 14px}
  .dashboard-clock-face .flip-clock-header{min-height:15px;padding-right:31px}
  .dashboard-clock-face .flip-clock-header .eyebrow{font-size:.67rem}
- .dashboard-clock-face .flip-icon-only{top:4px}
+ .dashboard-clock-face .flip-icon-only{top:1px;right:3px}
  .dashboard-clock-face .live-clock-pair{gap:6px}
  .dashboard-clock-face .live-clock-pair>div{gap:1px}
  #main .dashboard-clock-face .live-estimate{gap:6px;margin:0}
@@ -4232,7 +4235,7 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  #main .dashboard-clock-face .live-estimate b{font-size:.76rem}
  #main .dashboard-clock-face .live-session-hint{font-size:.61rem;line-height:1.2}
  #main .dashboard-clock-face .live-session-actions .btn{min-height:30px;padding:5px 9px;font-size:.69rem;border-radius:9px}
- @media(max-width:330px){#main .dashboard-flip .dashboard-clock-face{padding:9px 11px}.dashboard-flip .flip-icon-only{top:5px;right:6px}.dashboard-clock-face .live-clock-value{font-size:.83rem}.dashboard-clock-face .live-timer-value{font-size:1.03rem}}
+ @media(max-width:330px){#main .dashboard-flip .dashboard-clock-face{padding:9px 11px}.dashboard-flip .flip-icon-only{top:1px;right:3px}.dashboard-clock-face .live-clock-value{font-size:.83rem}.dashboard-clock-face .live-timer-value{font-size:1.03rem}}
  .journal-draft-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
  .journal-draft-heading strong{min-width:0}
  .journal-draft-mode{display:inline-flex;align-items:center;flex-shrink:0;background:var(--blue-soft);color:var(--blue);padding:4px 7px;border-radius:999px;font-size:.64rem;font-weight:650;white-space:nowrap}
