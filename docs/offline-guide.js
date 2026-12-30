@@ -1,7 +1,7 @@
 'use strict';
 const GUIDE_SEEN='ojt-track-offline-welcome-v2';
 const guidePages=[
- {title:'Your journey starts here.',kicker:'YOUR INTERNSHIP COMPANION',desc:'Track your 486-hour internship from one organized dashboard. Set up your approved internship details before logging hours.',type:'welcome',button:'Get started',note:'No Tracker account needed · Works offline'},
+ {title:'Your journey starts here.',kicker:'YOUR INTERNSHIP COMPANION',desc:'Track your 486-hour internship with a live clock and session timer. Set up your approved internship details before logging hours.',type:'welcome',button:'Get started',note:'No Tracker account needed · Works offline'},
  {title:'Make every hour count.',kicker:'ATTENDANCE',desc:'Log your actual morning and afternoon shifts, along with daily accomplishments. Breaks are excluded automatically.',type:'log',button:'Continue',note:'Your records stay on this device'},
  {title:'See how close you are.',kicker:'PROGRESS',desc:'Know your remaining hours and projected finish based on your approved schedule, working days and holidays.',type:'progress',button:'Continue',note:'Based on your recorded hours'},
  {title:'Stay ready for completion.',kicker:'REPORTS & REQUIREMENTS',desc:'Track documents before, during and after OJT. Prepare your reports for supervisor review and keep secure backups.',type:'report',button:'Start tracking',note:'Set up your internship, then open the dashboard'}

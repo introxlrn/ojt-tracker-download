@@ -13,7 +13,7 @@ function create(token,request=fetch){
  async function call(endpoint,options={}){
    const u=new URL(endpoint);if(u.protocol!=="https:"||u.hostname!=="www.googleapis.com"||u.port||u.username||u.password)throw Error("Invalid Drive endpoint.");
    const res=await request(endpoint,{...options,redirect:"error",credentials:"omit",cache:"no-store",headers:{...options.headers,Authorization:"Bearer "+token}});
-   if(!res.ok){let m="Google Drive request failed ("+res.status+").";if(res.status===400){const operation=u.pathname.startsWith("/upload/")?"file upload":u.pathname.endsWith("/files")&&options.method==="POST"?"folder creation":u.pathname.endsWith("/files")?"folder/file lookup":"file access";m="Google Drive rejected the "+operation+" (400). Local records are safe.";}if(res.status===401)m="Google Drive connection expired. Reconnect to continue.";if(res.status===403)m="Google Drive access or quota is restricted.";if(res.status===429)m="Google Drive is busy. Try again later.";throw new DriveError(res.status,m)}
+   if(!res.ok){let m="Google Drive request failed ("+res.status+").";if(res.status===400){const operation=u.pathname.startsWith("/upload/")?"file upload":u.pathname.endsWith("/files")&&options.method==="POST"?"folder creation":u.pathname.endsWith("/files")?"folder/file lookup":"file access";m="Google Drive rejected the "+operation+" (400). Local records are safe.";}if(res.status===401)m="Google Drive connection expired. Reconnect to continue.";if(res.status===403)m="Google Drive denied access or quota. If using a school/work account, its administrator may restrict third-party access.";if(res.status===429)m="Google Drive is busy. Try again later.";throw new DriveError(res.status,m)}
    return res;
  }
  async function list(q,fields="nextPageToken,files(id,name,modifiedTime,size,mimeType,appProperties)",limit=100){
@@ -25,29 +25,71 @@ function create(token,request=fetch){
   }
   return files.slice(0,limit);
  }
- async function account(){const r=await(await call(url(BASE+'/about',{fields:'user(displayName,emailAddress,permissionId)'}))).json();if(!r.user||!r.user.permissionId)throw Error('Unable to verify the connected Drive account.');return r.user}
+ let ownerPermissionId="";const verifiedOwnedFolders=new Set();
+ const privacyFields="id,shared,ownedByMe,driveId,trashed,parents,permissionIds,permissions(id,type,role)";
+ async function account(){const r=await(await call(url(BASE+'/about',{fields:'user(displayName,emailAddress,permissionId)'}))).json();if(!r.user||!r.user.permissionId)throw Error('Unable to verify the connected Drive account.');ownerPermissionId=String(r.user.permissionId);return r.user}
+ // Missing booleans are not proof of privacy. Re-read metadata and accept
+ // only positive evidence: explicit private status, or a verified owner-only ACL.
+ function unsafe(row){return row?.shared===true||row?.ownedByMe===false||!!row?.driveId||row?.trashed===true||Array.isArray(row?.permissionIds)&&row.permissionIds.length>1||Array.isArray(row?.permissions)&&row.permissions.some(p=>p.role!=="owner"||p.type!=="user")}
+ async function privacyStatus(row,owned=false){
+  if(!goodId(row?.id))return "unknown";
+  if(unsafe(row))return "shared";
+  if(row.shared===false&&(owned||row.ownedByMe===true))return "private";
+  let meta;
+  try{meta=await(await call(url(BASE+"/files/"+encodeURIComponent(row.id),{fields:privacyFields}))).json()}
+  catch(e){if(e?.status===403||e?.status===404)return "unknown";throw e}
+  if(meta?.id!==row.id)return "unknown";
+  if(unsafe(meta))return "shared";
+  const permissions=Array.isArray(meta.permissions)?meta.permissions:null,ids=Array.isArray(meta.permissionIds)?meta.permissionIds:null;
+  if(permissions?.some(p=>p.role!=="owner"||p.type!=="user"))return "shared";
+  if(ids&&ids.length>1)return "shared";
+  if(meta.shared===false&&(owned||meta.ownedByMe===true))return "private";
+  if(!ownerPermissionId)await account();
+  const ownerOnly=permissions?.length===1&&String(permissions[0].id)===ownerPermissionId;
+  const idsOnly=ids?.length===1&&String(ids[0])===ownerPermissionId;
+  if(ids?.length&& !idsOnly)return "shared";
+  if(ownerOnly&&(!ids||idsOnly)||idsOnly&&meta.ownedByMe===true&&(!permissions||ownerOnly))return "private";
+  return "unknown";
+ }
+ async function requirePrivate(id){if(!goodId(id))throw Error("Invalid backup folder.");const status=await privacyStatus({id},verifiedOwnedFolders.has(id));if(status!=="private")throw Error(status==="shared"?"Backup folder is shared. Open Google Drive, set Manage access to Restricted and remove other shared access before reconnecting.":"Drive could not confirm folder privacy. Retry connection or check Manage access. Local records are safe.")}
+ async function verifyNewFolder(row){
+  for(let attempt=0;attempt<3;attempt++){
+   const status=await privacyStatus(row,true);
+   if(status==="private"){verifiedOwnedFolders.add(row.id);return true}
+   if(status==="shared")return false;
+   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,attempt?500:200));
+  }
+  return false;
+ }
+ async function choosePrivate(rows,subject){
+  let unknown=false;
+  for(const row of [...rows].sort((a,b)=>String(a.createdTime).localeCompare(String(b.createdTime)))){
+   const status=await privacyStatus(row,true);if(status==="private"){verifiedOwnedFolders.add(row.id);return row.id;}if(status==="unknown")unknown=true;
+  }
+  if(rows.length)throw Error(unknown?subject+" privacy could not be confirmed. Check Drive Manage access and reconnect. Local records are safe.":subject+" is shared. Set Manage access to Restricted and remove other shared access in Drive before reconnecting.");
+  return "";
+ }
  async function ensureFolder(){
   const rows=await list("'me' in owners and trashed = false and mimeType = "+qlit(MIME)+" and appProperties has { key='trackerFolder' and value="+qlit(MARKER)+" }","nextPageToken,files(id,name,createdTime,appProperties,shared)",100);
-  const valid=rows.filter(x=>goodId(x.id)&&x.shared===false).sort((a,b)=>String(a.createdTime).localeCompare(String(b.createdTime)));
-  if(valid.length)return valid[0].id;
-  if(rows.length)throw Error('The existing Tracker folder is shared or could not be confirmed private. Change its Drive sharing settings before reconnecting.');
-  const res=await call(url(BASE+"/files",{fields:"id,name"}),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:FOLDER,mimeType:MIME,appProperties:{trackerFolder:MARKER}})});
-  const result=await res.json();if(!goodId(result.id))throw Error("Drive folder creation could not be verified.");return result.id;
+  const valid=await choosePrivate(rows,"The existing Tracker folder");
+  if(valid)return valid;
+  const res=await call(url(BASE+"/files",{fields:"id,name,shared,ownedByMe,driveId"}),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:FOLDER,mimeType:MIME,appProperties:{trackerFolder:MARKER}})});
+  const result=await res.json();if(!goodId(result.id)||!await verifyNewFolder(result))throw Error("New backup folder privacy could not be verified. Check Drive Manage access and reconnect. No records uploaded.");return result.id;
  }
  async function backupFiles(folder){
   if(!goodId(folder))throw Error("Invalid backup folder.");
   return (await list("'me' in owners and trashed = false and "+qlit(folder)+" in parents and appProperties has { key='trackerBackup' and value="+qlit(MARKER)+" }")).filter(x=>goodId(x.id)&&Number(x.size)>0&&Number(x.size)<=MAX);
  }
  async function upload(folder,body,operationId){
-  if(!goodId(folder)||!goodId(operationId))throw Error("Invalid backup identity.");
+  if(!goodId(folder)||!goodId(operationId))throw Error("Invalid backup identity.");await requirePrivate(folder);
   const blob=new Blob([body],{type:"application/json"});if(blob.size<2||blob.size>MAX)throw Error("Backup exceeds app size limit.");
-  const old=(await list("'me' in owners and trashed = false and "+qlit(folder)+" in parents and appProperties has { key='trackerOperation' and value="+qlit(operationId)+" }")).find(x=>goodId(x.id)&&Number(x.size)===blob.size);
-  if(old)return old;
+  const old=(await list("'me' in owners and trashed = false and "+qlit(folder)+" in parents and appProperties has { key='trackerOperation' and value="+qlit(operationId)+" }","nextPageToken,files(id,name,modifiedTime,size,mimeType,appProperties,shared,ownedByMe,driveId)")).find(x=>goodId(x.id)&&Number(x.size)===blob.size);
+  if(old&&await privacyStatus(old,true)==="private")return old;
   const name="OJT_Backup_"+new Date().toISOString().replace(/[:.]/g,"-")+"_"+operationId.slice(-8)+".json";
-  const start=await call(url(UPLOAD+"/files",{uploadType:"resumable",fields:"id,name,modifiedTime,size"}),{method:"POST",headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":"application/json","X-Upload-Content-Length":String(blob.size)},body:JSON.stringify({name,mimeType:"application/json",parents:[folder],appProperties:{trackerBackup:MARKER,trackerOperation:operationId}})});
+  const start=await call(url(UPLOAD+"/files",{uploadType:"resumable",fields:"id,name,modifiedTime,size,shared,ownedByMe,driveId"}),{method:"POST",headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":"application/json","X-Upload-Content-Length":String(blob.size)},body:JSON.stringify({name,mimeType:"application/json",parents:[folder],appProperties:{trackerBackup:MARKER,trackerOperation:operationId}})});
   const loc=start.headers.get("Location");if(!loc)throw Error("Drive did not return an upload session.");
   const result=await(await call(uploadLocation(loc),{method:"PUT",headers:{"Content-Type":"application/json"},body:blob})).json();
-  if(!goodId(result.id)||Number(result.size)!==blob.size)throw Error("Drive upload could not be verified.");return result;
+  if(!goodId(result.id)||Number(result.size)!==blob.size||await privacyStatus(result,true)!=="private")throw Error("Drive upload or file privacy could not be verified. Local records are safe.");return result;
  }
  async function download(folder,id){
   const rows=await backupFiles(folder);const file=rows.find(x=>x.id===id);if(!file)throw Error("Backup is not in your Tracker folder.");
@@ -55,14 +97,13 @@ function create(token,request=fetch){
  }
 
  async function taggedFolder(parent,name,key,value){
-  if(!goodId(parent)||!['trackerPhotoFolder','trackerPhotoDate','trackerReportsFolder'].includes(key))throw Error('Invalid documentation folder.');
+  if(!goodId(parent)||!['trackerPhotoFolder','trackerPhotoDate','trackerReportsFolder'].includes(key))throw Error('Invalid documentation folder.');await requirePrivate(parent);
   const q="'me' in owners and trashed = false and "+qlit(parent)+" in parents and mimeType = "+qlit(MIME)+" and appProperties has { key="+qlit(key)+" and value="+qlit(value)+" }";
   const rows=await list(q,"nextPageToken,files(id,name,createdTime,shared,appProperties)",100);
-  const valid=rows.filter(x=>goodId(x.id)&&x.shared===false).sort((a,b)=>String(a.createdTime).localeCompare(String(b.createdTime)));
-  if(valid.length)return valid[0].id;
-  if(rows.length)throw Error("A backup subfolder is shared. Make it private before copying files.");
-  const result=await(await call(url(BASE+"/files",{fields:"id,name,shared"}),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,mimeType:MIME,parents:[parent],appProperties:{[key]:value}})})).json();
-  if(!goodId(result.id)||result.shared!==false)throw Error("Private backup subfolder could not be verified.");return result.id;
+  const valid=await choosePrivate(rows,"The backup subfolder");
+  if(valid)return valid;
+  const result=await(await call(url(BASE+"/files",{fields:"id,name,shared,ownedByMe,driveId"}),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,mimeType:MIME,parents:[parent],appProperties:{[key]:value}})})).json();
+  if(!goodId(result.id)||!await verifyNewFolder(result))throw Error("New backup subfolder privacy could not be verified. Check Drive Manage access and reconnect.");return result.id;
  }
  async function photoRoot(folder){return taggedFolder(folder,"Documentation Photos","trackerPhotoFolder",MARKER)}
  function jpegBlob(raw){
@@ -85,13 +126,13 @@ function create(token,request=fetch){
     if(!goodId(p.id))throw Error("Invalid documentation photo identity.");
     const image=jpegBlob(p.data),bytes=await image.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join("");
     const photoId=p.id.length<=100?p.id:Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p.id))),n=>n.toString(16).padStart(2,"0")).join("");
-    const same=photos.find(x=>x.shared===false&&Array.isArray(x.parents)&&x.parents.includes(day)&&x.appProperties?.trackerPhotoId===photoId&&x.appProperties?.trackerPhotoHash===hash&&Number(x.size)===image.size);
-    if(same){reused++;progress(copied+reused,total);continue;}
+    const same=photos.find(x=>Array.isArray(x.parents)&&x.parents.includes(day)&&x.appProperties?.trackerPhotoId===photoId&&x.appProperties?.trackerPhotoHash===hash&&Number(x.size)===image.size);
+    if(same&&await privacyStatus(same,true)==="private"){reused++;progress(copied+reused,total);continue;}
     const name=date+"_Photo_"+String(i+1).padStart(2,"0")+"_"+p.id.slice(-8)+".jpg",metadata={name,mimeType:"image/jpeg",parents:[day],description:String(p.caption||"").slice(0,240),appProperties:{trackerPhoto:MARKER,trackerPhotoId:photoId,trackerPhotoHash:hash}};
     const start=await call(url(UPLOAD+"/files",{uploadType:"resumable",fields:"id,name,size,shared,mimeType"}),{method:"POST",headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":"image/jpeg","X-Upload-Content-Length":String(image.size)},body:JSON.stringify(metadata)});
     const loc=start.headers.get("Location");if(!loc)throw Error("Drive did not return a photo upload session.");
     const result=await(await call(uploadLocation(loc),{method:"PUT",headers:{"Content-Type":"image/jpeg"},body:image})).json();
-    if(!goodId(result.id)||Number(result.size)!==image.size||result.shared!==false||result.mimeType!=="image/jpeg")throw Error("Photo copy could not be verified. Retry backup.");
+    if(!goodId(result.id)||Number(result.size)!==image.size||await privacyStatus(result,true)!=="private"||result.mimeType!=="image/jpeg")throw Error("Photo copy could not be verified. Retry backup.");
     copied++;photos.push({...result,parents:[day],appProperties:metadata.appProperties});progress(copied+reused,total);
    }
   }
@@ -101,15 +142,15 @@ function create(token,request=fetch){
   if(!goodId(folder)||!/^[a-f0-9]{64}$/.test(reportId)||!/^\d{4}-\d{2}-\d{2}$/.test(generatedDate)||typeof build!=='function')throw Error("Invalid accomplishments report identity.");
   const root=await taggedFolder(folder,"Accomplishment Reports","trackerReportsFolder",MARKER);
   const rows=await list("'me' in owners and trashed = false and "+qlit(root)+" in parents and mimeType = 'application/pdf' and appProperties has { key='trackerReportHash' and value="+qlit(reportId)+" }","nextPageToken,files(id,name,size,mimeType,shared,parents,appProperties)",100);
-  const reused=rows.find(x=>goodId(x.id)&&x.shared===false&&x.mimeType==="application/pdf"&&x.parents?.includes(root)&&Number(x.size)>0&&Number(x.size)<=24*1024*1024&&x.appProperties?.trackerReport===MARKER);
-  if(reused)return {folder:root,file:reused.id,reused:true};
+  const reused=rows.find(x=>goodId(x.id)&&x.mimeType==="application/pdf"&&x.parents?.includes(root)&&Number(x.size)>0&&Number(x.size)<=24*1024*1024&&x.appProperties?.trackerReport===MARKER);
+  if(reused&&await privacyStatus(reused,true)==="private")return {folder:root,file:reused.id,reused:true};
   if(rows.length)throw Error("An existing accomplishments report is shared or cannot be verified private.");
   const pdf=await build();if(!(pdf instanceof Blob)||pdf.type!=="application/pdf"||pdf.size<32||pdf.size>24*1024*1024||await pdf.slice(0,5).text()!=="%PDF-")throw Error("Invalid accomplishments PDF.");
   const name="Accomplishments_"+generatedDate+"_"+reportId.slice(0,10)+".pdf",meta={name,mimeType:"application/pdf",parents:[root],appProperties:{trackerReport:MARKER,trackerReportHash:reportId}};
   const start=await call(url(UPLOAD+"/files",{uploadType:"resumable",fields:"id,name,size,shared,mimeType"}),{method:"POST",headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":"application/pdf","X-Upload-Content-Length":String(pdf.size)},body:JSON.stringify(meta)});
   const loc=start.headers.get("Location");if(!loc)throw Error("Drive did not return a PDF upload session.");
   const file=await(await call(uploadLocation(loc),{method:"PUT",headers:{"Content-Type":"application/pdf"},body:pdf})).json();
-  if(!goodId(file.id)||Number(file.size)!==pdf.size||file.shared!==false||file.mimeType!=="application/pdf")throw Error("Accomplishments PDF copy could not be verified.");
+  if(!goodId(file.id)||Number(file.size)!==pdf.size||await privacyStatus(file,true)!=="private"||file.mimeType!=="application/pdf")throw Error("Accomplishments PDF copy could not be verified.");
   return {folder:root,file:file.id,reused:false};
  }
  return {account,ensureFolder,backupFiles,upload,download,photoRoot,copyDocumentation,copyAccomplishments};

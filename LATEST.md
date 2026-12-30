@@ -1,11 +1,15 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.32 · Web v167
+Android v1.1.33 · Web v168
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.32)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.33)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
+
+Live Philippine clock and local session timer on Dashboard and Daily Log. Start/finish, review before saving, estimated additional credit and projected completion, with smooth progress animation and no automatic credit. Existing 486-hour target and 8-hour daily limit unchanged. Unconfirmed browser backups receive a gentle weekly check; migration guide and Drive privacy copy corrected.
+
+Google Drive privacy verification now re-reads file metadata and accepts positive owner-only permission evidence when Google omits the sharing flag. Shared or unverified destinations remain blocked; existing folders or sharing settings are not changed.
 
 Weekly chart uses contrasting blue session shades and matching legend colors.
 
