@@ -1,5 +1,7 @@
 # Latest Tanaw release
 
+v1.1.59 (Android code 162, Web build 194; 7.79 MB APK) — Updated the About/Credits story, research context, developer and early-tester acknowledgment and matching landing footer. The official download and native share filename are now Tanaw.apk. The previous OJT_Tracker.apk URL remains an identical signed compatibility copy for existing links and QR codes. New branded QR points to Tanaw.apk; no package, signing identity, stored data, notification or forecast calculation changes. Browser layout/credits checks and strict native release-link allowlist tests passed; physical Android sharing still needs device verification.
+
 v1.1.58 (Android code 161, Web build 193; 7.79 MB APK) — Visual polish: the floating Tanaw AI Assistant has a subtle blue glow without a border, and the navbar kingfisher is circular without a box/outline. Existing actions, features, forecast, saved data, Android package and signing identity are unchanged. Responsive browser checks passed; physical Android operation still needs device testing.
 
 v1.1.57 (Android code 160, Web build 192; 7.79 MB APK) — Renamed the existing OJT Time Tracker app to Tanaw, with the approved blue kingfisher logo/launcher, Tanaw AI Assistant, updated App Lock and native notifications. Existing package, signing identity, records, official link and QR destination remain unchanged. Optional TANAW experimental comparison in the existing Planner. The local worker evaluates an externally trained Gradient Boosting candidate against a historical LastObserved baseline; the baseline performed better (external test MAE 3.10 vs 4.99 percentage points, 556 eligible rows), and the operational TANAW forecast and attendance calculations stay unchanged. This is not validated VSU completion accuracy. The comparison opens only on request, requires sufficient eligible history, and sends no data to an external service. No raw training rows/IDs, new permissions or paid service. [Source attribution, license and limits](docs/TANAW-MODEL-ATTRIBUTION.md). Responsive browser and regression checks passed; physical Android operation still needs device testing.
@@ -30,13 +32,13 @@ New offline English / Filipino (Tagalog) interface selection in App Settings. Th
 
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
-Android v1.1.58 · Web v193
+Android v1.1.59 · Web v194
 
 Online journal drafting now uses SEA-LION with explicit Waray/Filipino/English handling and English formal report review; untranslatable/ambiguous drafts fail safely. Local cleanup is clearly offline and does not translate. Dashboard returns to a compact icon-only repeat affordance; Photo Documentation Back sits above the heading and Print/PDF is inside the Photo Records header.
 
 Photo Documentation opens the newest successfully saved image automatically, with numbered slide position, tap/swipe navigation, and matching Delete-left/Edit-right actions. Cancelled uploads keep the prior photo and caption.
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.58)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.59)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
