@@ -1,5 +1,7 @@
 # Latest OJT Time Tracker release
 
+v1.1.55 (Android code 158, Web build 190; 7.66 MB APK) — Assistant replies can be downloaded locally as real Word (.docx), Excel (.xlsx), PowerPoint (.pptx), visual PDF, text (.txt), or CSV files. Editable Office document formats are generated without paid APIs; the visual PDF is readable but its rendered text is not selectable. Browser export and simulated Android document-picker payloads passed all six format tests; actual Android file saving still needs device verification. Existing speech, privacy, attachment, attendance, and app-lock features are retained.
+
 v1.1.54 (Android code 157, Web build 189; 7.65 MB APK) — Adds local selectable-text PDF extraction alongside supported document and image attachments, a native Photos picker when available, and an editable speech draft. On-device recognition is attempted first; optional Android speech may use the phone’s speech provider over the internet only after explicit consent. Audio is not sent to Tracker AI. Installed offline text-to-speech voices vary by phone. Chat saving/deletion and status display have been refined. The signed APK, local browser/OCR/PDF tests and mocked speech interface passed; physical mic, camera, speech language support and PDF import on Android need device verification. Scanned PDF pages do not have selectable text; use image OCR or enter their text manually.
 
 v1.1.45 — Simplified dashboard: redundant OJT Assistant insight card removed. The floating chat, local proactive warnings and existing notification inbox remain active. The original OJT logo, vertical right-edge drag, curved compact chat composer, collapsible quick questions and inline responses replace redundant surfaces. Clearer TANAW guidance explains automatic recalculation and confirmed absences. Photo Documentation back control now follows the same theme-aware circular surface as profile navigation. Documentation capacity is tuned to 45 MiB of compressed photos (roughly 183 photos at 250 KB each for 61 workdays), retaining up to 2048px and higher JPEG quality while preserving the existing 64 MiB backup limit. Original photos remain unchanged; compression is not lossless. Accomplishment Report uses clear Translate to English and Format offline labels, without promising invented or generated content. No added interface or AI cost. Chat context excludes progress-bearing turns after opt-out.
@@ -20,13 +22,13 @@ New offline English / Filipino (Tagalog) interface selection in App Settings. Th
 
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
-Android v1.1.54 · Web v189
+Android v1.1.55 · Web v190
 
 Online journal drafting now uses SEA-LION with explicit Waray/Filipino/English handling and English formal report review; untranslatable/ambiguous drafts fail safely. Local cleanup is clearly offline and does not translate. Dashboard returns to a compact icon-only repeat affordance; Photo Documentation Back sits above the heading and Print/PDF is inside the Photo Records header.
 
 Photo Documentation opens the newest successfully saved image automatically, with numbered slide position, tap/swipe navigation, and matching Delete-left/Edit-right actions. Cancelled uploads keep the prior photo and caption.
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.54)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.55)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
