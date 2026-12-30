@@ -55,3 +55,12 @@
   padding-inline:1px;
  }
 }
+
+/* A compact release-note list next to the installer, not an additional navigation step. */
+.welcome-page .landing-whatsnew{margin:20px 0 0;padding:14px 0 0;border-top:1px solid var(--border,#dce2ec);min-width:0}
+.welcome-page .landing-whatsnew h2{font-size:.9rem;font-weight:750;line-height:1.4;margin:0 0 9px;color:inherit;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.welcome-page .landing-whatsnew h2 .landing-new-version{font-size:.69rem;line-height:1.1;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:999px;padding:5px 8px;white-space:nowrap;font-weight:700}
+.welcome-page .landing-whatsnew ul{padding:0;margin:0;display:grid;gap:7px;list-style:none}
+.welcome-page .landing-whatsnew li{display:grid;grid-template-columns:6px minmax(0,1fr);align-items:start;gap:9px;font-size:.78rem;line-height:1.48;color:var(--muted);overflow-wrap:anywhere}
+.welcome-page .landing-whatsnew li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);margin-top:.52em}
+@media(max-width:320px){.welcome-page .landing-whatsnew{margin-top:16px;padding-top:12px}.welcome-page .landing-whatsnew li{font-size:.75rem}}
