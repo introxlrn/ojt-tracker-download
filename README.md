@@ -1,6 +1,8 @@
 # Tanaw
 
-**Latest v1.1.57:** Tanaw is the new app name and approved blue kingfisher branding for the existing OJT Time Tracker installation, not a separate app. Package, signing identity, existing records and official download link remain compatible. Optional TANAW experimental model comparison in the Planner. The existing operational forecast is unchanged. The comparison runs locally only after expansion and sufficient eligible history; it is an external remote-internship research experiment, not a validated VSU completion forecast. The simple LastObserved baseline outperformed the trained Gradient Boosting candidate on its external holdout. [Model attribution and evidence](docs/TANAW-MODEL-ATTRIBUTION.md). No raw dataset rows, personal identifiers, record uploads, paid services or new permissions.
+**Latest v1.1.58:** compact, circular kingfisher navbar icon and a subtle blue glow around the floating Tanaw AI Assistant (no outline). This is a visual-only update; the forecasting logic, account/backup compatibility and Android package remain unchanged.
+
+**v1.1.57:** Tanaw is the new app name and approved blue kingfisher branding for the existing OJT Time Tracker installation, not a separate app. Package, signing identity, existing records and official download link remain compatible. Optional TANAW experimental model comparison in the Planner. The existing operational forecast is unchanged. The comparison runs locally only after expansion and sufficient eligible history; it is an external remote-internship research experiment, not a validated VSU completion forecast. The simple LastObserved baseline outperformed the trained Gradient Boosting candidate on its external holdout. [Model attribution and evidence](docs/TANAW-MODEL-ATTRIBUTION.md). No raw dataset rows, personal identifiers, record uploads, paid services or new permissions.
 
 Refined live session actions: balanced Discard and Finish/Review buttons with matching curves, aligned sizing, contrast and focus. Existing timer and shared flip-card footprint unchanged.
 
@@ -18,11 +20,11 @@ Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-
 
 Tanaw is a lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.57)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.57)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.58)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.58)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
-- **Current assistant (v1.1.57):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
+- **Current assistant (v1.1.58):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
 
 - **Historical assistant reply exports (v1.1.55; superseded):** actual DOCX, XLSX, PPTX, visual PDF, TXT and CSV downloads generated locally. The visual PDF is readable but not selectable-text; real device Android file-picker saving needs verification.
 
@@ -41,10 +43,10 @@ Tanaw is a lightweight, offline-first internship tracker for students. Record at
 
 | Edition | Version | Availability |
 | --- | --- | --- |
-| Web | v192 | Latest published web edition |
-| Android | v1.1.57 | Latest signed installer (Android 8.0+) |
+| Web | v193 | Latest published web edition |
+| Android | v1.1.58 | Latest signed installer (Android 8.0+) |
 
-The dashboard progress card flips to a live clock and session timer, which work offline; hours count only after confirming the work log. The link and QR above download the same v1.1.57 installer. The QR uses the permanent direct APK address. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
+The dashboard progress card flips to a live clock and session timer, which work offline; hours count only after confirming the work log. The link and QR above download the same v1.1.58 installer. The QR uses the permanent direct APK address. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
 
 ### Install on Android
 
@@ -52,7 +54,7 @@ The dashboard progress card flips to a live clock and session timer, which work 
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tanaw account is not required.
 
-If you are using v1.1.56 or another compatible installation signed with the same Android key, install v1.1.57 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you are using v1.1.57 or another compatible installation signed with the same Android key, install v1.1.58 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 

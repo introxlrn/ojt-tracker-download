@@ -4724,3 +4724,11 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 .share-actions{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
 .share-actions .btn,.share-link-card>.btn{min-width:0;white-space:normal;overflow-wrap:normal;text-align:center}
 @media(max-width:350px){.share-actions{grid-template-columns:minmax(0,1fr)}.share-qr-card,.share-link-card{padding-inline:12px}.share-link-card input{max-width:100%}}
+
+/* Tanaw launcher polish: a circular, borderless bird; glow only, with keyboard focus kept. */
+.assistant-float,.dark .assistant-float{border:0;box-shadow:0 3px 14px rgba(57,125,240,.32),0 0 20px rgba(57,125,240,.19)}
+@keyframes ojt-assistant-halo{0%,100%{box-shadow:0 3px 12px rgba(46,107,220,.24),0 0 16px rgba(70,132,238,.18)}50%{box-shadow:0 5px 18px rgba(46,107,220,.35),0 0 22px 3px rgba(70,132,238,.23)}}
+@keyframes ojt-assistant-halo-dark{0%,100%{box-shadow:0 3px 14px rgba(95,150,255,.30),0 0 16px rgba(95,150,255,.22)}50%{box-shadow:0 5px 19px rgba(95,150,255,.40),0 0 24px 3px rgba(115,169,255,.28)}}
+@media(prefers-reduced-motion:reduce){.assistant-float,.dark .assistant-float{animation:none;box-shadow:0 3px 12px rgba(46,107,220,.30),0 0 16px rgba(70,132,238,.18)}}
+.topbar .navbar-brand-lockup .tanaw-navbar-logo,.welcome-brand .navbar-brand-lockup .tanaw-navbar-logo{width:32px;height:32px;flex:0 0 32px;aspect-ratio:1;box-shadow:none;border:0;border-radius:50%;overflow:hidden;clip-path:circle(50%);object-fit:cover}
+@media(max-width:350px){.topbar .navbar-brand-lockup .tanaw-navbar-logo,.welcome-brand .navbar-brand-lockup .tanaw-navbar-logo{width:28px;height:28px;flex-basis:28px}}
