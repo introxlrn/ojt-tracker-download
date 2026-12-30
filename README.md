@@ -4,7 +4,7 @@ Refined live session actions: balanced Discard and Finish/Review buttons with ma
 
 TANAW adds an offline, constraint-aware empirical Monte Carlo forecast (768 seeded paths), approved schedule capacity and deadline-risk guidance in the existing Planner. Requires eligible historical days for simulated estimates; sparse data and unknown future calendar are explicit. Simulated date ranges are not empirically validated confidence intervals. No attendance or approved schedule edits, no provider costs. Synthetic functional tests passed; empirical predictive accuracy requires consented real records and separate evaluation.
 
-Conversational online OJT AI guidance supports Filipino, Waray and English follow-ups; optional verified progress shares only aggregate credited minutes. Arithmetic is computed deterministically and distinguishes minimum workdays at the daily cap from scheduled completion. Chat is session-only, cleared on App Lock; no automated record changes. Online availability depends on the existing free AI quota.
+The OJT AI Assistant combines local proactive guidance, TANAW forecasts and optional system-focused online conversations. Local condition checks and verified arithmetic do not require an online model. Online conversation uses only prompts and explicitly permitted bounded aggregate context; no raw records or credentials are included automatically. Chat history is session-only and cleared on App Lock. No automatic record edits. Online availability depends on the shared free AI quota.
 
 Profile now has individual Frequently Asked Questions and System Updates rows. Removed the redundant app tour link from System Updates while keeping welcome onboarding and developer credits. The app and landing version are aligned.
 
@@ -16,7 +16,7 @@ Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-
 
 A lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.43)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.43)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.44)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.44)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
@@ -34,9 +34,9 @@ A lightweight, offline-first internship tracker for students. Record attendance,
 | Edition | Version | Availability |
 | --- | --- | --- |
 | Web | v178 | Latest published web edition |
-| Android | v1.1.43 | Latest signed installer (Android 8.0+) |
+| Android | v1.1.44 | Latest signed installer (Android 8.0+) |
 
-The dashboard progress card flips to a live clock and session timer, which work offline; hours count only after confirming the work log. The link and QR above download the same v1.1.43 installer. The QR uses the permanent direct APK address. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
+The dashboard progress card flips to a live clock and session timer, which work offline; hours count only after confirming the work log. The link and QR above download the same v1.1.44 installer. The QR uses the permanent direct APK address. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
 
 ### Install on Android
 
@@ -44,7 +44,7 @@ The dashboard progress card flips to a live clock and session timer, which work 
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tracker account is not required.
 
-If you are using the newer app (1.0.91–1.1.35), install v1.1.43 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you are using the newer app (1.0.91–1.1.35), install v1.1.44 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 

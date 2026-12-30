@@ -1,5 +1,7 @@
 # Latest OJT Time Tracker release
 
+v1.1.44 — Proactive OJT Assistant: local contextual monitoring, automatic actionable inbox warnings, floating draggable chat with history held only in memory, safe navigation suggestions and opt-in aggregate context. TANAW forecast details are collapsed, chronological evidence and calendar-capped calculations verified, and duplicated setup guidance removed. The 27B SEA-LION model remains the validated free online service; the app refuses unrelated questions and calculates progress locally.
+
 Refined live session actions: balanced Discard and Finish/Review buttons with matching curves, aligned sizing, contrast and focus. Existing timer and shared flip-card footprint unchanged.
 
 TANAW adds an offline, constraint-aware empirical Monte Carlo forecast (768 seeded paths), approved schedule capacity and deadline-risk guidance in the existing Planner. Requires eligible historical days for simulated estimates; sparse data and unknown future calendar are explicit. Simulated date ranges are not empirically validated confidence intervals. No attendance or approved schedule edits, no provider costs. Synthetic functional tests passed; empirical predictive accuracy requires consented real records and separate evaluation.
@@ -14,13 +16,13 @@ New offline English / Filipino (Tagalog) interface selection in App Settings. Th
 
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
-Android v1.1.43 · Web v178
+Android v1.1.44 · Web v179
 
 Online journal drafting now uses SEA-LION with explicit Waray/Filipino/English handling and English formal report review; untranslatable/ambiguous drafts fail safely. Local cleanup is clearly offline and does not translate. Dashboard returns to a compact icon-only repeat affordance; Photo Documentation Back sits above the heading and Print/PDF is inside the Photo Records header.
 
 Photo Documentation opens the newest successfully saved image automatically, with numbered slide position, tap/swipe navigation, and matching Delete-left/Edit-right actions. Cancelled uploads keep the prior photo and caption.
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.43)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.44)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)

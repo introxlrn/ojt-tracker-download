@@ -60,8 +60,8 @@
   const capacity=Math.max(0,Math.floor(Number(capacityMinutes)||0)),remaining=forecastResult.remainingMinutes;
   const shortfall=Math.max(0,remaining-capacity),base={capacityMinutes:capacity,remainingMinutes:remaining,shortfallMinutes:shortfall,probability:null,reached:null,pathCount:forecastResult.pathCount};
   if(remaining===0)return {...base,status:'complete'};
-  if(shortfall>0)return {...base,status:'impossible'};
   if(!calendarKnown||!validDate(deadlineDate)||deadlineDate>forecastResult.horizonEnd)return {...base,status:'calendar-unknown'};
+  if(shortfall>0)return {...base,status:'impossible'};
   if(forecastResult.status!=='simulated')return {...base,status:'sparse'};
   const reached=forecastResult.completionDates.filter(d=>d<=deadlineDate).length;
   return {...base,status:reached/forecastResult.pathCount<.8?'at-risk':'feasible',reached,probability:reached/forecastResult.pathCount};
