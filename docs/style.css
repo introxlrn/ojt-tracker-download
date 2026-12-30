@@ -4001,7 +4001,7 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  #main[data-view=documentation]>.doc-page-heading{display:flex;flex-direction:column;align-items:stretch;gap:6px}
  #main[data-view=documentation] .doc-page-title{display:flex!important;align-items:center;gap:8px;min-width:0}
  #main[data-view=documentation] .doc-page-title h1{margin:0;min-width:0;font-size:clamp(1.12rem,4.8vw,1.5rem);line-height:1.2;overflow-wrap:anywhere}
- .doc-back-arrow{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;padding:0;background:var(--blue-soft);color:var(--blue);border-radius:50%;box-shadow:none}
+ .doc-back-arrow{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;padding:0;background:var(--panel);color:var(--blue);border:1px solid var(--line);border-radius:50%;box-shadow:none}.doc-page-back .doc-back-arrow{flex-basis:42px;width:42px;height:42px;min-width:42px;border:0}.doc-back-arrow:hover{background:var(--panel);border-color:var(--blue)}@media(max-width:850px){.doc-page-back .doc-back-arrow{flex-basis:40px;width:40px;height:40px;min-width:40px}}
  .doc-back-arrow svg{width:19px;height:19px}
  #main[data-view=documentation]>.doc-page-heading p{margin:0;line-height:1.45}
  #main[data-view=documentation]>.doc-print-single{display:flex;justify-content:flex-end;margin-bottom:10px}
@@ -4352,15 +4352,8 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 .assistant-float[hidden]{display:none!important}.assistant-float svg{width:24px;height:24px}.assistant-float.dragging{cursor:grabbing;transition:none;transform:scale(1.05)}.assistant-float:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .dark .assistant-float{background:#3670df}
 @media(max-width:849px){.assistant-float{right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
-.assistant-insight-card{display:grid;gap:8px;min-width:0;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:12px;margin:0 0 12px}
-.assistant-insight-head{display:flex;align-items:center;gap:9px;min-width:0}.assistant-insight-avatar,.assistant-head-avatar{display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);width:34px;height:34px;flex:0 0 34px;border-radius:13px}
-.assistant-insight-avatar svg,.assistant-head-avatar svg{width:19px;height:19px}
-.assistant-insight-head>div{display:grid;gap:2px;min-width:0;flex:1}.assistant-insight-head strong{font-size:.84rem}.assistant-insight-head small{font-size:.65rem;line-height:1.3}
-.assistant-insight-ask{border:1px solid var(--line);background:var(--blue-soft);color:var(--blue);padding:6px 10px;border-radius:12px;font-size:.72rem;font-weight:700;min-height:32px;white-space:nowrap}
-.assistant-insight-summary{color:var(--muted);font-size:.72rem;line-height:1.4;margin:0}
-.assistant-insight-row{width:100%;display:grid;grid-template-columns:8px minmax(0,1fr) 14px;align-items:start;gap:8px;text-align:left;border-top:1px solid var(--line);padding:7px 0 0;min-width:0}
-.assistant-insight-row>span:nth-child(2){display:grid;gap:2px;min-width:0}.assistant-insight-row strong{font-size:.76rem;line-height:1.3}.assistant-insight-row small{font-size:.68rem;line-height:1.35;overflow-wrap:anywhere}.assistant-insight-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:4px}.assistant-insight-row.is-warning .assistant-insight-dot{background:var(--orange,#ca8500)}
-.assistant-insight-row svg{width:14px;height:14px;color:var(--blue);align-self:center}.assistant-insight-row:hover strong{color:var(--blue)}
+.assistant-head-avatar{display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);width:34px;height:34px;flex:0 0 34px;border-radius:13px}
+.assistant-head-avatar svg{width:19px;height:19px}
 #dialog.assistant-chat-dialog{width:min(560px,calc(100% - 26px));height:min(740px,92dvh);max-width:100%;max-height:92dvh;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:24px}
 #dialog.assistant-chat-dialog #dialogContent{height:100%;min-height:0;overflow:hidden;padding:0}
 #assistantChatForm{height:100%;min-height:0;display:flex;flex-direction:column;gap:0;overflow:hidden;background:var(--panel)}
@@ -4401,8 +4394,47 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 .assistant-clear-link{color:var(--danger);font-size:.77rem;font-weight:650;align-self:flex-start;padding:8px 2px}
 .assistant-privacy-card{border:1px solid var(--line);border-radius:15px;padding:12px;background:var(--panel);display:grid;gap:5px}.assistant-privacy-card strong{font-size:.84rem}.assistant-privacy-card p{font-size:.77rem;line-height:1.55;color:var(--muted)}
 @media(max-width:699px){#dialog.assistant-chat-dialog{width:100%;max-width:none;height:var(--assistant-view-height,100dvh);max-height:var(--assistant-view-height,100dvh);border-radius:0;border:0;margin:0}.assistant-chat-head{padding:10px 11px}.assistant-head-avatar{width:30px;height:30px;flex-basis:30px}}
-@media(max-width:340px){.assistant-chat-head{gap:4px;padding:9px 8px}.assistant-head-title h2{font-size:.86rem}.assistant-head-title small{font-size:.60rem}.assistant-head-icon{width:28px;height:30px;flex-basis:28px}.assistant-head-avatar{width:26px;height:26px;flex-basis:26px}.assistant-head-avatar svg{width:15px;height:15px}.assistant-chat-composer{padding-inline:8px}.assistant-insight-card{padding:10px}.assistant-insight-ask{padding-inline:6px;font-size:.68rem}.assistant-chat-bubble{padding:8px 10px}}
+@media(max-width:340px){.assistant-chat-head{gap:4px;padding:9px 8px}.assistant-head-title h2{font-size:.86rem}.assistant-head-title small{font-size:.60rem}.assistant-head-icon{width:28px;height:30px;flex-basis:28px}.assistant-head-avatar{width:26px;height:26px;flex-basis:26px}.assistant-head-avatar svg{width:15px;height:15px}.assistant-chat-composer{padding-inline:8px}.assistant-chat-bubble{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.assistant-typing i{animation:none!important}.assistant-float{transition:none!important}}
-@media print{.assistant-float,.assistant-insight-card,#dialog.assistant-chat-dialog{display:none!important}}
+@media print{.assistant-float,#dialog.assistant-chat-dialog{display:none!important}}
 
 #dialog.assistant-offline .assistant-head-title small i{background:var(--muted)}
+
+/* OJT conversation design: original logo, right-edge launcher, readable inline replies. */
+.assistant-float{border-radius:50%;background:#fff;border:2px solid #245bc5;box-shadow:0 3px 12px #163c7a30;padding:0;overflow:hidden}
+.dark .assistant-float{background:#fff;border-color:#6292f1}
+.assistant-brand-logo{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.assistant-float .assistant-brand-logo{transform:scale(1.12)}
+.assistant-float.dragging{transform:none}
+.assistant-head-avatar,.assistant-message-avatar,.assistant-welcome-avatar{border-radius:50%;background:#fff;border:1px solid var(--line);overflow:hidden}
+.assistant-head-avatar{width:38px;height:38px;flex-basis:38px}
+.assistant-chat-head{padding:12px 14px;gap:8px;background:var(--panel)}
+.assistant-head-title h2{font-weight:760;letter-spacing:-.025em}
+.assistant-head-icon{border-radius:50%;min-height:34px;height:34px}
+#assistantChatForm .assistant-chat-messages{background:var(--panel);padding:16px 15px 12px;gap:18px}
+.assistant-chat-row.from-assistant{align-items:flex-start;gap:8px}
+.assistant-message-avatar{width:26px;height:26px;flex:0 0 26px;margin:0}
+#assistantChatForm .assistant-chat-bubble.from-assistant{border:0;background:transparent;padding:0 0 0 0;max-width:calc(100% - 34px);border-radius:0;flex:1}
+#assistantChatForm .assistant-chat-bubble.from-user{background:var(--blue-soft);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 6px 18px;padding:9px 12px;max-width:88%}
+#assistantChatForm .assistant-chat-bubble.from-user small{color:var(--blue)}
+.assistant-chat-bubble.from-assistant>small{color:var(--blue);font-size:.68rem}
+.assistant-message-body p{line-height:1.55;font-size:.83rem}
+.assistant-message-actions button{border-radius:999px;background:transparent;color:var(--blue);min-height:31px}
+.assistant-chat-composer{padding:9px 12px max(10px,env(safe-area-inset-bottom,0px));gap:8px}
+.assistant-quick{margin:0;padding:0;background:transparent;border:0;min-width:0}
+.assistant-quick summary{display:flex;align-items:center;justify-content:space-between;list-style:none;font-size:.7rem;color:var(--blue);font-weight:650;padding:3px 2px;cursor:pointer}
+.assistant-quick summary::-webkit-details-marker{display:none}.assistant-quick summary svg{width:13px;height:13px}.assistant-quick[open] summary svg{transform:rotate(90deg)}
+.assistant-suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;overflow:visible;margin-top:4px;padding:0}
+.assistant-suggestions button{white-space:normal;min-width:0;overflow-wrap:anywhere;text-align:left;border-radius:12px;padding:7px 9px;line-height:1.2;min-height:32px;background:var(--blue-soft)}
+.assistant-compose-row{grid-template-columns:minmax(0,1fr) 42px;gap:7px}
+#assistantChatForm textarea[name=question]{resize:none;border-radius:24px;min-height:42px;height:42px;padding:11px 13px;background:var(--bg)}
+.assistant-send{border-radius:50%;width:42px;height:42px;min-height:42px}
+.assistant-typing{border:0;background:transparent;margin-left:34px;padding:8px 0}
+.assistant-chat-footer:has(small:empty) {display:none}
+@media(max-width:340px){.assistant-chat-head{padding:9px 8px;gap:5px}.assistant-head-avatar{width:30px;height:30px;flex-basis:30px}.assistant-head-icon{min-height:32px;height:32px;width:29px;flex-basis:29px}#assistantChatForm .assistant-chat-messages{padding:12px 9px;gap:15px}.assistant-message-avatar{width:22px;height:22px;flex-basis:22px}#assistantChatForm .assistant-chat-bubble.from-assistant{max-width:calc(100% - 30px)}.assistant-suggestions button{font-size:.67rem;padding:6px 7px}}
+
+@media screen{.dark .icon.doc-back-arrow,.dark .doc-page-back .icon.doc-back-arrow{background:var(--panel)}.dark .icon.doc-back-arrow:hover{background:var(--panel)}}
+
+/* Clear report tools: balanced, readable, no clipped labels. */
+#entryForm .journal-ai-actions{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:7px;align-items:stretch}#entryForm .journal-ai-actions .btn{min-width:0;min-height:43px;border-radius:18px;white-space:normal;line-height:1.25;text-align:center;justify-content:center;font-size:.76rem;padding:7px 8px}.journal-ai-actions .btn svg{flex:0 0 15px;width:15px;height:15px}
+@media(max-width:340px){#entryForm .journal-ai-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#entryForm .journal-ai-actions .btn{font-size:.70rem;padding:7px 5px}}

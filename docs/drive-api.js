@@ -125,7 +125,7 @@ function create(token,request=fetch){
  }
  async function photoRoot(folder){return taggedFolder(folder,"Documentation Photos","trackerPhotoFolder",MARKER)}
  function jpegBlob(raw){
-  if(typeof raw!=="string"||raw.length>262144||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(raw))throw Error("Invalid documentation image.");
+  if(typeof raw!=="string"||raw.length>336000||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(raw))throw Error("Invalid documentation image.");
   const bytes=Uint8Array.from(atob(raw.slice(23)),c=>c.charCodeAt(0));
   if(bytes[0]!==255||bytes[1]!==216||bytes[2]!==255)throw Error("Invalid JPEG data.");
   return new Blob([bytes],{type:"image/jpeg"});
