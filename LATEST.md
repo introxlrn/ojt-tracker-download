@@ -1,5 +1,7 @@
 # Latest Tanaw release
 
+v1.1.62 (Android code 165, Web build 197; 7.81 MB APK) — Aligned schedule and credited-hour cards, with right-aligned record actions as simple frameless icons. Touch areas and keyboard focus remain available; all four record action routes preserved. The AI welcome artwork is borderless with a soft black downward shadow, and the chat title/status align next to the bird. Duplicate credit details are consolidated into expandable credited-hours summaries, and Google Drive uses a friendlier display label without changing folder identity or backup operations. Attendance and report logic, saved records, Android package and signing identity unchanged. Responsive browser alignment/action tests passed; physical Android operation remains unverified.
+
 v1.1.61 (Android code 164, Web build 196; 7.81 MB APK) — Separate Time In and Time Out, persisted active-session draft, direct completion without a mandatory report form, optional per-session work reports with attendance and historical notes preserved, seven-day Daily Log pagination, and clearer local-storage/backup disclosures. Completed attendance uses the existing credit calculation and approved schedule/closure guards. Signed weeks remain protected; prior-day revisions require a correction reason. Full exports remain independent of pagination. Offline browser regression scenarios, actual file download tests, and signed artifact verification passed. Native Android package, signing identity and permissions remain unchanged; physical device operation still needs verification.
 
 v1.1.60 (Android code 163, Web build 195; 7.80 MB APK) — Refined brand headers, chat and native App Lock with original transparent Kingfisher artwork, compact attendance details, report action placement and information disclosures. The floating assistant retains subtle glow and improved spacing. Existing official credits and Tanaw.apk/legacy aliases remain synchronized. No changes to attendance calculation, forecasts, App Lock authentication behavior, package, signing identity or stored data. Responsive browser matrix and actual native compilation passed; physical Android visual/biometric operation remains unverified.
@@ -36,13 +38,13 @@ New offline English / Filipino (Tagalog) interface selection in App Settings. Th
 
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
-Android v1.1.61 · Web v196
+Android v1.1.62 · Web v197
 
 Online journal drafting now uses SEA-LION with explicit Waray/Filipino/English handling and English formal report review; untranslatable/ambiguous drafts fail safely. Local cleanup is clearly offline and does not translate. Dashboard returns to a compact icon-only repeat affordance; Photo Documentation Back sits above the heading and Print/PDF is inside the Photo Records header.
 
 Photo Documentation opens the newest successfully saved image automatically, with numbered slide position, tap/swipe navigation, and matching Delete-left/Edit-right actions. Cancelled uploads keep the prior photo and caption.
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.61)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.62)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
