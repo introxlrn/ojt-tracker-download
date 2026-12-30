@@ -3,13 +3,13 @@
  'use strict';
  const base=new URL('./',document.currentScript.src), root=document.querySelector('#dialogContent');
  const tr=(a,b)=>window.OJTLocale?.language==='fil'?b:a;
- const MAX_WIRE=600,MAX_PREVIEW=12000,MAX_FILE=8*1024*1024,MAX_XML=2*1024*1024,MAX_ZIP_TOTAL=40*1024*1024;
+ const MAX_WIRE=5000,MAX_PREVIEW=12000,MAX_FILE=8*1024*1024,MAX_XML=2*1024*1024,MAX_ZIP_TOTAL=40*1024*1024;
  const states=new WeakMap();
  const clean=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').replace(/\r\n?/g,'\n').trim();
- function state(form){let s=states.get(form);if(!s){s={serial:0,worker:null,attachment:null,input:null};states.set(form,s)}return s}
+ function state(form){let s=states.get(form);if(!s){s={serial:0,worker:null,pdfTask:null,attachment:null,input:null};states.set(form,s)}return s}
  function announce(form,english,filipino){if(form.isConnected)assistantChatStatus(form,tr(english,filipino))}
- function stop(s){s.serial++;if(s.worker){const w=s.worker;s.worker=null;void w.terminate().catch(()=>{})}s.input?.remove();s.input=null}
- function clear(form){const s=state(form);stop(s);s.attachment=null;form.querySelector('.assistant-attachment-chip')?.remove();form.querySelector('.assistant-attachment-preview')?.remove();if(form.isConnected)assistantComposerSync(form)}
+ function stop(s){s.serial++;if(s.worker){const w=s.worker;s.worker=null;void w.terminate().catch(()=>{})}if(s.pdfTask){const task=s.pdfTask;s.pdfTask=null;void task.destroy().catch(()=>{})}s.input?.remove();s.input=null}
+ function clear(form,expectedId){const s=state(form);if(expectedId!==undefined&&s.attachment?.id!==expectedId)return;stop(s);s.attachment=null;form.querySelector('.assistant-attachment-chip')?.remove();form.querySelector('.assistant-attachment-preview')?.remove();if(form.isConnected)assistantComposerSync(form)}
  const current=(form,s,id)=>s.serial===id&&form.isConnected&&document.querySelector('#dialog')?.open;
  const isBusy=form=>state(form).attachment?.status==='reading';
  const isReady=form=>state(form).attachment?.status==='ready'&&!!state(form).attachment.text;
@@ -17,18 +17,19 @@
   const a=state(form).attachment;if(!a)return null;
   if(a.status!=='ready'||!a.text)return {error:tr('Wait for the attachment to finish reading.','Hintayin mabasa ang attachment.')};
   const question=form.elements.question.value.trim()||tr('Explain the useful details in this internship attachment for my accomplishment report.','Ipaliwanag ang mahalagang detalye ng internship attachment para sa ulat ng mga nagawa ko.');
-  const head=question+'\n\nExplain using internship attachment text (possibly incomplete):\n';
-  const room=MAX_WIRE-head.length;if(room<24)return {error:tr('Shorten your question to leave room for attachment text.','Paikliin ang tanong upang magkasya ang attachment text.')};
-  let excerpt=a.text.slice(0,room); // Preserve question; keep any clipping explicit.
+  const head='Explain this internship attachment:\nQuestion: '+question+'\n\nExtracted local text (may be incomplete):\n';
+  const room=MAX_WIRE-head.length;if(room<24)return {error:tr('Shorten your question to fit the 5,000-character limit, including attachment text.','Paikliin ang tanong upang magkasya sa 5,000 character, kasama ang attachment text.')};
+  let excerpt=a.text.slice(0,room);if(/[\uD800-\uDBFF]$/.test(excerpt))excerpt=excerpt.slice(0,-1);
   if(a.kind==='file'&&/\.csv$/i.test(a.name)&&a.text.length>room){const n=excerpt.lastIndexOf('\n');if(n>24)excerpt=excerpt.slice(0,n)}
-  return {wire:head+excerpt,excerpt,partial:!!a.clipped||a.text.length>excerpt.length};
+  const partial=!!a.clipped||a.text.length>excerpt.length;
+  return {wire:head+excerpt,excerpt,partial,id:a.id,display:{question,name:a.name,kind:a.kind,excerpt,partial}};
  }
  function refresh(form){
   const s=state(form),a=s.attachment,chip=form.querySelector('.assistant-attachment-chip');if(!chip||!a)return;
   const label=chip.querySelector('[data-attachment-status]'),preview=chip.querySelector('[data-attachment-preview]');
   if(a.status==='reading'){label.textContent=a.progress||tr('Reading on device…','Binabasa sa device…');preview.disabled=true;return}
   if(a.status==='error'){label.textContent=a.error||tr('Unable to read','Hindi mabasa');preview.disabled=true;return}
-  const result=makeWire(form);label.textContent=result.error?result.error:result.partial?tr('Text excerpt · Send shares '+result.excerpt.length+' characters','Bahagi ng text · '+result.excerpt.length+' character ang ipapadala'):tr('Text ready · Send shares text only','Handa ang text · Text lang ang ipapadala');
+  const result=makeWire(form);label.textContent=result.error?result.error:result.partial?tr('Text excerpt · Send shares '+result.excerpt.length.toLocaleString()+' characters','Bahagi ng text · '+result.excerpt.length.toLocaleString()+' character ang ipapadala'):tr('Text ready · '+result.excerpt.length.toLocaleString()+' characters only','Handa ang text · '+result.excerpt.length.toLocaleString()+' character lang');
   preview.disabled=false;const editor=form.querySelector('.assistant-attachment-preview');if(editor){editor.querySelector('[data-preview-count]').textContent=result.error||tr(result.excerpt.length+' of '+a.text.length+' characters will be sent.','Ipapadala ang '+result.excerpt.length+' sa '+a.text.length+' character.')+(a.clipped?' '+tr('File preview is limited.','Limitado ang preview.'):'')}
  }
  function openPreview(form){
@@ -98,9 +99,38 @@
  }
  function safeXml(source){if(/<!DOCTYPE|<!ENTITY/i.test(source))throw Error('xml');const x=new DOMParser().parseFromString(source,'application/xml');if(x.getElementsByTagName('parsererror').length)throw Error('xml');return x}
  function extractParagraphs(x,namespace){return Array.from(x.getElementsByTagNameNS(namespace,'p'),p=>Array.from(p.getElementsByTagNameNS(namespace,'t'),t=>t.textContent).join('')).filter(x=>x.trim()).join('\n')}
- async function readDocument(file){
+ async function readPDF(file,form,s,id){
+  let lib;try{lib=await import(new URL('pdfjs/pdf.min.mjs',base).href)}catch(e){throw Error('pdf-runtime')}
+  if(!current(form,s,id))throw Error('cancel');
+  lib.GlobalWorkerOptions.workerSrc=new URL('pdfjs/pdf.worker.min.mjs',base).href;
+  const data=new Uint8Array(await file.arrayBuffer());if(!current(form,s,id))throw Error('cancel');
+  let task=null,passwordRequired=false,timer=null;
+  try{
+   task=lib.getDocument({data,disableFontFace:true,useSystemFonts:false,useWorkerFetch:false,useWasm:false,isEvalSupported:false,enableXfa:false,disableRange:true,disableStream:true,disableAutoFetch:true,stopAtErrors:true,isOffscreenCanvasSupported:false,isImageDecoderSupported:false,maxImageSize:10000000});s.pdfTask=task;
+   task.onPassword=()=>{passwordRequired=true;void task.destroy().catch(()=>{})};
+   const parse=async()=>{
+    const doc=await task.promise;if(!current(form,s,id))throw Error('cancel');
+    if(await doc.getPermissions()!==null)throw Error('encrypted');
+    const maxPages=Math.min(doc.numPages,60);let text='',clipped=doc.numPages>maxPages;
+    for(let i=1;i<=maxPages;i++){
+     if(!current(form,s,id))throw Error('cancel');
+     s.attachment.progress=tr('Reading PDF page ','Binabasa ang PDF page ')+i+'/'+maxPages;refresh(form);
+     const page=await doc.getPage(i);try{
+      const content=await page.getTextContent({includeMarkedContent:false});
+      for(const item of content.items){if(typeof item.str!=='string')continue;const part=item.str+(item.hasEOL?'\n':' ');if(text.length+part.length>MAX_PREVIEW){text+=part.slice(0,MAX_PREVIEW-text.length);clipped=true;break}text+=part}
+      if(text.length>=MAX_PREVIEW){if(i<doc.numPages)clipped=true;break}text+='\n';
+     }finally{page.cleanup()}
+    }
+    if(!clean(text))throw Error('scanned');return {text,clipped};
+   };
+   return await Promise.race([parse(),new Promise((_,reject)=>{timer=setTimeout(()=>{void task.destroy().catch(()=>{});reject(Error('pdf-timeout'))},20000)})]);
+  }catch(e){if(passwordRequired||e.name==='PasswordException')throw Error('encrypted');throw e}
+  finally{clearTimeout(timer);if(s.pdfTask===task)s.pdfTask=null;if(task)await task.destroy().catch(()=>{})}
+ }
+ async function readDocument(file,form,s,id){
   if(file.size>MAX_FILE)throw Error('size');
   const ext=file.name.toLowerCase().split('.').pop();
+  if(ext==='pdf')return readPDF(file,form,s,id);
   if(ext==='txt'||ext==='csv'){const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());if(/\u0000/.test(text))throw Error('binary');return {text,clipped:false}}
   if(ext!=='docx'&&ext!=='pptx')throw Error('unsupported');
   const zip=openZip(new Uint8Array(await file.arrayBuffer())),parts=[];
@@ -113,15 +143,15 @@
  }
  async function picked(form,file,kind){
   if(!file||form.getAttribute('aria-busy')==='true')return;
-  const s=state(form);stop(s);const id=++s.serial;s.attachment={kind,name:file.name||tr('Photo','Larawan'),status:'reading',text:'',progress:'',clipped:false};renderChip(form);announce(form,'','');
-  try{if(kind==='photo')await readPhoto(form,s,id,file);else{const result=await readDocument(file);finish(form,s,id,result.text,result.clipped)}}
-  catch(e){const msg=e.message==='size'?tr('File or image is too large. Try a smaller one.','Masyadong malaki ang file o larawan. Pumili ng mas maliit.'):kind==='photo'?tr('No readable photo text. Try a clearer image.','Walang malinaw na text. Subukang mas malinaw ang larawan.'):tr('Unable to read this file. Use a valid TXT, CSV, DOCX or PPTX.','Hindi mabasa ang file. Gumamit ng wastong TXT, CSV, DOCX o PPTX.');fail(form,s,id,msg)}
+  const s=state(form);stop(s);const id=++s.serial;s.attachment={id,kind,name:file.name||tr('Photo','Larawan'),status:'reading',text:'',progress:'',clipped:false};renderChip(form);announce(form,'','');
+  try{if(kind==='photo')await readPhoto(form,s,id,file);else{const result=await readDocument(file,form,s,id);finish(form,s,id,result.text,result.clipped)}}
+  catch(e){const msg=e.message==='size'?tr('File or image is too large. Try a smaller one.','Masyadong malaki ang file o larawan. Pumili ng mas maliit.'):e.message==='encrypted'?tr('Password-protected PDF. Use an unencrypted copy.','May password ang PDF. Gumamit ng kopyang walang password.'):e.message==='scanned'?tr('No selectable PDF text. Scanned PDFs are not supported; use a clear photo instead.','Walang nababasang PDF text. Hindi suportado ang scanned PDF; gumamit ng malinaw na larawan.'):e.message==='pdf-timeout'?tr('PDF reading timed out. Try a smaller file.','Natagalan ang pagbasa ng PDF. Pumili ng mas maliit na file.'):e.message==='pdf-runtime'?tr('PDF reader is unavailable on this device.','Hindi available ang PDF reader sa device na ito.'):kind==='photo'?tr('No readable photo text. Try a clearer image.','Walang malinaw na text. Subukang mas malinaw ang larawan.'):tr('Unable to read this file. Use a valid PDF, TXT, CSV, DOCX or PPTX.','Hindi mabasa ang file. Gumamit ng wastong PDF, TXT, CSV, DOCX o PPTX.');fail(form,s,id,msg)}
  }
  function choose(form,mode){
   if(form.getAttribute('aria-busy')==='true')return;
   form.querySelector('.assistant-quick').open=false;const s=state(form);if(s.input)s.input.remove();
   const input=document.createElement('input');input.type='file';input.className='assistant-hidden-file';input.tabIndex=-1;input.setAttribute('aria-hidden','true');
-  const isPhoto=mode!=='files';input.accept=isPhoto?'image/*':'.txt,.csv,.docx,.pptx,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation';
+  const isPhoto=mode!=='files';input.accept=isPhoto?'image/*':'.pdf,.txt,.csv,.docx,.pptx,application/pdf,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation';
   if(mode==='camera')input.setAttribute('capture','environment');
   s.input=input;form.append(input);
   const cleanup=()=>{if(s.input===input)s.input=null;input.remove()};input.addEventListener('cancel',cleanup,{once:true});input.addEventListener('change',()=>{const f=input.files?.[0];cleanup();if(f)void picked(form,f,isPhoto?'photo':'file')},{once:true});input.click();
@@ -130,8 +160,7 @@
   const form=document.querySelector('#assistantChatForm');if(!form||form.querySelector('[data-attachment-mounted]'))return;
   const menu=form.querySelector('.assistant-attachments');if(!menu)return;menu.dataset.attachmentMounted='';
   const option=(key,title,sub,icon,fn)=>{const b=document.createElement('button');b.type='button';b.dataset.attachmentAction=key;const sym=document.createElement('span');sym.className='attachment-icon';sym.innerHTML=ico(icon);const c=document.createElement('span');c.className='attachment-copy';const h=document.createElement('strong');h.textContent=title;const p=document.createElement('small');p.textContent=sub;c.append(h,p);b.append(sym,c);b.onclick=e=>{e.stopPropagation();if(form.getAttribute('aria-busy')!=='true')fn()};return b};
-  function mainMenu(){menu.replaceChildren();menu.append(option('photo',tr('Photo','Larawan'),tr('Camera or gallery · read text','Camera o gallery · basahin ang text'),'image',photoMenu),option('files',tr('Files','Mga file'),tr('TXT, CSV, Word or PowerPoint','TXT, CSV, Word o PowerPoint'),'file',()=>choose(form,'files')))}
-  function photoMenu(){menu.replaceChildren();menu.append(option('camera',tr('Camera','Camera'),tr('Take a photo','Kumuha ng larawan'),'camera',()=>{choose(form,'camera');mainMenu()}),option('photos',tr('Photos','Mga larawan'),tr('Choose from gallery','Pumili sa gallery'),'image',()=>{choose(form,'photos');mainMenu()}),option('back',tr('Back','Bumalik'),tr('Attachment types','Mga uri ng attachment'),'chevron',mainMenu))}
+  function mainMenu(){menu.replaceChildren();menu.append(option('camera',tr('Camera','Camera'),tr('Take a photo · read text locally','Kumuha ng larawan · lokal na text'),'camera',()=>choose(form,'camera')),option('photos',tr('Photos','Mga larawan'),tr('Choose from gallery · read text','Pumili sa gallery · basahin ang text'),'image',()=>choose(form,'photos')),option('files',tr('Files','Mga file'),tr('PDF, TXT, CSV, Word or PowerPoint','PDF, TXT, CSV, Word o PowerPoint'),'file',()=>choose(form,'files')))}
   mainMenu();form.querySelector('.assistant-quick').addEventListener('toggle',()=>{if(!form.querySelector('.assistant-quick').open)mainMenu()});
   document.querySelector('#dialog').addEventListener('close',()=>clear(form),{once:true});
  }
