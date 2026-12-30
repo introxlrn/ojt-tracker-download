@@ -4848,3 +4848,12 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 #main[data-view=daily] .daily-action-row .rowaction>button.delete{background:color-mix(in srgb,var(--danger) 5%,transparent)!important}
 
 .managed-log-note .daily-note-disclosure:not([open]) .daily-less-label,.managed-log-note .daily-note-disclosure[open] .daily-more-label,.managed-log-note .daily-note-disclosure[open] .daily-note-preview{display:none!important}.managed-log-note .daily-note-disclosure[open] .daily-note-toggle svg{transform:rotate(90deg)}.managed-log-note .daily-note-disclosure summary{list-style:none}.managed-log-note .daily-note-disclosure summary::-webkit-details-marker{display:none}
+
+/* Attendance date/status uses full width; credit breakdown is available in Daily Log. */
+#main[data-view=attendance] .calendar-title.has-record{grid-template-columns:minmax(0,1fr)}
+
+/* Compact actionable local reminder: preserve readable actions and warning text. */
+.assistant-next{border-radius:18px;padding:8px 10px;gap:9px;grid-template-columns:32px minmax(0,1fr) 16px;margin-bottom:10px}.assistant-next-icon{width:32px;height:32px;border-radius:12px}.assistant-next-copy{gap:2px}.assistant-next-copy>span{line-height:1.25}@media(max-width:340px){.assistant-next{padding:8px 9px;gap:7px;grid-template-columns:30px minmax(0,1fr) 14px}.assistant-next-icon{width:30px;height:30px}}
+
+/* Selected present day: keep Calendar focused on scheduling; Daily Log owns full records. */
+#main[data-view=attendance] .calendar-open-log{display:flex;justify-content:flex-end;margin:0 0 10px}#main[data-view=attendance] .calendar-open-log .btn{min-height:40px;border-radius:16px;padding:8px 12px;gap:6px}#main[data-view=attendance] .calendar-open-log .btn svg{width:14px;height:14px}
