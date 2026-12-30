@@ -4760,3 +4760,22 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 #entryForm .journal-ai-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:flex-start}#entryForm .journal-ai-actions .btn{width:auto;flex:0 1 auto;min-height:44px;padding:7px 10px;border-radius:999px;font-size:.74rem;white-space:normal;line-height:1.25;text-align:left;gap:5px;max-width:100%}
 #entryForm .journal-ai .journal-ai-privacy{display:grid;gap:4px}.journal-ai-info{min-width:0}.journal-ai-info summary{display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;min-height:30px;color:var(--blue);font-weight:650;cursor:pointer;list-style:none}.journal-ai-info summary::-webkit-details-marker{display:none}.journal-ai-info summary svg{width:15px;height:15px}.journal-ai-info p{font-size:.70rem;line-height:1.45;color:var(--muted);margin:0}.journal-ai-online-note{font-size:.68rem;color:var(--muted);line-height:1.4;margin:0}
 @media(max-width:350px){#entryForm .journal-ai-actions .btn{font-size:.68rem;padding:7px 8px}#entryForm .entry-details-grid>.live-hours .summarybox{padding-inline:8px}.attendance-hour-breakdown summary{font-size:.66rem}}
+
+/* One compact Daily Log entry point to the existing live timer. */
+.daily-live-attendance{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:15px;border:1px solid var(--line);background:var(--surface2,var(--panel));margin:9px 0 8px;min-width:0}
+.daily-live-icon{flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--blue-soft);color:var(--blue)}
+.daily-live-icon svg{width:17px;height:17px}.daily-live-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.daily-live-copy strong{font-size:.82rem;color:var(--ink);font-weight:700}.daily-live-copy small{font-size:.69rem;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}
+.daily-live-copy [data-daily-live-status][data-tone=success]{color:var(--green)}.daily-live-copy [data-daily-live-status][data-tone=warning]{color:var(--orange)}.daily-live-copy [data-daily-live-status][data-tone=danger]{color:var(--danger)}
+.daily-live-button{flex:0 0 auto;white-space:nowrap;border-radius:11px;min-height:36px;font-size:.73rem;padding:7px 10px}.manual-live-hint{font-size:.75rem;line-height:1.45;color:var(--muted);margin:3px 0 10px}
+@media(max-width:330px){.daily-live-attendance{gap:6px;padding:8px}.daily-live-icon{flex-basis:27px;width:27px;height:27px}.daily-live-icon svg{width:15px;height:15px}.daily-live-button{font-size:.66rem;padding:6px 8px;min-height:34px}.daily-live-copy small{font-size:.64rem}}
+
+/* An incomplete current Time In is a local draft, not a completed official entry. */
+#entryForm .entry-journal[hidden]{display:none!important}#entryForm[data-live-active=true] [data-time-text][readonly]{color:var(--muted)}#entryForm[data-live-active=true] [data-action=period]:disabled{opacity:.65;cursor:default}
+
+/* Separate report editor keeps the official attendance form and workflow uncluttered. */
+#entryForm[data-report-only=true]>.formgrid:not(.entry-details-grid),#entryForm[data-report-only=true] #shiftFields,#entryForm[data-report-only=true] #shiftNotice,#entryForm[data-report-only=true] #sameDayNotice,#entryForm[data-report-only=true] .entry-details-grid>.field:not(.entry-journal):not(.correction-reason){display:none!important}
+#entryForm[data-report-only=true] .entry-details-grid{display:block;margin-top:8px!important}#entryForm[data-report-only=true] .entry-journal{margin:0 0 10px}#entryForm[data-report-only=true] .entry-journal>h3{display:none}
+.rowaction .record-report-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:auto!important;min-width:0;padding:5px 7px!important;color:var(--blue);font-size:.69rem;font-weight:650;white-space:nowrap}.record-report-link svg{width:14px!important;height:14px!important;flex:none}.record-report-link span{display:inline!important}
+@media(max-width:330px){.rowaction .record-report-link{font-size:.65rem;padding:4px 5px!important}.record-report-link svg{width:12px!important;height:12px!important}}
+
+.weekly-report-action{display:flex;justify-content:flex-end;margin-top:6px}.weekly-report-action .record-report-link{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:10px;padding:6px 9px;color:var(--blue);font-size:.74rem;font-weight:650;min-height:32px}.weekly-report-action .record-report-link svg{width:15px;height:15px}

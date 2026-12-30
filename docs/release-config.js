@@ -1,4 +1,4 @@
-const OJT_RELEASE=Object.freeze({url:'https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.60',version:'1.1.60',page:'https://introxlrn.github.io/ojt-tracker-download/'});
+const OJT_RELEASE=Object.freeze({url:'https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.61',version:'1.1.61',page:'https://introxlrn.github.io/ojt-tracker-download/'});
 
 // Public, scoped, rate-limited endpoint. No private keys in this client.
 const OJT_AI_ENDPOINT='https://ojt-journal-ai.laurinemaraya.workers.dev/v1/journal';
