@@ -1,0 +1,57 @@
+/* One physical selection pill slides between landing preview tabs.
+   The original pressed styling remains available when JavaScript is absent. */
+@media screen {
+ .welcome-page .landing-preview-tabs {
+  position:relative;
+  isolation:isolate;
+ }
+ .welcome-page .landing-preview-tabs.sliding-preview-ready::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:var(--preview-w);
+  height:var(--preview-h);
+  transform:translate(var(--preview-x),var(--preview-y));
+  background:var(--panel);
+  border-radius:999px;
+  box-shadow:0 2px 6px #17253c12;
+  z-index:0;
+  pointer-events:none;
+ }
+ .welcome-page .landing-preview-tabs.sliding-preview-motion::before {
+  transition:transform 260ms cubic-bezier(.22,.78,.25,1),width 260ms cubic-bezier(.22,.78,.25,1),height 160ms ease,background-color 160ms ease;
+ }
+ .welcome-page .landing-preview-tabs.sliding-preview-ready button {
+  position:relative;
+  z-index:1;
+  background:transparent;
+  box-shadow:none;
+  transition:color 180ms ease;
+ }
+ .welcome-page .landing-preview-tabs.sliding-preview-ready button[aria-pressed=true] {
+  color:var(--blue);
+  background:transparent;
+  box-shadow:none;
+ }
+ .welcome-page .landing-preview-tabs button:focus-visible {
+  outline:2px solid var(--blue);
+  outline-offset:-2px;
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ .welcome-page .landing-preview-tabs.sliding-preview-motion::before,
+ .welcome-page .landing-preview-tabs.sliding-preview-ready button {
+  transition:none!important;
+ }
+}
+/* Keep all four labels readable in the narrowest supported viewport. */
+@media screen and (max-width:320px) {
+ .welcome-page .landing-preview-tabs {
+  grid-template-columns:1.22fr .98fr .85fr 1.05fr;
+ }
+ .welcome-page .landing-preview-tabs button {
+  font-size:.63rem;
+  padding-inline:1px;
+ }
+}

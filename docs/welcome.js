@@ -9,13 +9,28 @@
  let dark=false,selected='dashboard';
  try{dark=JSON.parse(localStorage.getItem(key)||'{}').theme==='dark'}catch(e){}
  const picture=document.querySelector('#landingPreview'), caption=document.querySelector('#landingPreviewCaption');
+ const tabs=document.querySelector('.landing-preview-tabs');
+ const buttons=Array.from(tabs.querySelectorAll('[data-preview]'));
+ function placeIndicator(){
+  const active=buttons.find(b=>b.dataset.preview===selected);
+  if(!active)return;
+  // Use the actual selected button geometry, including fractional grid widths.
+  const frame=tabs.getBoundingClientRect(),target=active.getBoundingClientRect();
+  if(!target.width||!target.height)return;
+  tabs.style.setProperty('--preview-x',(target.left-frame.left-tabs.clientLeft)+'px');
+  tabs.style.setProperty('--preview-y',(target.top-frame.top-tabs.clientTop)+'px');
+  tabs.style.setProperty('--preview-w',target.width+'px');
+  tabs.style.setProperty('--preview-h',target.height+'px');
+  tabs.classList.add('sliding-preview-ready');
+ }
  function setPreview(name){
   if(!Object.prototype.hasOwnProperty.call(previews,name))return;
   selected=name;
   const [alt,desc]=previews[name];
   picture.src='tour/'+name+'-'+(dark?'dark':'light')+'.png';
   picture.alt=alt;caption.textContent=desc;
-  document.querySelectorAll('[data-preview]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preview===name)));
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preview===name)));
+  placeIndicator();
  }
  function setTheme(){
   root.classList.toggle('dark',dark);
@@ -25,7 +40,11 @@
   setPreview(selected);
  }
  document.querySelector('#welcomeTheme').addEventListener('click',()=>{dark=!dark;setTheme();try{const prev=JSON.parse(localStorage.getItem(key)||'null');if(prev&&prev.version===1){prev.theme=dark?'dark':'light';localStorage.setItem(key,JSON.stringify(prev))}}catch(e){}});
- document.querySelectorAll('[data-preview]').forEach(b=>b.addEventListener('click',()=>setPreview(b.dataset.preview)));
+ buttons.forEach(b=>b.addEventListener('click',()=>setPreview(b.dataset.preview)));
+ if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(placeIndicator);observer.observe(tabs);buttons.forEach(b=>observer.observe(b))}
+ window.addEventListener('resize',placeIndicator);
  if(typeof OJT_RELEASE!=='undefined')document.querySelector('.landing-download').href=OJT_RELEASE.url;
  setTheme();
+ // Paint the initial pill before enabling transitions, avoiding an opening jump.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>tabs.classList.add('sliding-preview-motion')));
 })();

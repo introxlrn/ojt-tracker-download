@@ -4089,3 +4089,90 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
 .hero-completed [data-progress-value],.ring b,[data-progress-remain]{font-variant-numeric:tabular-nums}
 @media(max-width:330px){.live-session-card{padding:13px 12px}.live-card-head{gap:7px}.live-clock-icon{width:29px;height:29px;border-radius:10px}.live-card-title{gap:6px}.live-card-title small{font-size:.63rem}.live-clock-value{font-size:.74rem}.live-timer-value{font-size:1.3rem}.live-estimate>div{padding:8px}.live-estimate small{font-size:.65rem}}
 @media(prefers-reduced-motion:reduce){.live-state i{animation:none!important}}
+
+/* Dashboard: one shared-size blue progress/session card, manually flipped. */
+@media screen {
+ .dashboard-flip{perspective:1000px;min-width:0;margin:0 0 12px}
+ .dashboard-flip-inner{display:grid;grid-template-columns:minmax(0,1fr);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.25,.8,.25,1)}
+ .dashboard-flip[data-side=clock] .dashboard-flip-inner{transform:rotateY(180deg)}
+ .dashboard-flip .dashboard-flip-face{grid-area:1/1;margin:0;min-width:0;align-self:stretch;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:linear-gradient(115deg,#173968,#245dc5);color:#fff;border-color:transparent}
+ .dashboard-flip-face[aria-hidden=true]{pointer-events:none}
+ .dashboard-progress-face{cursor:pointer}
+ .dashboard-flip .dashboard-clock-face{transform:rotateY(180deg);display:flex;flex-direction:column;gap:8px;justify-content:center;padding:13px 16px;border-radius:inherit}
+ .dashboard-clock-face:after{display:none}
+ .dashboard-flip .flip-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#fff;background:#ffffff1c;border:1px solid #ffffff30;border-radius:999px;min-height:29px;padding:5px 10px;font-size:.72rem;font-weight:650;white-space:nowrap;line-height:1.2}
+ .dashboard-flip .flip-toggle svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+ .dashboard-progress-face .flip-toggle{margin-top:9px}
+ .dashboard-flip .flip-toggle:focus-visible,.dashboard-clock-face button:focus-visible{outline:2px solid white;outline-offset:2px}
+ .flip-clock-header{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+ .flip-clock-header .eyebrow{line-height:1.25}
+ .flip-clock-header small{font-weight:500}
+ .live-clock-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;min-width:0}
+ .live-clock-pair>div{min-width:0;display:grid;gap:3px}
+ .live-clock-pair>div+div{text-align:right;justify-items:end}
+ .dashboard-clock-face .live-clock-value{font-size:clamp(.93rem,4.2vw,1.3rem);color:#fff;line-height:1.15;letter-spacing:-.035em}
+ .dashboard-clock-face .live-timer-value{font-size:clamp(1.15rem,5vw,1.65rem);color:#fff;line-height:1.15}
+ .dashboard-clock-face .live-clock-pair small{font-size:.66rem;line-height:1.3;color:#e4edfd;white-space:nowrap}
+ .dashboard-clock-face .live-state{color:#e4edfd;gap:4px}
+ .dashboard-clock-face[data-session-state=running] .live-state{color:#c0f9df}
+ .dashboard-clock-face[data-session-state=review] .live-state{color:#ffe9aa}
+ .dashboard-clock-face[data-session-state=running] .live-state i{background:#9cf5c7}
+ .dashboard-clock-face[data-session-state=review] .live-state i{background:#ffd66d}
+ .dashboard-clock-face .live-estimate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin:0}
+ .dashboard-clock-face .live-estimate[hidden]{display:none}
+ .dashboard-clock-face .live-estimate>div{padding:5px 8px;border:1px solid #ffffff33;border-radius:9px;background:#ffffff12;gap:2px}
+ .dashboard-clock-face .live-estimate small{font-size:.65rem;color:#e4edfd}
+ .dashboard-clock-face .live-estimate b{font-size:.83rem;color:#fff}
+ .dashboard-clock-face .live-session-hint{font-size:.66rem;color:#e4edfd;margin:0;line-height:1.3}
+ .dashboard-clock-face .live-session-actions{gap:7px}
+ .dashboard-clock-face .live-session-actions .btn{min-height:36px;padding:7px 10px;font-size:.73rem;border-radius:10px}
+ .dashboard-clock-face .live-primary{background:#fff;color:#174a9d;border:1px solid #fff}
+ .dashboard-clock-face .live-discard{color:#fff;background:#ffffff14;border:1px solid #ffffff44}
+ .dashboard-flip{border-radius:25px}
+ .dashboard-flip .dashboard-flip-face{border-radius:25px}
+ @media(max-width:330px){
+  .dashboard-clock-face{gap:6px}
+  .dashboard-flip .dashboard-clock-face{padding:11px 12px}
+  .dashboard-clock-face .live-clock-value{font-size:.86rem}
+  .dashboard-clock-face .live-timer-value{font-size:1.07rem}
+  .dashboard-clock-face .live-clock-pair small{font-size:.62rem}
+  .dashboard-flip .flip-toggle{font-size:.65rem;padding-inline:8px}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .dashboard-flip-inner{transition:none!important}
+}
+@media print{
+ .dashboard-flip .dashboard-clock-face,.dashboard-flip .flip-toggle{display:none!important}
+}
+@media screen {
+ #main .dashboard-flip .dashboard-clock-face{align-items:stretch;gap:6px;padding:12px 14px;min-height:180px}
+ #main .dashboard-clock-face .live-estimate>div{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:5px;padding:6px 7px}
+ #main .dashboard-clock-face .live-estimate b{white-space:nowrap}
+ #main .dashboard-clock-face .live-session-hint{text-align:left}
+ #main .dashboard-clock-face .live-primary,#main .dashboard-clock-face .live-primary:hover{background:#fff;color:#174a9d;border:1px solid #fff}
+ #main .dashboard-clock-face .live-discard,#main .dashboard-clock-face .live-discard:hover{background:#ffffff14;color:#fff;border:1px solid #ffffff44}
+ @media(max-width:330px){
+  #main .dashboard-flip .dashboard-clock-face{padding:11px 12px}
+  #main .dashboard-clock-face .live-estimate>div{padding:5px 6px}
+  #main .dashboard-clock-face .live-estimate small{font-size:.61rem}
+  #main .dashboard-clock-face .live-estimate b{font-size:.77rem}
+ }
+}
+/* Contain the perspective projection during the turn, including desktop. */
+@media screen {
+ .dashboard-flip{overflow:hidden;overflow:clip;perspective:1800px}
+}
+/* Password visibility is an immediate state change, not a moving button. */
+@media screen {
+ .backup-password-toggle,.backup-password-toggle svg,.backup-password-toggle svg *{
+  animation:none!important;transition:none!important
+ }
+ .backup-password-toggle:active{transform:translateY(-50%)}
+}
+@media screen {
+ .backup-choice-group{margin:12px 0 2px}
+ .backup-choice-group .profile-row{min-height:60px}
+ .backup-choice-group .profile-row-copy{min-width:0}
+ .backup-choice-group .profile-row-copy small{white-space:normal;overflow-wrap:break-word}
+}

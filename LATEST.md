@@ -1,13 +1,16 @@
 # Latest OJT Time Tracker release
 
-Android v1.1.33 · Web v168
+Android v1.1.34 · Web v169
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.33)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.34)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
 
-Live Philippine clock and local session timer on Dashboard and Daily Log. Start/finish, review before saving, estimated additional credit and projected completion, with smooth progress animation and no automatic credit. Existing 486-hour target and 8-hour daily limit unchanged. Unconfirmed browser backups receive a gentle weekly check; migration guide and Drive privacy copy corrected.
+The Dashboard progress card flips to the live Philippine clock and local session timer; the duplicate Daily Log clock is removed. Landing preview navigation has a smooth sliding selection indicator. Start/finish, review before saving, estimated additional credit and projected completion, with smooth progress animation and no automatic credit. Existing 486-hour target and 8-hour daily limit unchanged. Unconfirmed browser backups receive a gentle weekly check; migration guide and Drive privacy copy corrected.
+
+School/work Google Drive accounts: new folders and files request private visibility, with verified private replacement folders for previously shared destinations. The old folders remain untouched. Connection requires a verified private root; photo and PDF folders are prepared during backup, and a failed photo/PDF copy does not block JSON backup or restore. No sharing permission is removed.
+Local Backup uses one Download Backup row with a choice of encrypted (with password) or standard (without password); eye icons toggle instantly without movement.
 
 Google Drive privacy verification now re-reads file metadata and accepts positive owner-only permission evidence when Google omits the sharing flag. Shared or unverified destinations remain blocked; existing folders or sharing settings are not changed.
 
