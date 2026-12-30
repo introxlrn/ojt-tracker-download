@@ -4553,3 +4553,36 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 @media(max-width:340px){.assistant-data-table th,.assistant-data-table td{padding:7px 8px}}
 
 .assistant-data-table{min-width:320px;font-size:.72rem}.assistant-data-table th,.assistant-data-table td{padding:8px 6px}.assistant-data-table thead th{letter-spacing:0}.assistant-data-table td:nth-child(4){white-space:nowrap}
+
+/* Compact settings use the same theme-adaptive segmented design, with comfortable targets. */
+#main[data-view=appearance] .profile-group,#main[data-view=notifications] .profile-group{border-radius:20px;padding:5px 11px}
+#main[data-view=appearance] .profile-row,#main[data-view=notifications] .profile-row{min-height:52px;padding:8px 4px;gap:9px}
+#main[data-view=appearance] .profile-row-icon,#main[data-view=notifications] .profile-row-icon{width:33px;height:33px;flex-basis:33px}
+#main[data-view=appearance] .profile-row-icon svg,#main[data-view=notifications] .profile-row-icon svg{width:18px;height:18px}
+#main[data-view=appearance] .profile-row-copy strong,#main[data-view=notifications] .profile-row-copy strong{font-size:.84rem;line-height:1.24}
+#main[data-view=appearance] .profile-row-copy small,#main[data-view=notifications] .profile-row-copy small{font-size:.72rem;line-height:1.35}
+#main[data-view=appearance] .compact-preference{display:grid;grid-template-columns:33px minmax(40px,1fr) minmax(122px,160px);align-items:center}
+#main[data-view=appearance] .profile-appearance{margin:0;min-width:0;padding:3px;border-radius:19px}
+#main[data-view=appearance] .profile-appearance::before{top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:16px}
+#main[data-view=appearance] .profile-appearance button{min-width:0;min-height:39px;padding:4px 5px;gap:4px;font-size:.75rem;white-space:nowrap;border-radius:16px}
+#main[data-view=appearance] .profile-appearance svg{width:14px;height:14px;flex:0 0 14px}
+#main[data-view=appearance] .profile-appearance[data-language=fil]::before{transform:translateX(100%)}
+#main[data-view=notifications] .notification-setting-group{margin:0;border:0;padding:0;background:transparent;border-bottom:1px solid var(--line);border-radius:0}
+.notification-setting-group summary{display:flex;align-items:center;gap:9px;min-height:52px;padding:7px 4px;list-style:none;cursor:pointer}
+.notification-setting-group summary::-webkit-details-marker{display:none}
+.notification-setting-group summary>svg,.session-reminder-config>svg{width:17px;height:17px;flex:0 0 17px;color:var(--muted);transition:transform .2s}
+.notification-setting-group[open] summary>svg{transform:rotate(90deg)}
+.notification-setting-children{padding-left:16px;padding-bottom:5px}
+#main[data-view=notifications] .notification-setting-children .profile-row{min-height:44px}
+#main[data-view=notifications] .session-reminder-config{border-bottom:1px solid var(--line);border-radius:0}
+.session-reminder-form{display:grid;gap:11px}.session-schedule-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:1px solid var(--line);border-radius:15px;padding:11px;background:var(--panel)}.session-schedule-row>strong{grid-column:1/-1;font-size:.85rem}.session-schedule-row label{display:grid;gap:4px;min-width:0;font-size:.73rem;color:var(--muted)}.session-schedule-row input{width:100%;min-width:0;font-size:.84rem;min-height:40px;padding:6px}.session-grace-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem}.session-grace-label select{width:auto;max-width:50%;min-height:40px}
+@media(max-width:340px){#main[data-view=appearance] .compact-preference{grid-template-columns:33px minmax(0,1fr);gap:5px 8px}#main[data-view=appearance] .compact-preference .profile-appearance{grid-column:2;max-width:none;width:100%;justify-self:start}#main[data-view=appearance] .profile-appearance button{min-height:40px}#main[data-view=notifications] .notification-setting-children{padding-left:8px}}
+@media(prefers-reduced-motion:reduce){.notification-setting-group summary>svg{transition:none}}
+
+.tanaw-head .tanaw-meaning-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:50%;color:var(--blue);background:var(--blue-soft)}
+.tanaw-meaning-icon svg{width:17px;height:17px}
+.tanaw-head .tanaw-name-copy{flex:1;min-width:0}
+.tanaw-head .tanaw-name-copy small{font-size:.67rem;line-height:1.4;overflow-wrap:anywhere}
+.tanaw-meaning-caption{font-size:.71rem;color:var(--muted);line-height:1.45;margin:0;padding:0 2px}
+
+.landing-download-meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.landing-download-meta strong{font-size:inherit;color:var(--ink);font-weight:650;white-space:nowrap}
