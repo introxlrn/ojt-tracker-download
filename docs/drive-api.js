@@ -109,7 +109,7 @@ function create(token,request=fetch){
   if(!goodId(result.id)||Number(result.size)!==blob.size||await privacyStatus(result,true)!=="private")throw Error("Drive upload or file privacy could not be verified. Local records are safe.");return result;
  }
  async function download(folder,id){
-  const rows=await backupFiles(folder);const file=rows.find(x=>x.id===id);if(!file)throw Error("Backup is not in your Tracker folder.");
+  const rows=await backupFiles(folder);const file=rows.find(x=>x.id===id);if(!file)throw Error("Backup is not in your Tanaw folder.");
   const res=await call(url(BASE+"/files/"+encodeURIComponent(id),{alt:"media"}));const blob=await res.blob();if(blob.size!==Number(file.size)||blob.size>MAX)throw Error("Backup download size did not match.");return JSON.parse(await blob.text());
  }
 

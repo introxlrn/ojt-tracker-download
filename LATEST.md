@@ -1,8 +1,10 @@
-# Latest OJT Time Tracker release
+# Latest Tanaw release
 
-v1.1.56 (Android code 159, Web build 191; 7.65 MB APK) — Calendar year and month navigation now returns to the calendar grid, while selecting a date keeps the current position. The assistant accepts typed questions and document files only: locally extract selectable text from PDF, TXT, CSV, DOCX or PPTX, then explicitly send selected text and your question. Voice dictation, read-aloud, AI camera/photo input, and arbitrary reply-file export are removed; Android no longer requests microphone permission. Requested attendance and report exports are generated from saved local records in supported formats instead. Normal profile and documentation camera/gallery, attendance calculations, app lock and reminders remain available. Responsive calendar/assistant checks and actual local file-format and record calculation tests passed; physical Android operation still needs device testing.
+v1.1.57 (Android code 160, Web build 192; 7.79 MB APK) — Renamed the existing OJT Time Tracker app to Tanaw, with the approved blue kingfisher logo/launcher, Tanaw AI Assistant, updated App Lock and native notifications. Existing package, signing identity, records, official link and QR destination remain unchanged. Optional TANAW experimental comparison in the existing Planner. The local worker evaluates an externally trained Gradient Boosting candidate against a historical LastObserved baseline; the baseline performed better (external test MAE 3.10 vs 4.99 percentage points, 556 eligible rows), and the operational TANAW forecast and attendance calculations stay unchanged. This is not validated VSU completion accuracy. The comparison opens only on request, requires sufficient eligible history, and sends no data to an external service. No raw training rows/IDs, new permissions or paid service. [Source attribution, license and limits](docs/TANAW-MODEL-ATTRIBUTION.md). Responsive browser and regression checks passed; physical Android operation still needs device testing.
 
 ## Historical release notes (earlier features may be superseded)
+
+v1.1.56 (Android code 159, Web build 191; 7.65 MB APK) — Calendar year and month navigation now returns to the calendar grid, while selecting a date keeps the current position. The assistant accepts typed questions and document files only: locally extract selectable text from PDF, TXT, CSV, DOCX or PPTX, then explicitly send selected text and your question. Voice dictation, read-aloud, AI camera/photo input, and arbitrary reply-file export are removed; Android no longer requests microphone permission. Requested attendance and report exports are generated from saved local records in supported formats instead. Normal profile and documentation camera/gallery, attendance calculations, app lock and reminders remain available. Responsive calendar/assistant checks and actual local file-format and record calculation tests passed; physical Android operation still needs device testing.
 
 v1.1.55 (Android code 158, Web build 190; 7.66 MB APK) — Assistant replies can be downloaded locally as real Word (.docx), Excel (.xlsx), PowerPoint (.pptx), visual PDF, text (.txt), or CSV files. Editable Office document formats are generated without paid APIs; the visual PDF is readable but its rendered text is not selectable. Browser export and simulated Android document-picker payloads passed all six format tests; actual Android file saving still needs device verification. Existing speech, privacy, attachment, attendance, and app-lock features are retained.
 
@@ -26,13 +28,13 @@ New offline English / Filipino (Tagalog) interface selection in App Settings. Th
 
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
-Android v1.1.56 · Web v191
+Android v1.1.57 · Web v192
 
 Online journal drafting now uses SEA-LION with explicit Waray/Filipino/English handling and English formal report review; untranslatable/ambiguous drafts fail safely. Local cleanup is clearly offline and does not translate. Dashboard returns to a compact icon-only repeat affordance; Photo Documentation Back sits above the heading and Print/PDF is inside the Photo Records header.
 
 Photo Documentation opens the newest successfully saved image automatically, with numbered slide position, tap/swipe navigation, and matching Delete-left/Edit-right actions. Cancelled uploads keep the prior photo and caption.
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.56)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.57)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)

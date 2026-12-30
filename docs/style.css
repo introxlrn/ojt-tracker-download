@@ -4702,3 +4702,25 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 .assistant-output-download{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border-radius:13px;background:var(--panel);border:1px solid var(--line);text-align:left;color:var(--ink);min-width:0}
 .assistant-output-download .assistant-output-copy{display:flex;flex-direction:column;flex:1;min-width:0;gap:3px}.assistant-output-copy strong{font-size:.79rem;overflow-wrap:anywhere}.assistant-output-copy small{font-size:.68rem;color:var(--muted)}
 .assistant-output-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;background:rgba(64,130,240,.12);color:var(--blue)}.assistant-output-download svg{width:19px;height:19px}.assistant-output-download>span:last-child{flex:none;color:var(--blue)}
+/* Optional research comparison only; the normal TANAW forecast and planner remain unchanged. */
+.tanaw-research-comparison{margin-top:10px;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:12px;min-width:0;color:var(--ink)}
+.tanaw-research-comparison summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.79rem;font-weight:700;cursor:pointer}.tanaw-research-comparison summary::-webkit-details-marker{display:none}.tanaw-research-comparison summary svg{width:16px;height:16px;flex:none}.tanaw-research-comparison[open] summary svg{transform:rotate(90deg)}
+.tanaw-research-note{font-size:.71rem;line-height:1.5;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}.tanaw-research-results{margin-top:8px;display:grid;gap:5px;font-size:.74rem;min-width:0;overflow-wrap:anywhere}
+.tanaw-research-model-row{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px;background:var(--bg);border-radius:9px;min-width:0}.tanaw-research-model-row span{flex:1;min-width:0;color:var(--muted)}.tanaw-research-model-row strong{flex:0 1 auto;max-width:48%;text-align:right;overflow-wrap:anywhere;font-size:.74rem;color:var(--ink)}
+
+/* Exact original Kingfisher artwork with compact, consistent Tanaw wordmark. */
+.tanaw-navbar-logo{display:block;width:32px;height:32px;object-fit:contain;background:#fff;border-radius:50%;flex:none;filter:none!important}
+.navbar-brand-lockup{display:inline-flex;align-items:center;gap:7px}.navbar-brand-lockup .navbar-brand-text{font-size:1.14rem;font-weight:780;letter-spacing:-.045em;white-space:nowrap}
+.assistant-title-wordmark{display:flex;min-width:0;align-items:center;gap:6px;white-space:normal}.assistant-title-wordmark .tanaw-navbar-logo{width:27px;height:27px}.assistant-title-wordmark span{font-size:.94rem;line-height:1.18;letter-spacing:-.03em;overflow-wrap:normal}
+.assistant-brand-logo,.brand-logo,.share-intro>img{object-fit:contain;background:#fff;border-radius:50%;filter:none!important}
+.opening-mark{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}.opening-logo.tanaw-opening-logo{width:clamp(82px,25vw,114px);height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:50%;background:#fff;animation:tanawIntro .65s ease-out both;filter:none!important}.tanaw-opening-wordmark{font-size:1.65rem;letter-spacing:-.04em;color:var(--ink);animation:tanawIntro .7s ease-out both}
+@keyframes tanawIntro{from{opacity:0;transform:translateY(5px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:350px){.tanaw-navbar-logo{width:28px;height:28px}.navbar-brand-lockup .navbar-brand-text{font-size:1.02rem}.assistant-title-wordmark .tanaw-navbar-logo{width:23px;height:23px}.assistant-title-wordmark span{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){.opening-logo.tanaw-opening-logo,.tanaw-opening-wordmark{animation:none}}
+
+/* Narrow localized install-sharing controls: prevent long Filipino labels or URL input widening the card. */
+.share-intro,.share-qr-card,.share-link-card{min-width:0;width:100%;max-width:100%;overflow-wrap:anywhere}
+.share-qr-card,.share-link-card{grid-template-columns:minmax(0,1fr)}
+.share-actions{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+.share-actions .btn,.share-link-card>.btn{min-width:0;white-space:normal;overflow-wrap:normal;text-align:center}
+@media(max-width:350px){.share-actions{grid-template-columns:minmax(0,1fr)}.share-qr-card,.share-link-card{padding-inline:12px}.share-link-card input{max-width:100%}}
