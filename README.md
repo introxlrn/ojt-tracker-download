@@ -16,13 +16,15 @@ Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-
 
 A lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.55)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.55)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.56)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.56)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
-- **Assistant reply exports (v1.1.55):** actual DOCX, XLSX, PPTX, visual PDF, TXT and CSV downloads generated locally. The visual PDF is readable but not selectable-text; real device Android file-picker saving needs verification.
+- **Current assistant (v1.1.56):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
 
-- **Latest assistant update (v1.1.54):** local selectable-text PDF extraction, optional Android speech after consent (may use the device provider’s network service), editable transcription and a native Photos picker where supported. Actual phone microphone, speech language support and camera operation still need device testing. No Tracker audio API is used.
+- **Historical assistant reply exports (v1.1.55; superseded):** actual DOCX, XLSX, PPTX, visual PDF, TXT and CSV downloads generated locally. The visual PDF is readable but not selectable-text; real device Android file-picker saving needs verification.
+
+- **Historical assistant update (v1.1.54; superseded):** local selectable-text PDF extraction, optional Android speech after consent (may use the device provider’s network service), editable transcription and a native Photos picker where supported. Actual phone microphone, speech language support and camera operation still need device testing. No Tracker audio API is used.
 
 - **Time tracking:** configurable start date, work schedule, Philippine holidays, 8-hour daily credit cap and projected completion.
 - **Attendance & reports:** daily work logs, weekly accomplishments, supervisor ratings (including INC), formatted Excel and printable PDF reports.
@@ -37,10 +39,10 @@ A lightweight, offline-first internship tracker for students. Record attendance,
 
 | Edition | Version | Availability |
 | --- | --- | --- |
-| Web | v190 | Latest published web edition |
-| Android | v1.1.55 | Latest signed installer (Android 8.0+) |
+| Web | v191 | Latest published web edition |
+| Android | v1.1.56 | Latest signed installer (Android 8.0+) |
 
-The dashboard progress card flips to a live clock and session timer, which work offline; hours count only after confirming the work log. The link and QR above download the same v1.1.55 installer. The QR uses the permanent direct APK address. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
+The dashboard progress card flips to a live clock and session timer, which work offline; hours count only after confirming the work log. The link and QR above download the same v1.1.56 installer. The QR uses the permanent direct APK address. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
 
 ### Install on Android
 
@@ -48,7 +50,7 @@ The dashboard progress card flips to a live clock and session timer, which work 
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tracker account is not required.
 
-If you are using v1.1.54 or another compatible installation signed with the same Android key, install v1.1.55 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you are using v1.1.55 or another compatible installation signed with the same Android key, install v1.1.56 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 

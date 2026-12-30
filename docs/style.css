@@ -4692,3 +4692,13 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 #main[data-view=attendance] .attendance-hour-breakdown{margin-top:0;border-radius:10px;padding:7px 9px;background:var(--surface-2,transparent);gap:4px 10px}
 @media(max-width:600px){#main[data-view=daily] .attendance-hour-breakdown{justify-content:flex-end;font-size:.68rem;gap:2px 6px}}
 @media(max-width:330px){.attendance-hour-breakdown{font-size:.65rem;gap:2px 5px}.attendance-hour-breakdown>span{white-space:normal}}
+
+/* File-only AI: no reply actions; a single requested file card and inline stop control. */
+#assistantChatForm .assistant-send[hidden],#assistantChatForm [data-chat-cancel][hidden]{display:none!important}
+#assistantChatForm .assistant-chat-footer:has(small:empty),#assistantChatForm.assistant-request-pending .assistant-chat-footer{display:none!important}
+#assistantChatForm .assistant-pending-bubble{width:max-content;min-width:0;padding:10px 13px}
+#assistantChatForm .assistant-pending-bubble .assistant-typing{margin:0;padding:0;display:flex;min-height:12px;align-items:center;justify-content:center}
+.assistant-output-file{margin-top:10px;max-width:100%;width:min(100%,340px)}
+.assistant-output-download{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border-radius:13px;background:var(--panel);border:1px solid var(--line);text-align:left;color:var(--ink);min-width:0}
+.assistant-output-download .assistant-output-copy{display:flex;flex-direction:column;flex:1;min-width:0;gap:3px}.assistant-output-copy strong{font-size:.79rem;overflow-wrap:anywhere}.assistant-output-copy small{font-size:.68rem;color:var(--muted)}
+.assistant-output-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;background:rgba(64,130,240,.12);color:var(--blue)}.assistant-output-download svg{width:19px;height:19px}.assistant-output-download>span:last-child{flex:none;color:var(--blue)}

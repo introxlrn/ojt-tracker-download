@@ -1,5 +1,9 @@
 # Latest OJT Time Tracker release
 
+v1.1.56 (Android code 159, Web build 191; 7.65 MB APK) — Calendar year and month navigation now returns to the calendar grid, while selecting a date keeps the current position. The assistant accepts typed questions and document files only: locally extract selectable text from PDF, TXT, CSV, DOCX or PPTX, then explicitly send selected text and your question. Voice dictation, read-aloud, AI camera/photo input, and arbitrary reply-file export are removed; Android no longer requests microphone permission. Requested attendance and report exports are generated from saved local records in supported formats instead. Normal profile and documentation camera/gallery, attendance calculations, app lock and reminders remain available. Responsive calendar/assistant checks and actual local file-format and record calculation tests passed; physical Android operation still needs device testing.
+
+## Historical release notes (earlier features may be superseded)
+
 v1.1.55 (Android code 158, Web build 190; 7.66 MB APK) — Assistant replies can be downloaded locally as real Word (.docx), Excel (.xlsx), PowerPoint (.pptx), visual PDF, text (.txt), or CSV files. Editable Office document formats are generated without paid APIs; the visual PDF is readable but its rendered text is not selectable. Browser export and simulated Android document-picker payloads passed all six format tests; actual Android file saving still needs device verification. Existing speech, privacy, attachment, attendance, and app-lock features are retained.
 
 v1.1.54 (Android code 157, Web build 189; 7.65 MB APK) — Adds local selectable-text PDF extraction alongside supported document and image attachments, a native Photos picker when available, and an editable speech draft. On-device recognition is attempted first; optional Android speech may use the phone’s speech provider over the internet only after explicit consent. Audio is not sent to Tracker AI. Installed offline text-to-speech voices vary by phone. Chat saving/deletion and status display have been refined. The signed APK, local browser/OCR/PDF tests and mocked speech interface passed; physical mic, camera, speech language support and PDF import on Android need device verification. Scanned PDF pages do not have selectable text; use image OCR or enter their text manually.
@@ -22,13 +26,13 @@ New offline English / Filipino (Tagalog) interface selection in App Settings. Th
 
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
-Android v1.1.55 · Web v190
+Android v1.1.56 · Web v191
 
 Online journal drafting now uses SEA-LION with explicit Waray/Filipino/English handling and English formal report review; untranslatable/ambiguous drafts fail safely. Local cleanup is clearly offline and does not translate. Dashboard returns to a compact icon-only repeat affordance; Photo Documentation Back sits above the heading and Print/PDF is inside the Photo Records header.
 
 Photo Documentation opens the newest successfully saved image automatically, with numbered slide position, tap/swipe navigation, and matching Delete-left/Edit-right actions. Cancelled uploads keep the prior photo and caption.
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.55)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.56)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)
