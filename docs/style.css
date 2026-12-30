@@ -4518,3 +4518,20 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
  /* Preserve the live slide count for screen readers without visual clutter. */
  .doc-carousel-nav [data-doc-slide-count]{position:absolute;width:1px;height:1px;min-width:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;pointer-events:none}
 }
+
+/* v1.1.48: clean chat surface, no horizontal header/composer lines. */
+#assistantChatForm .assistant-chat-head{border-bottom:0;background:var(--chat-surface,var(--panel))}
+#assistantChatForm .assistant-chat-composer{border-top:0;background:var(--chat-surface,var(--panel));padding-top:10px}
+#assistantChatForm .assistant-compose-row{border:1px solid var(--line);box-shadow:0 2px 14px #17437c0d;background:var(--panel)}
+#assistantChatForm .assistant-compose-row:focus-within{border-color:var(--line);box-shadow:0 3px 16px #17437c15}
+#assistantChatForm .assistant-compose-row:focus-within .assistant-send:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+#assistantChatForm .assistant-head-identity .assistant-head-title{align-items:center}
+#assistantChatForm .assistant-title-wordmark{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;font-size:.94rem;line-height:1.3;outline:none}
+#assistantChatForm .assistant-title-wordmark .navbar-wordmark{width:34px;height:27px;flex:0 0 34px;color:var(--wordmark-ink,var(--blue));stroke:none;fill:none}
+#assistantChatForm .assistant-title-wordmark .navbar-cap{color:var(--wordmark-gold,#e8ab20)}
+#assistantChatForm .assistant-head-icon:focus:not(:focus-visible){outline:0;box-shadow:none}
+@media(max-width:340px){#assistantChatForm .assistant-title-wordmark{font-size:.82rem;gap:4px}#assistantChatForm .assistant-title-wordmark .navbar-wordmark{width:28px;height:23px;flex-basis:28px}}
+#assistantChatForm .assistant-head-menu summary{-webkit-tap-highlight-color:transparent}
+#assistantChatForm .assistant-head-menu summary:active,#assistantChatForm .assistant-head-menu summary:focus:not(:focus-visible){outline:0;box-shadow:none;background:var(--panel)}
+#assistantChatForm .assistant-head-menu[open] summary:not(:focus-visible){outline:0;box-shadow:none}
