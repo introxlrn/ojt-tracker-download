@@ -1,5 +1,7 @@
 # Latest Tanaw release
 
+v1.1.64 (Android code 167, Web build 199; 7.81 MB APK) — Daily Log footer actions arranged in the requested order. In the multi-log manager, work notes are full width with a separate bottom row of compact Report, Edit and Delete/void actions; session labels and credited hours remain visible, with stable five-item modal pagination and scoped See More/See Less controls. Existing attendance calculation, signed-week restrictions, correction history and report records are unchanged. Responsive browser action/layout tests passed; physical Android operation still needs verification.
+
 v1.1.63 (Android code 166, Web build 198; 7.81 MB APK) — Corrected Daily Log seven-day pagination scroll position. Next/previous page now returns to the records list header instead of leaving the user at the bottom. Existing selected page, filters, grouping, credited hours and complete exports preserved. Independent responsive browser tests passed; physical Android operation remains unverified. Android package, signing identity and permissions unchanged.
 
 v1.1.62 (Android code 165, Web build 197; 7.81 MB APK) — Aligned schedule and credited-hour cards, with right-aligned record actions as simple frameless icons. Touch areas and keyboard focus remain available; all four record action routes preserved. The AI welcome artwork is borderless with a soft black downward shadow, and the chat title/status align next to the bird. Duplicate credit details are consolidated into expandable credited-hours summaries, and Google Drive uses a friendlier display label without changing folder identity or backup operations. Attendance and report logic, saved records, Android package and signing identity unchanged. Responsive browser alignment/action tests passed; physical Android operation remains unverified.
@@ -40,13 +42,13 @@ New offline English / Filipino (Tagalog) interface selection in App Settings. Th
 
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
-Android v1.1.63 · Web v198
+Android v1.1.64 · Web v199
 
 Online journal drafting now uses SEA-LION with explicit Waray/Filipino/English handling and English formal report review; untranslatable/ambiguous drafts fail safely. Local cleanup is clearly offline and does not translate. Dashboard returns to a compact icon-only repeat affordance; Photo Documentation Back sits above the heading and Print/PDF is inside the Photo Records header.
 
 Photo Documentation opens the newest successfully saved image automatically, with numbered slide position, tap/swipe navigation, and matching Delete-left/Edit-right actions. Cancelled uploads keep the prior photo and caption.
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.63)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.64)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)

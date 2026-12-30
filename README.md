@@ -1,6 +1,8 @@
 # Tanaw
 
-**Latest v1.1.63:** Daily Log page navigation now returns to the top of the records list after selecting the next or previous seven-day page, while preserving the selected page, filters, records and full export totals.
+**Latest v1.1.64:** Daily Log footer actions use the requested order, and individual work logs in the multi-log manager have full-width notes with dedicated compact Report, Edit and Delete/void actions. Larger work-log lists retain a stable five-item modal pager and clear See More/See Less placement. Existing permissions, attendance calculation, correction rules and saved reports are unchanged.
+
+**v1.1.63:** Daily Log page navigation now returns to the top of the records list after selecting the next or previous seven-day page, while preserving the selected page, filters, records and full export totals.
 
 **v1.1.62:** aligned schedule and credited-hour cards and compact, right-aligned frameless record action icons. The labeled touch targets and keyboard focus indicators remain available. The AI welcome artwork is borderless with a subtle neutral downward shadow; chat title/status align next to the bird. The Daily Log and calendar credit summaries consolidate repeated values into an expandable credited-hours disclosure; the Google Drive screen uses a friendlier folder title without changing the actual folder or API. Attendance, report and forecast logic are unchanged.
 
@@ -30,11 +32,11 @@ Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-
 
 Tanaw is a lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.63)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.63)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.64)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.64)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
-- **Current assistant (v1.1.63):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
+- **Current assistant (v1.1.64):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
 
 - **Historical assistant reply exports (v1.1.55; superseded):** actual DOCX, XLSX, PPTX, visual PDF, TXT and CSV downloads generated locally. The visual PDF is readable but not selectable-text; real device Android file-picker saving needs verification.
 
@@ -53,10 +55,10 @@ Tanaw is a lightweight, offline-first internship tracker for students. Record at
 
 | Edition | Version | Availability |
 | --- | --- | --- |
-| Web | v198 | Latest published web edition |
-| Android | v1.1.63 | Latest signed installer (Android 8.0+) |
+| Web | v199 | Latest published web edition |
+| Android | v1.1.64 | Latest signed installer (Android 8.0+) |
 
-The dashboard progress card flips to a live clock and session timer, which work offline; hours count only after confirming the work log. The link and QR above download the same v1.1.63 installer. The current QR uses the permanent Tanaw.apk address; the original OJT_Tracker.apk address is retained as an identical copy. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
+The dashboard progress card flips to a live clock and session timer, which work offline; hours count only after confirming the work log. The link and QR above download the same v1.1.64 installer. The current QR uses the permanent Tanaw.apk address; the original OJT_Tracker.apk address is retained as an identical copy. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
 
 ### Install on Android
 
@@ -64,7 +66,7 @@ The dashboard progress card flips to a live clock and session timer, which work 
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tanaw account is not required.
 
-If you are using v1.1.62 or another compatible installation signed with the same Android key, install v1.1.63 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you are using v1.1.63 or another compatible installation signed with the same Android key, install v1.1.64 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 
