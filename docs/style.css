@@ -4242,3 +4242,34 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  #entryForm [data-journal-ai-content]>p{font-size:.82rem;line-height:1.58;padding:11px 12px}
  #entryForm .journal-ai-privacy strong{color:var(--ink)}
 }
+
+/* Compact local language controls; preserve the existing theme controls. */
+.language-options{margin-top:4px}
+.language-options button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+html[lang="fil"] .bottom-label{font-size:clamp(9px,2.7vw,11px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html[lang="fil"] .profile-row-copy{min-width:0;overflow-wrap:anywhere}
+ .language-options[data-language="fil"]::before{transform:translateX(100%)}
+html[lang="fil"] .status-option>span,html[lang="fil"] .status-trigger-text{min-width:0;overflow-wrap:anywhere}
+
+/* Keep longer localized labels within the viewport. Horizontal summary cards
+   remain scrollable inside their own container rather than widening the page. */
+html[lang="fil"] #main[data-view="overview"] .summary-carousel{width:100%;max-width:100%;min-width:0;overflow-x:auto}
+html[lang="fil"] #main[data-view="overview"] .completion-card{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;min-width:0}
+html[lang="fil"] .completion-stats small{white-space:normal;overflow-wrap:anywhere}
+html[lang="fil"] #main .report-heading-actions{flex-wrap:wrap}
+html[lang="fil"] #main .report-heading-actions>.btn{min-width:0;white-space:normal}
+@media(max-width:340px){html[lang="fil"] #main .report-heading-actions>.btn{padding:7px 6px;min-width:0;font-size:.68rem;gap:3px}}
+html[lang="fil"] .report-guide-bottom{flex-wrap:wrap;min-width:0}
+html[lang="fil"] .report-guide-bottom .btn{white-space:normal;max-width:100%;min-width:0}
+
+html[lang="fil"] #profileFieldForm{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+html[lang="fil"] #profileFieldForm input{width:100%;min-width:0;max-width:100%}
+html[lang="fil"] #dialog .dialog-head h2{min-width:0;white-space:normal;overflow-wrap:anywhere}
+html[lang="fil"] #dialog .dialog-head .icon{flex-shrink:0}
+html[lang="fil"] #dialogContent .form-actions .btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+/* Filipino strings may wrap; keep the actual photo upload controls inside the card. */
+html[lang="fil"] #dialogContent .doc-add-panel{min-width:0;max-width:100%;overflow-wrap:anywhere}
+html[lang="fil"] #dialogContent .doc-upload-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:normal}
+@media(max-width:340px){html[lang="fil"] #dialogContent .doc-upload-actions>.btn{font-size:.68rem;line-height:1.25;padding:6px 5px;gap:3px}}

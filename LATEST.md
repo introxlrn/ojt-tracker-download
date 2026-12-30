@@ -1,14 +1,20 @@
 # Latest OJT Time Tracker release
 
+Profile now has individual Frequently Asked Questions and System Updates rows. Removed the redundant app tour link from System Updates while keeping welcome onboarding and developer credits. The app and landing version are aligned.
+
+Expanded Filipino (Tagalog) interface across app-authored screens, common and rare dialogs, labels, dates, errors and announcements; native app-owned App Lock text, file export messages, share titles and generic phone notifications now follow the selected language. English and Filipino use the same local records and calculations. Official reports, user-entered text, product names and external Google/Android system prompts remain original. Browser regression and mock native tests passed; physical Android testing remains necessary.
+
+New offline English / Filipino (Tagalog) interface selection in App Settings. The preference stays on this device; user records, official report data and calculations are unchanged. Some native Android/system/provider messages and uncommon dynamic interface copy remain English. Recovery Copy now offers download and confirmed restoration of the previous records and photos. Android JSON, encrypted backup, CSV and XLSX exports use the native document picker.
+
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
-Android v1.1.37 · Web v172
+Android v1.1.40 · Web v175
 
 Online journal drafting now uses SEA-LION with explicit Waray/Filipino/English handling and English formal report review; untranslatable/ambiguous drafts fail safely. Local cleanup is clearly offline and does not translate. Dashboard returns to a compact icon-only repeat affordance; Photo Documentation Back sits above the heading and Print/PDF is inside the Photo Records header.
 
 Photo Documentation opens the newest successfully saved image automatically, with numbered slide position, tap/swipe navigation, and matching Delete-left/Edit-right actions. Cancelled uploads keep the prior photo and caption.
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.37)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.40)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)

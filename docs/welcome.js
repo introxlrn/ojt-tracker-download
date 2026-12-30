@@ -28,14 +28,14 @@
   selected=name;
   const [alt,desc]=previews[name];
   picture.src='tour/'+name+'-'+(dark?'dark':'light')+'.png';
-  picture.alt=alt;caption.textContent=desc;
+  picture.alt=window.OJTLocale?.translate(alt)||alt;caption.textContent=window.OJTLocale?.translate(desc)||desc;
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preview===name)));
   placeIndicator();
  }
  function setTheme(){
   root.classList.toggle('dark',dark);
   const b=document.querySelector('#welcomeTheme');
-  b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+  b.setAttribute('aria-label',window.OJTLocale?.translate(dark?'Switch to light mode':'Switch to dark mode')||(dark?'Switch to light mode':'Switch to dark mode'));
   b.innerHTML=dark?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M5 19l2-2"/></svg>':'<svg viewBox="0 0 24 24"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg>';
   setPreview(selected);
  }

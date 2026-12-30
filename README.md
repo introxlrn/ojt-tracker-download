@@ -1,10 +1,16 @@
 # OJT Time Tracker
 
+Profile now has individual Frequently Asked Questions and System Updates rows. Removed the redundant app tour link from System Updates while keeping welcome onboarding and developer credits. The app and landing version are aligned.
+
+Expanded Filipino (Tagalog) interface across app-authored screens, common and rare dialogs, labels, dates, errors and announcements; native app-owned App Lock text, file export messages, share titles and generic phone notifications now follow the selected language. English and Filipino use the same local records and calculations. Official reports, user-entered text, product names and external Google/Android system prompts remain original. Browser regression and mock native tests passed; physical Android testing remains necessary.
+
+New offline English / Filipino (Tagalog) interface selection in App Settings. The preference stays on this device; user records, official report data and calculations are unchanged. Some native Android/system/provider messages and uncommon dynamic interface copy remain English. Recovery Copy now offers download and confirmed restoration of the previous records and photos. Android JSON, encrypted backup, CSV and XLSX exports use the native document picker.
+
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
 A lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.37)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.37)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.40)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.40)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
@@ -21,10 +27,10 @@ A lightweight, offline-first internship tracker for students. Record attendance,
 
 | Edition | Version | Availability |
 | --- | --- | --- |
-| Web | v172 | Latest published web edition |
-| Android | v1.1.37 | Latest signed installer (Android 8.0+) |
+| Web | v175 | Latest published web edition |
+| Android | v1.1.40 | Latest signed installer (Android 8.0+) |
 
-The dashboard progress card flips to a live clock and session timer, which work offline; hours count only after confirming the work log. The link and QR above download the same v1.1.37 installer. The QR uses the permanent direct APK address. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
+The dashboard progress card flips to a live clock and session timer, which work offline; hours count only after confirming the work log. The link and QR above download the same v1.1.40 installer. The QR uses the permanent direct APK address. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
 
 ### Install on Android
 
@@ -32,7 +38,7 @@ The dashboard progress card flips to a live clock and session timer, which work 
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tracker account is not required.
 
-If you are using the newer app (1.0.91–1.1.35), install v1.1.37 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you are using the newer app (1.0.91–1.1.35), install v1.1.40 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 
