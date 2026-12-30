@@ -4176,3 +4176,28 @@ details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;b
  .backup-choice-group .profile-row-copy{min-width:0}
  .backup-choice-group .profile-row-copy small{white-space:normal;overflow-wrap:break-word}
 }
+/* Full-card photo carousel: navigate or swipe, and reveal the newly saved photo. */
+@media screen {
+ #dialogContent .doc-photo-carousel{position:relative;grid-auto-columns:100%;grid-template-columns:none!important;padding:0;scroll-padding-inline:0;gap:10px;margin-bottom:5px}
+ #dialogContent .doc-photo-carousel>.doc-photo{grid-column:auto;scroll-snap-align:start}
+ .doc-carousel-nav{display:flex;align-items:center;justify-content:center;gap:6px;margin:1px 0 9px;color:var(--muted)}
+ .doc-carousel-nav .doc-slide-arrow{width:32px;height:32px;min-width:32px;border-radius:50%;padding:0;background:var(--surface2);color:var(--blue)}
+ .doc-slide-arrow[data-action=docSlidePrev] svg{transform:rotate(180deg)}
+ .doc-slide-arrow:disabled{opacity:.35;cursor:default}
+ .doc-slide-arrow svg{width:16px;height:16px}
+ .doc-slide-dots{display:flex;align-items:center;gap:1px}
+ .doc-slide-dots button{display:grid;place-items:center;width:28px;height:32px;padding:0}
+ .doc-slide-dots button span{width:7px;height:7px;background:var(--line);border-radius:99px;transition:width .2s,background-color .2s}
+ .doc-slide-dots button[aria-pressed=true] span{width:16px;background:var(--blue)}
+ .doc-carousel-nav small{font-variant-numeric:tabular-nums;font-size:.73rem;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.doc-slide-dots button span{transition:none}}
+@media screen {
+ #dialogContent .doc-photo-carousel{display:grid!important;grid-auto-flow:column;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0}
+ #dialogContent .doc-photo-carousel::-webkit-scrollbar{display:none}
+ #dialogContent .doc-photo-carousel>.doc-photo{display:grid;grid-template-rows:auto auto;align-items:stretch;padding:9px;min-height:0;gap:9px}
+ #dialogContent .doc-photo-carousel .doc-image-button{width:100%;height:clamp(140px,28vw,240px);max-width:100%;min-width:0;border-radius:12px}
+ #dialogContent .doc-photo-carousel .doc-image-button img{object-fit:cover;width:100%;height:100%}
+ #dialogContent .doc-photo-carousel .doc-photo-content{display:flex;min-width:0;padding:2px;align-items:center}
+ #dialogContent .doc-photo-carousel .doc-photo-actions{flex-shrink:0}
+}
