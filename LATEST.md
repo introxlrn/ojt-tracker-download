@@ -1,5 +1,11 @@
 # Latest OJT Time Tracker release
 
+Refined live session actions: balanced Discard and Finish/Review buttons with matching curves, aligned sizing, contrast and focus. Existing timer and shared flip-card footprint unchanged.
+
+TANAW adds an offline, constraint-aware empirical Monte Carlo forecast (768 seeded paths), approved schedule capacity and deadline-risk guidance in the existing Planner. Requires eligible historical days for simulated estimates; sparse data and unknown future calendar are explicit. Simulated date ranges are not empirically validated confidence intervals. No attendance or approved schedule edits, no provider costs. Synthetic functional tests passed; empirical predictive accuracy requires consented real records and separate evaluation.
+
+Conversational online OJT AI guidance supports Filipino, Waray and English follow-ups; optional verified progress shares only aggregate credited minutes. Arithmetic is computed deterministically and distinguishes minimum workdays at the daily cap from scheduled completion. Chat is session-only, cleared on App Lock; no automated record changes. Online availability depends on the existing free AI quota.
+
 Profile now has individual Frequently Asked Questions and System Updates rows. Removed the redundant app tour link from System Updates while keeping welcome onboarding and developer credits. The app and landing version are aligned.
 
 Expanded Filipino (Tagalog) interface across app-authored screens, common and rare dialogs, labels, dates, errors and announcements; native app-owned App Lock text, file export messages, share titles and generic phone notifications now follow the selected language. English and Filipino use the same local records and calculations. Official reports, user-entered text, product names and external Google/Android system prompts remain original. Browser regression and mock native tests passed; physical Android testing remains necessary.
@@ -8,13 +14,13 @@ New offline English / Filipino (Tagalog) interface selection in App Settings. Th
 
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
-Android v1.1.40 · Web v175
+Android v1.1.43 · Web v178
 
 Online journal drafting now uses SEA-LION with explicit Waray/Filipino/English handling and English formal report review; untranslatable/ambiguous drafts fail safely. Local cleanup is clearly offline and does not translate. Dashboard returns to a compact icon-only repeat affordance; Photo Documentation Back sits above the heading and Print/PDF is inside the Photo Records header.
 
 Photo Documentation opens the newest successfully saved image automatically, with numbered slide position, tap/swipe navigation, and matching Delete-left/Edit-right actions. Cancelled uploads keep the prior photo and caption.
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.40)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/OJT_Tracker.apk?v=1.1.43)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)

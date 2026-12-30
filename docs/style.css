@@ -4273,3 +4273,67 @@ html[lang="fil"] #dialogContent .doc-add-panel{min-width:0;max-width:100%;overfl
 html[lang="fil"] #dialogContent .doc-upload-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
 html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:normal}
 @media(max-width:340px){html[lang="fil"] #dialogContent .doc-upload-actions>.btn{font-size:.68rem;line-height:1.25;padding:6px 5px;gap:3px}}
+
+/* Compact optional OJT AI chat */
+.assistant-chat-launch{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:6px 0 12px;flex-wrap:wrap}
+.assistant-chat-launch small{font-size:.69rem;color:var(--muted)}
+.assistant-chat-launch .btn{padding:7px 12px;min-height:34px;font-size:.77rem;border-radius:14px}
+#assistantChatForm{display:grid;gap:10px;min-width:0}
+#assistantChatForm .dialog-head{margin-bottom:0}
+.assistant-chat-messages{display:flex;flex-direction:column;gap:8px;min-height:112px;max-height:min(36vh,360px);overflow:auto;padding:8px;background:var(--surface2);border-radius:16px}
+.assistant-chat-bubble{max-width:90%;padding:9px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);overflow-wrap:anywhere}
+.assistant-chat-bubble.from-user{align-self:flex-end;background:var(--blue-soft);border-color:transparent}.assistant-chat-bubble.from-assistant{align-self:flex-start}
+.assistant-chat-bubble small{font-size:.69rem;color:var(--muted);font-weight:650}.assistant-chat-bubble p{margin:4px 0 0;font-size:.83rem;line-height:1.45;white-space:pre-wrap}
+.assistant-chat-empty{font-size:.8rem;margin:0;line-height:1.4}
+.assistant-chat-privacy{font-size:.7rem;color:var(--muted);line-height:1.4;margin:0}
+.assistant-chat-optin{display:flex;align-items:center;gap:8px;font-size:.76rem;line-height:1.35}.assistant-chat-optin input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--blue)}
+.assistant-chat-input textarea{min-height:50px;resize:vertical}.assistant-chat-actions{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.assistant-chat-actions .btn{min-height:34px;padding:7px 10px;font-size:.75rem;border-radius:14px}.assistant-chat-status{font-size:.75rem;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:340px){.assistant-chat-launch{justify-content:flex-start;gap:4px 8px}.assistant-chat-bubble{max-width:96%}}
+@media print{.assistant-chat-launch{display:none!important}}
+
+.assistant-chat-progress{padding:9px 10px;border:1px solid var(--line);border-radius:14px;background:var(--blue-soft);display:grid;gap:6px;overflow-wrap:anywhere}
+.assistant-chat-progress[hidden]{display:none}
+.assistant-chat-progress>strong{font-size:.77rem;color:var(--blue)}
+.assistant-progress-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.assistant-progress-grid>div{display:grid;gap:3px;min-width:0}
+.assistant-progress-grid small,.assistant-chat-progress>small{font-size:.65rem;color:var(--muted);line-height:1.3}
+.assistant-progress-grid b{font-size:.79rem}
+@media(max-width:360px){.assistant-progress-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* TANAW: compact, local adaptive forecast integrated into the existing planner. */
+.tanaw-card{display:grid;gap:10px;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--panel);min-width:0}
+.tanaw-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tanaw-head>div{display:grid;gap:3px;min-width:0}.tanaw-head strong{font-size:.9rem;letter-spacing:.04em;color:var(--blue)}
+.tanaw-head small,.tanaw-local{font-size:.69rem;color:var(--muted);line-height:1.3}
+.tanaw-local{border:1px solid var(--line);border-radius:12px;padding:3px 7px;white-space:nowrap}
+.tanaw-hero{background:var(--blue-soft);padding:10px 12px;border-radius:14px;display:grid;gap:3px;min-width:0}
+.tanaw-hero small{font-size:.7rem;color:var(--muted)}.tanaw-hero>strong{font-size:1.15rem;color:var(--ink);overflow-wrap:anywhere}.tanaw-hero>span{font-size:.72rem;line-height:1.35;color:var(--muted)}
+.tanaw-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:6px}
+.tanaw-metrics>div{display:grid;gap:3px;border:1px solid var(--line);border-radius:12px;padding:8px;min-width:0}
+.tanaw-metrics small{font-size:.68rem;color:var(--muted);overflow-wrap:anywhere}.tanaw-metrics b{font-size:.78rem;overflow-wrap:anywhere}
+.tanaw-note,.tanaw-method p{margin:0;color:var(--muted);font-size:.72rem;line-height:1.45;overflow-wrap:anywhere}
+.tanaw-deadline{padding:9px 10px;border:1px solid var(--line);border-radius:12px;display:grid;gap:4px;background:var(--surface2)}
+.tanaw-deadline.warn{border-color:var(--line);background:var(--surface2)}.tanaw-deadline.warn>strong,.tanaw-deadline.warn strong{color:var(--ink)}
+.tanaw-deadline.good{background:var(--blue-soft)}.tanaw-deadline>div{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.tanaw-deadline strong,.tanaw-deadline b{font-size:.77rem}.tanaw-deadline small{font-size:.7rem;line-height:1.35;color:var(--muted)}
+.tanaw-method{border-top:1px solid var(--line);padding-top:7px}.tanaw-method summary{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.72rem;color:var(--blue);font-weight:650;cursor:pointer;list-style:none}.tanaw-method summary::-webkit-details-marker{display:none}.tanaw-method summary svg{width:14px;height:14px;flex-shrink:0}.tanaw-method[open] p{margin-top:7px}
+
+/* The live session buttons share one height and rounded geometry. Keep a distinct
+   primary action without letting the secondary control collapse into a tiny pill. */
+@media screen {
+ #main .dashboard-clock-face .live-session-actions{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:8px;width:100%;min-width:0}
+ #main .dashboard-clock-face[data-session-state=running] .live-session-actions,#main .dashboard-clock-face[data-session-state=review] .live-session-actions{grid-template-columns:minmax(0,0.62fr) minmax(0,1fr)}
+ #main .dashboard-clock-face .live-session-actions .btn{width:100%;height:32px;min-height:32px;min-width:0;padding:5px 9px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:.71rem;font-weight:650;line-height:1.1;white-space:nowrap;box-shadow:none}
+ #main .dashboard-clock-face .live-session-actions .btn svg{width:14px;height:14px;flex:0 0 14px}
+ #main .dashboard-clock-face .live-session-actions .live-discard{background:#102a604d;color:#fff;border:1px solid #ffffff91}
+ #main .dashboard-clock-face .live-session-actions .live-discard:hover{background:#ffffff24;border-color:#ffffffb5}
+ #main .dashboard-clock-face .live-session-actions .live-primary{background:#fff;color:#174a9d;border:1px solid #fff}
+ #main .dashboard-clock-face .live-session-actions .live-primary:hover{background:#eaf2ff;color:#174a9d;border-color:#eaf2ff}
+ #main .dashboard-clock-face .live-session-actions .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+ @media(max-width:330px){
+  #main .dashboard-clock-face .live-session-actions{gap:6px}
+  #main .dashboard-clock-face .live-session-actions .btn{height:30px;min-height:30px;padding-inline:5px;font-size:.65rem;gap:4px;border-radius:10px}
+  #main .dashboard-clock-face .live-session-actions .btn svg{width:12px;height:12px;flex-basis:12px}
+ }
+}
