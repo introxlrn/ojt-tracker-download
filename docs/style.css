@@ -4586,3 +4586,50 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 .tanaw-meaning-caption{font-size:.71rem;color:var(--muted);line-height:1.45;margin:0;padding:0 2px}
 
 .landing-download-meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.landing-download-meta strong{font-size:inherit;color:var(--ink);font-weight:650;white-space:nowrap}
+
+.assistant-history-item{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;gap:3px;border-radius:14px;background:var(--panel);border:1px solid var(--line);padding-right:4px;min-width:0}
+.assistant-history-item .assistant-history-row{border:0;background:transparent;min-width:0}
+.assistant-history-delete{width:38px;height:38px;border-radius:50%;background:var(--bg);color:var(--muted);display:grid;place-items:center}
+.assistant-history-delete svg{width:17px;height:17px}
+.assistant-history-delete:hover{color:var(--danger)}
+.assistant-history-confirm{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:11px;display:grid;gap:6px}
+.assistant-history-confirm strong{font-size:.84rem}.assistant-history-confirm small,.assistant-history-status{font-size:.73rem;line-height:1.4;color:var(--muted)}
+.assistant-history-status:empty{display:none}
+.assistant-history-confirm-actions{display:flex;gap:7px;justify-content:flex-end}
+.assistant-history-confirm-actions button{min-height:36px;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:.76rem;font-weight:650;color:var(--ink)}
+.assistant-history-confirm-actions .danger-action{color:var(--danger);background:var(--bg)}
+.assistant-attachments{display:grid;gap:4px}
+#assistantChatForm .assistant-attachments button{display:grid;grid-template-columns:38px minmax(0,1fr);gap:9px;align-items:center;text-align:left;border:0;background:var(--panel);border-radius:14px;min-height:48px;padding:6px 8px;color:var(--ink)}
+.assistant-attachments button:hover{background:var(--blue-soft)!important}
+.assistant-attachments .attachment-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);color:var(--ink)}
+.assistant-attachments .attachment-icon svg{width:18px;height:18px;stroke-width:1.8}
+.assistant-attachments .attachment-copy{display:grid;gap:2px;min-width:0}
+.assistant-attachments strong{font-size:.84rem}.assistant-attachments small{font-size:.69rem;color:var(--muted)}
+.assistant-attachments button:disabled{opacity:.55}
+.tanaw-title-line{display:flex;align-items:center;gap:5px}
+.tanaw-about-toggle{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);padding:0}
+.tanaw-about-toggle svg{width:16px;height:16px}
+.tanaw-about-copy{padding:8px 9px;border-radius:12px;background:var(--surface2);display:grid;gap:5px}
+.tanaw-about-copy[hidden]{display:none!important}.tanaw-about-copy strong{font-size:.73rem;font-weight:650;line-height:1.4}.tanaw-about-copy p{font-size:.7rem;line-height:1.45;color:var(--muted);margin:0}
+
+/* Contextual info uses one anchored top-layer popup throughout the app. */
+#contextHelpDialog.context-help-dialog{position:fixed;inset:auto;left:10px;top:10px;margin:0;transform:none;width:min(310px,calc(100vw - 20px));max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);padding:0;border:1px solid var(--line);border-radius:19px;background:var(--panel);color:var(--ink);box-shadow:0 12px 38px #16233f35;overflow:auto;overscroll-behavior:contain}
+#contextHelpDialog.context-help-dialog::backdrop{background:transparent;backdrop-filter:none}
+#contextHelpDialog .context-help-card{padding:12px;display:block;max-height:none}
+#contextHelpDialog .context-help-head{display:flex;align-items:center;gap:7px}
+#contextHelpDialog .context-help-head h2{font-size:.84rem;flex:1;min-width:0;line-height:1.3}
+#contextHelpDialog .context-help-modal-icon{display:none}
+#contextHelpDialog .context-help-close{width:28px;height:28px;flex:0 0 28px;border:0;border-radius:50%;background:var(--surface2);color:var(--muted)}
+#contextHelpDialog .context-help-close svg{width:15px;height:15px}
+#contextHelpDialog .context-help-text{font-size:.76rem;line-height:1.5;padding-top:7px;overflow-wrap:anywhere}
+#contextHelpDialog .context-help-text p{margin:6px 0 0}
+.tanaw-title-line .context-help-inline{margin:0;display:inline-flex}.tanaw-title-line .context-help-trigger{width:25px;height:25px;flex:0 0 25px}
+/* Calendar polish: subtle cell boundaries, preserve all semantic colors. */
+#main[data-view=attendance] .calendar-day:not(.selected){border-color:color-mix(in srgb,var(--line) 82%,transparent)}
+#main[data-view=attendance] .calendar-day.unlogged:not([class*="holiday-"]):not(.selected){background:color-mix(in srgb,var(--panel) 88%,var(--bg))}
+#main[data-view=attendance] .calendar-day:not(.selected):hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+#main[data-view=attendance] .calendar-day.selected{border-color:var(--blue)}
+#main[data-view=attendance] .calendar-day.is-today:not(.selected){border-color:color-mix(in srgb,var(--blue) 52%,var(--line))}
+#main[data-view=attendance] .calendar-day{border-radius:11px}
+#main[data-view=attendance] .calendar-grid{column-gap:4px;row-gap:4px}
+@media(max-width:340px){#main[data-view=attendance] .calendar-grid{gap:3px}#main[data-view=attendance] .calendar-day{border-radius:9px}}
