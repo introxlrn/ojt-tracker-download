@@ -6217,3 +6217,67 @@ button.silay-tap:active{transform:none}
  .dark #main:is([data-view=attendance],[data-view=weekly])>.report-page-heading .report-heading-actions>.report-icon-action.primary:hover{background:radial-gradient(circle 14px at center,#2c71e0 96%,transparent 100%)}
  @media(max-width:320px){#main[data-view=attendance]>.report-page-heading .report-heading-actions{gap:4px}}
 }
+
+/* One shared contributor card; one quiet, bidirectional divider between the two unchanged rows. */
+@media screen{
+ .tanaw-credits .credits-people{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:17px;background-color:var(--panel);background-image:linear-gradient(115deg,#fff,#f7f8fb);box-shadow:0 2px 7px #1e293b08}
+ .dark .tanaw-credits .credits-people{background-color:var(--panel);background-image:linear-gradient(115deg,#1e1f23,#27292e);box-shadow:none}
+ .tanaw-credits .credits-people::before{content:"";position:absolute;inset:0 0 0 36%;z-index:-1;pointer-events:none;background:repeating-linear-gradient(112deg,transparent 0 12px,#66758a10 12px 13px);mask-image:linear-gradient(90deg,transparent,#000);-webkit-mask-image:linear-gradient(90deg,transparent,#000);opacity:.8}
+ .dark .tanaw-credits .credits-people::before{background:repeating-linear-gradient(112deg,transparent 0 12px,#c5ceda10 12px 13px)}
+ .tanaw-credits .credits-person,.dark .tanaw-credits .credits-person{display:flex;align-items:center;gap:11px;min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;isolation:auto}
+ .tanaw-credits .credits-person::before,.tanaw-credits .credits-person::after{content:none!important;animation:none!important;background:none!important}
+ .tanaw-credits .credits-person>span:last-child,.dark .tanaw-credits .credits-person>span:last-child{padding:0;border:none;background:transparent;box-shadow:none;flex:1;min-width:0}
+ .tanaw-credits .credits-person strong,.tanaw-credits .credits-person small{overflow-wrap:anywhere}
+ .tanaw-credits .credits-divider{position:relative;height:1px;width:100%;overflow:hidden;background:var(--line);min-width:0}
+ .tanaw-credits .credits-divider::after{content:"";position:absolute;left:0;top:0;bottom:0;width:28%;pointer-events:none;background:linear-gradient(90deg,transparent,#4e87d4 50%,transparent);opacity:.85;animation:credits-divider-wave 1s linear infinite alternate;animation-play-state:paused}
+ .dark .tanaw-credits .credits-divider::after{background:linear-gradient(90deg,transparent,#8ab9fa 50%,transparent)}
+ .tanaw-credits .credits-people.credits-divider-visible .credits-divider::after{animation-play-state:running}
+ @media(max-width:350px){.tanaw-credits .credits-people{padding:9px;gap:9px}.tanaw-credits .credits-person{gap:8px}}
+}
+@keyframes credits-divider-wave{from{left:0}to{left:72%}}
+@media(prefers-reduced-motion:reduce){.tanaw-credits .credits-divider::after{animation:none!important;opacity:0!important}}
+
+/* Read-only milestone carousel: no autoplay, one snap-aligned stage, accessible manual indicators. */
+.streak-milestones.streak-carousel{display:grid;gap:2px;min-width:0}
+.streak-carousel-track{position:relative;display:flex;align-items:stretch;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain;min-width:0;max-width:100%;border-radius:14px;touch-action:pan-x pan-y}
+.streak-carousel-track::-webkit-scrollbar{display:none}
+.streak-carousel-track:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.streak-carousel-track>.streak-milestone{flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:10px 11px;gap:9px;border:1px solid var(--line);border-radius:14px;background:var(--surface2,var(--bg))}
+.streak-carousel-track>.streak-milestone.is-active{border-color:var(--blue);background:color-mix(in srgb,var(--blue-soft) 45%,var(--panel))}
+.streak-carousel-track .streak-milestone-art{width:48px;height:48px;flex:0 0 48px}
+.streak-carousel-track .streak-milestone-art>*{width:100%;height:100%}
+.streak-carousel-track .streak-milestone:not(.unlocked) .streak-milestone-art{opacity:.7}
+.streak-carousel-track .streak-milestone>div{min-width:0;overflow-wrap:anywhere}
+.streak-carousel-track .streak-milestone-state{font-size:.68rem}
+.streak-carousel-dots{display:flex;justify-content:center;gap:0;min-width:0}
+.streak-carousel-dot{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;background:transparent}
+.streak-carousel-dot>span{width:7px;height:7px;border-radius:99px;background:var(--muted);opacity:.55;transition:width .18s ease,background .18s ease,opacity .18s ease}
+.streak-carousel-dot[aria-pressed=true]>span{width:19px;background:var(--blue);opacity:1}
+.streak-carousel-dot:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+@media(max-width:340px){.streak-carousel-track>.streak-milestone{padding:8px;gap:6px}.streak-carousel-track .streak-milestone-art{width:38px;height:38px;flex-basis:38px}}
+@media(prefers-reduced-motion:reduce){.streak-carousel-dot>span{transition:none}}
+
+/* A compact current streak summary, distinct from the read-only milestone slides. */
+.streak-dialog{gap:9px}
+.streak-dialog .streak-detail-hero{padding:9px 11px;gap:10px;border-radius:15px}
+.streak-dialog .streak-detail-art{width:48px;height:48px;flex:0 0 48px}
+.streak-dialog .streak-detail-hero>div{gap:2px}
+.streak-dialog .streak-detail-count{font-size:1.65rem;gap:5px;line-height:1.05}
+.streak-dialog .streak-detail-count .streak-flame{width:19px;height:23px}
+.streak-dialog .streak-detail-hero strong{font-size:.8rem}
+.streak-dialog .streak-detail-hero small{font-size:.72rem}
+@media(max-width:340px){.streak-dialog .streak-detail-hero{padding:8px;gap:8px}.streak-dialog .streak-detail-art{width:42px;height:42px;flex-basis:42px}}
+
+/* Preserve the current Calendar anchor only when shorter month content would clamp it. */
+@media screen{
+ #main[data-view=attendance]{min-height:max(75vh,var(--calendar-navigation-min-height,0px))}
+ #reviewForm .review-session-picker:has(button:nth-child(3)):not(:has(button:nth-child(4))){--review-session-outer-radius:24px;border-radius:var(--review-session-outer-radius)}
+ #reviewForm .review-session-picker:has(button:nth-child(3)):not(:has(button:nth-child(4))) button{border-radius:calc(var(--review-session-outer-radius) - 4px)}
+}
+
+/* Photo Documentation action surface looks slimmer without shrinking either touch target. */
+@media screen{
+ #dialog #dialogContent .doc-photo-actions{padding:0;gap:2px;background:transparent}
+ .doc-photo-actions::after{content:'';position:absolute;inset:5px 0;border-radius:999px;background:color-mix(in srgb,var(--ink) 5%,transparent);pointer-events:none;z-index:-1}
+ #dialog #dialogContent .doc-photo-actions::before{height:calc(var(--toolbar-highlight-h,36px) - 4px);transform:translate(var(--toolbar-highlight-x,6px),calc(var(--toolbar-highlight-y,6px) + 2px))}
+}
