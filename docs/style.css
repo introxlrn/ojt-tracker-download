@@ -5156,3 +5156,67 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 #main .dashboard-clock-face .live-credit-sweep[data-animate=true] .live-credit-hand{transition:transform .9s linear}
 @media(prefers-reduced-motion:reduce){#main .dashboard-clock-face .live-credit-sweep .live-credit-hand{transition:none!important}}
 @media(max-width:330px){#main .dashboard-clock-face .live-credit-caption{font-size:.60rem}#main .dashboard-clock-face .live-credit-sweep{width:12px;height:12px}}
+
+/* Static internship progress retains the established Tanaw hero surface. */
+@media screen{
+ #main .dashboard-static-progress{margin:0 0 12px;border-radius:25px;background:linear-gradient(115deg,#173968,#245dc5);border-color:transparent;color:#fff;min-width:0;cursor:default;overflow:hidden}
+ /* The sole attendance action area is now the dedicated blue card in Daily Log. */
+ #main .daily-live-attendance.daily-live-card{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:12px;padding:14px 15px;border-radius:23px;background:radial-gradient(ellipse at 100% 0%,#ffffff13 0%,transparent 58%),linear-gradient(115deg,#173968,#2457b5);border:1px solid #245391;color:#fff;box-shadow:0 4px 14px #14386f1a;min-width:0}
+ #main .daily-live-card .daily-live-header{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px}
+ #main .daily-live-card .daily-live-icon{background:#ffffff1c;color:#e9f2ff;border:1px solid #ffffff20;align-self:start}
+ #main .daily-live-card .daily-live-copy strong{color:#fff;font-size:.93rem;line-height:1.2}
+ #main .daily-live-card .daily-live-copy small{color:#e2ecff;font-size:.73rem;line-height:1.3}
+ #main .daily-live-card .daily-live-statusline{margin-top:4px}
+ #main .daily-live-card [data-daily-live-status]{color:#e4edff;background:#102c5c63}
+ #main .daily-live-card [data-daily-live-status][data-tone=success]{color:#c0f9df;background:#123d466b}
+ #main .daily-live-card [data-daily-live-status][data-tone=warning]{color:#ffe9aa;background:#47341769}
+ #main .daily-live-card [data-daily-live-status][data-tone=danger]{color:#ffd4d4;background:#5b243a69}
+ #main .daily-live-card [data-daily-live-unsaved]{background:#ffffff12;color:#e4edff;border-color:#ffffff42}
+ #main .daily-live-card .daily-live-timepair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;background:#0b285837;border:1px solid #ffffff21;border-radius:14px;padding:10px 12px}
+ #main .daily-live-card .daily-live-timepair>div{min-width:0;display:grid;gap:3px}
+ #main .daily-live-card .daily-live-timepair>div+div{text-align:right;justify-items:end}
+ #main .daily-live-card .daily-live-timepair small{color:#e2ecff;font-size:.68rem;line-height:1.2;overflow-wrap:anywhere}
+ #main .daily-live-card .daily-live-clock{font-size:clamp(.95rem,4vw,1.24rem);font-weight:730;line-height:1.12;font-variant-numeric:tabular-nums;letter-spacing:-.035em;white-space:nowrap}
+ #main .daily-live-card .daily-live-timer{font-size:clamp(1.06rem,4.6vw,1.46rem);line-height:1.12;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+ #main .daily-live-card .live-credit-caption{display:flex;align-items:center;justify-content:flex-end;gap:4px;text-align:right}
+ #main .daily-live-card .live-credit-sweep{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.3}
+ #main .daily-live-card .live-credit-ticks{opacity:.6}
+ #main .daily-live-card .live-credit-hand{transform-box:view-box;transform-origin:50% 50%;transform:rotate(var(--credit-turn));stroke-linecap:round}
+ #main .daily-live-card .live-credit-sweep[data-animate=true] .live-credit-hand{transition:transform .9s linear}
+ #main .daily-live-card .daily-live-actions{display:flex;flex-wrap:nowrap;gap:8px;max-width:none;grid-column:1/-1}
+ #main .daily-live-card .daily-live-actions .btn{min-width:0;min-height:44px;border-radius:999px;font-size:.78rem;line-height:1.15;font-weight:700;padding:8px 10px}
+ #main .daily-live-card .daily-live-actions .daily-live-button{flex:1 1 0;background:#fff;color:#15438b;border:1px solid #fff}
+ #main .daily-live-card .daily-live-actions .daily-live-discard{flex:0 1 38%;width:auto;background:#0c2e5a36;color:#fff;border:1px solid #ffffff84}
+ #main .daily-live-card .daily-live-actions .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+ @media(max-width:330px){
+  #main .daily-live-attendance.daily-live-card{padding:11px;gap:10px}
+  #main .daily-live-card .daily-live-timepair{padding:9px;gap:6px}
+  #main .daily-live-card .daily-live-clock{font-size:.83rem}
+  #main .daily-live-card .daily-live-timer{font-size:1.04rem}
+  #main .daily-live-card .daily-live-timepair small{font-size:.62rem}
+  #main .daily-live-card .live-credit-sweep{width:12px;height:12px}
+ }
+}
+@media(prefers-reduced-motion:reduce){#main .daily-live-card .live-credit-sweep .live-credit-hand{transition:none!important}}
+
+/* Native-style segmented pill: stable track, sliding surface, no layout shift. */
+@media screen {
+ #entryForm.entry-compact-sessions .entry-session-tabs,
+ #main[data-view=appearance] .profile-appearance{border-radius:999px}
+ #entryForm.entry-compact-sessions .entry-session-tabs::before,
+ #main[data-view=appearance] .profile-appearance::before{border-radius:999px;transition:transform .26s cubic-bezier(.22,.74,.24,1),background-color .18s ease}
+ #entryForm.entry-compact-sessions .entry-session-tabs>button,
+ #main[data-view=appearance] .profile-appearance>button{border-radius:999px;transition:color .18s ease}
+ #entryForm.entry-compact-sessions .entry-session-tabs::before{box-shadow:0 1px 4px #00000018}
+ #main[data-view=appearance] .profile-appearance>button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+ #main[data-view=appearance] .language-options[data-slide-direction=fil]::before{animation:tanaw-pill-to-right .26s cubic-bezier(.22,.74,.24,1)}
+ #main[data-view=appearance] .language-options[data-slide-direction=en]::before{animation:tanaw-pill-to-left .26s cubic-bezier(.22,.74,.24,1)}
+}
+@keyframes tanaw-pill-to-right{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@keyframes tanaw-pill-to-left{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){
+ #entryForm.entry-compact-sessions .entry-session-tabs::before,
+ #entryForm.entry-compact-sessions .entry-session-tabs>button,
+ #main[data-view=appearance] .profile-appearance::before,
+ #main[data-view=appearance] .profile-appearance>button{transition:none!important;animation:none!important}
+}
