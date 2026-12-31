@@ -5015,3 +5015,95 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 #targetPlanForm .tanaw-research-comparison{margin:0;padding:9px;border-radius:11px}
 #targetPlanForm .tanaw-research-comparison>summary{font-size:.72rem}
 #targetPlanForm .tanaw-research-comparison:not([open])>:not(summary){display:none!important}
+
+/* v171: separate deterministic target capacity from attendance-based forecast. */
+.completion-planner-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}
+.completion-planner-actions>.planner-btn{margin:0;min-width:0;min-height:38px;padding:6px 8px;gap:5px;font-size:.73rem;line-height:1.2;white-space:normal}
+.completion-planner-actions>.planner-btn svg{width:15px;height:15px;flex:none}
+#targetPlanForm .planner-cross-link{min-height:36px;font-size:.76rem}
+#tanawForecastView .tanaw-card{margin:0;padding:10px;gap:7px;border-radius:15px}
+#tanawForecastView .tanaw-head .context-help-trigger{width:24px;height:24px}
+#tanawForecastView .tanaw-hero{padding:9px 11px;gap:3px}
+#tanawForecastView .tanaw-evidence{gap:2px 6px}
+#tanawForecastView .tanaw-deadline{padding:7px 9px;gap:2px}
+#tanawForecastView .tanaw-method{padding-top:3px}
+#tanawForecastView .tanaw-method>summary{min-height:30px}
+#tanawForecastView .tanaw-method>summary>span{display:flex;align-items:center;gap:5px}
+#tanawForecastView .tanaw-method[open]>summary>span svg{transform:none}
+#tanawForecastView .tanaw-research-comparison{margin:0;padding:9px;border-radius:11px}
+#tanawForecastView .tanaw-research-comparison>summary{font-size:.72rem}
+#tanawForecastView .tanaw-research-comparison:not([open])>:not(summary){display:none!important}
+.tanaw-selected-target{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:2px;font-size:.72rem;color:var(--muted)}
+.tanaw-selected-target strong{color:var(--ink);flex:1}
+.tanaw-selected-target .action-link,.tanaw-target-link{font-size:.72rem;text-align:left;padding:4px 0;min-height:28px}
+
+/* Requested rounded Supervisor Review session picker only. */
+@media screen {
+ #reviewForm .review-session-picker{padding:4px;gap:4px;border-radius:999px}
+ #reviewForm .review-session-picker button{border-radius:999px;min-height:37px;padding-block:6px}
+ #reviewForm .review-session-picker button small{border-radius:999px}
+}
+
+/* Supervisor Review: keep expanded note toggle beneath the text. */
+@media screen {
+ #reviewForm .rating-note-detail{min-width:0;overflow:visible}
+ #reviewForm .rating-note-detail>summary{display:grid;gap:5px;padding:3px 0 2px;text-align:left}
+ #reviewForm .rating-note-detail:not([open]) .rating-note-less,#reviewForm .rating-note-detail[open] .rating-note-more{display:none}
+ #reviewForm .rating-note-detail[open]{display:flex;flex-direction:column;gap:0;border-top:0;padding-top:0;min-width:0}
+ #reviewForm .rating-note-detail[open]>summary{order:2;margin:2px 0 0}
+ #reviewForm .rating-note-detail[open]::details-content{order:1}
+ #reviewForm .rating-note-detail[open]>p{order:1;margin:0;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+ #reviewForm .rating-note-detail[open] .rating-note-preview{display:none}
+ #reviewForm .rating-note-open{display:flex;align-items:center;min-height:28px}
+ #reviewForm .rating-note-detail>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+}
+
+/* Exclusive session categories, even with combined logs or unassigned legacy entries. */
+@media screen {
+ #reviewForm .review-session-picker:has(button:nth-child(3)){border-radius:20px;align-items:stretch}
+ #reviewForm .review-session-picker:has(button:nth-child(3)) button{gap:3px;min-height:44px;font-size:.7rem;line-height:1.15}
+ #reviewForm .review-session-picker:has(button:nth-child(3)) button span{overflow-wrap:normal;word-break:normal;white-space:normal;text-align:center}
+ #reviewForm .review-session-picker:has(button:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ @media(max-width:350px){#reviewForm .review-session-picker:has(button:nth-child(3)) button{font-size:.65rem;padding-inline:2px;gap:2px}#reviewForm .review-session-picker:has(button:nth-child(3)) button small{min-width:13px;padding-inline:2px}}
+}
+
+/* Daily Log Add entry: compact accessible icon-only control. */
+@media screen {
+ #main[data-view=daily]>section.card>.section-head>.daily-add-icon{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex:0 0 44px;border-radius:50%;display:grid;place-items:center}
+ #main[data-view=daily]>section.card>.section-head>.daily-add-icon svg{width:22px;height:22px}
+}
+
+/* Daily Log scoped refinement: round add icon and let timer copy use full width. */
+@media screen {
+ #main[data-view=daily] .daily-add-icon{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;flex:0 0 44px!important;border-radius:50%!important;display:grid;place-items:center}
+ #main[data-view=daily] .daily-add-icon svg{width:22px;height:22px}
+ .daily-live-attendance{border-radius:21px;padding:12px;gap:9px}
+ .daily-live-attendance .daily-live-icon{border-radius:50%;width:34px;height:34px;flex-basis:34px;align-self:start}
+ .daily-live-attendance .daily-live-copy{gap:3px}
+ .daily-live-attendance .daily-live-copy strong{font-size:.84rem}
+ .daily-live-attendance .daily-live-copy small{font-size:.72rem;line-height:1.35}
+ .daily-live-attendance .daily-live-actions .btn{border-radius:999px;min-height:40px;padding:7px 12px;font-size:.76rem;line-height:1.2}
+ @media(max-width:600px){
+  .daily-live-attendance{grid-template-columns:auto minmax(0,1fr);gap:8px 9px;padding:11px;border-radius:20px;align-items:start}
+  .daily-live-attendance .daily-live-actions{grid-column:1/-1;display:flex;flex-wrap:nowrap;max-width:none;gap:7px}
+  .daily-live-attendance .daily-live-actions .daily-live-button{flex:1 1 0;min-height:44px}
+  .daily-live-attendance .daily-live-actions .daily-live-discard{flex:0 1 38%;min-height:44px;width:auto}
+ }
+}
+
+/* Preserve card flow while replacing only the filtered Daily Log results. */
+.daily-results{display:contents}
+
+/* Credits: portraits stay outside the individual name/role surfaces. */
+@media screen {
+ .tanaw-credits .credits-people{background:transparent;padding:0;border-radius:0;gap:8px}
+ .tanaw-credits .credits-person{background:transparent;align-items:center;gap:12px;min-width:0}
+ .tanaw-credits .credits-person-photo{width:48px;height:48px;flex:0 0 48px;object-fit:cover}
+ .tanaw-credits .credits-person>span:last-child{flex:1;min-width:0;background:var(--bg);border-radius:16px;padding:9px 11px;gap:3px}
+ .tanaw-credits .credits-person strong,.tanaw-credits .credits-person small{overflow-wrap:anywhere}
+ @media(max-width:350px){
+  .tanaw-credits .credits-person{gap:8px}
+  .tanaw-credits .credits-person-photo{width:40px;height:40px;flex-basis:40px}
+  .tanaw-credits .credits-person>span:last-child{padding:8px 10px;border-radius:14px}
+ }
+}
