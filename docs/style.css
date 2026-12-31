@@ -5565,9 +5565,9 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 /* Dashboard heading doubles as the compact Silay welcome card. No extra card or data. */
 @media screen{
  #main[data-view=overview]>.heading{
-  display:grid;grid-template-columns:minmax(0,1fr) 72px;align-items:center;gap:10px;
+  display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px;
   padding:10px 13px 10px 14px;margin-bottom:12px;border-radius:22px;
-  border:1px solid var(--line);background:linear-gradient(112deg,var(--panel) 42%,var(--blue-soft));box-shadow:none
+  border:1px solid var(--line);background:linear-gradient(112deg,var(--blue-soft),var(--panel) 58%);box-shadow:none
  }
  #main[data-view=overview]>.heading>div{min-width:0}
  #main[data-view=overview]>.heading p{margin-top:4px;line-height:1.38;overflow-wrap:anywhere}
@@ -5587,7 +5587,7 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
  #main[data-view=overview] .dashboard-silay.is-greeting img{animation:tanaw-welcome-bird 5s ease-in-out 1 both}
  #main[data-view=overview] .dashboard-silay.is-greeting::before{animation:tanaw-welcome-ground 5s ease-in-out 1 both}
  @media(max-width:340px){
-  #main[data-view=overview]>.heading{grid-template-columns:minmax(0,1fr) 58px;gap:6px;padding:9px 9px 9px 11px}
+  #main[data-view=overview]>.heading{grid-template-columns:58px minmax(0,1fr);gap:6px;padding:9px 9px 9px 11px}
   #main[data-view=overview]>.heading>.dashboard-silay{width:58px;height:58px}
  }
  @media(prefers-reduced-motion:reduce){
@@ -5634,7 +5634,6 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 .silay-animate .silay-head{animation:silay-nod 5s ease-in-out 1 both}
 .silay-animate .silay-wing{animation:silay-wave 5s ease-in-out 1 both}
 .silay-animate .silay-tail{animation:silay-tail 5s ease-in-out 1 both}
-.silay-profile.silay-animate .silay-wing{animation-name:silay-profile-wing}
 .silay-assistant.silay-animate .silay-head{animation-name:silay-tilt}
 .silay-assistant.silay-animate .silay-eye-far{animation-name:silay-blink}
 @keyframes silay-wink{0%,16%,24%,55%,62%,100%{opacity:0}19%,21%,57%,59%{opacity:1}}
@@ -5646,10 +5645,7 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 @keyframes silay-tilt{0%,100%{transform:rotate(0)}20%,44%{transform:rotate(-5deg)}67%{transform:rotate(2deg)}}
 #main[data-view=overview] .dashboard-silay.is-greeting::before,#assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar::before{animation:none}
 .profile-hero{position:relative}
-.profile-silay{position:absolute;display:block;width:66px;height:66px;right:9px;top:8px;pointer-events:none}
-@media(max-width:340px){.profile-silay{width:48px;height:48px;right:5px}}
 @media(prefers-reduced-motion:reduce){.silay-rig *{animation:none!important;transform:none!important}.silay-eye-near,.silay-eye-far{opacity:0!important}}
-@media print{.profile-silay{display:none!important}}
 
 /* Rest and reduced-motion states reproduce the original approved art exactly. */
 .silay-rest{opacity:1}.silay-parts{opacity:0}
@@ -5779,3 +5775,156 @@ button.silay-tap:active{transform:none}
 @keyframes silay-folded-wing-transition{0%,13.9%,82.1%,100%{opacity:1;transform:none}14%,82%{opacity:0;transform:none}}
 @keyframes silay-belly-tuck{0%,13%,87%,100%{opacity:0}19%,80%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.silay-flight .silay-air-body,.silay-flight .silay-ground,.silay-flight .silay-feet,.silay-flight .silay-extended-wing,.silay-flight .silay-wing,.silay-flight .silay-belly-round{animation:none!important}.silay-extended-wing{opacity:0!important}}
+
+/* Stable Silay: no painted white ground or partially transparent double-layer handoff. */
+@keyframes silay-rest{0%{opacity:1}5%{opacity:0}90%,100%{opacity:1}}
+@keyframes silay-parts{0%{opacity:0}5%{opacity:1}90%,100%{opacity:0}}
+.silay-animate .silay-rest,.silay-animate .silay-parts{animation-timing-function:steps(1,end)}
+@media screen{
+ #main[data-view=overview]>.heading>div{grid-column:2;grid-row:1}
+ #main[data-view=overview]>.heading>.dashboard-silay{grid-column:1;grid-row:1;align-self:center;align-items:end;justify-items:center}
+ #main[data-view=overview]>.heading>.dashboard-silay .silay-rig{width:100%;height:calc(100% - 12px);align-self:end}
+ .dashboard-silay .silay-caption{position:absolute;top:-2px;left:50%;transform:translateX(-50%);z-index:1;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;font-size:.58rem;font-weight:650;line-height:1.25;padding:2px 4px;opacity:0;pointer-events:none}
+ .dashboard-silay.is-greeting:has(.silay-animate) .silay-caption{animation:silay-caption-greeting 5s linear 1 both}
+ .dashboard-silay[data-silay-busy="1"] .silay-caption{animation:silay-caption-reaction .25s ease-out 1 both}
+ @media(max-width:340px){.dashboard-silay .silay-caption{font-size:.55rem;padding:2px 3px}}
+}
+@keyframes silay-caption-greeting{0%,100%{opacity:0}7%,80%{opacity:1}}
+@keyframes silay-caption-reaction{0%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dashboard-silay .silay-caption{animation:none!important;opacity:0!important}}
+
+/* Brief text reveal is purely a mascot gesture caption, never an AI status. */
+.dashboard-silay .silay-caption>span{display:block}
+.dashboard-silay.is-greeting:has(.silay-animate) .silay-caption>span{animation:silay-caption-type .4s steps(5,end) .22s both}
+.dashboard-silay[data-silay-busy="1"] .silay-caption>span{animation:silay-caption-type .4s steps(5,end) both}
+@keyframes silay-caption-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.dashboard-silay .silay-caption>span{animation:none!important;clip-path:none}}
+
+/* A single secondary streak badge inside the existing progress card. */
+.streak-idle{--streak-color:#b7c5d7}.streak-egg{--streak-color:#fbd05e}.streak-hatch{--streak-color:#ffb36b}.streak-young{--streak-color:#8bd7ff}.streak-rare{--streak-color:#75e9ad}
+#main .dashboard-static-progress .streak-badge{display:inline-flex;align-items:center;gap:5px;text-align:start;min-height:44px;max-width:100%;padding:3px 8px 3px 5px;margin:5px 0 0;border:1px solid #ffffff22;border-radius:13px;background:#0a295d55;color:#fff;box-shadow:none;white-space:nowrap}
+.streak-badge:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.streak-badge-art,.streak-milestone-art{display:grid;place-items:center;width:30px;height:30px;flex:none}
+.streak-art,.streak-rare-art{display:block;width:100%;height:100%;object-fit:contain}
+.streak-badge .streak-art,.streak-badge .streak-rare-art{width:29px;height:29px}
+.streak-rare-art{mask:url('brand-silhouette.svg') center/contain no-repeat;-webkit-mask:url('brand-silhouette.svg') center/contain no-repeat}
+.streak-idle .streak-art{opacity:.58}
+.streak-badge-copy{display:grid;gap:1px;min-width:0;line-height:1.05}
+.streak-badge-copy strong{display:flex;align-items:center;gap:4px;font-size:.84rem;letter-spacing:-.01em;color:#fff}
+#main .streak-badge-copy small{font-size:.64rem;color:#dce8fa;line-height:1.1}
+.streak-flame{color:var(--streak-color);height:17px;width:14px;flex:none}
+.streak-chevron{width:13px;height:13px;flex:none;color:#c2d5f6}
+.streak-chevron path{stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.streak-art path,.streak-art circle,.streak-art ellipse,.streak-flame path{stroke:none!important}
+.streak-appear .streak-flame{animation:streak-glow .9s ease-in-out 1 both;transform-origin:50% 90%}
+@keyframes streak-glow{0%,100%{transform:scale(1)}40%{transform:scale(1.17) rotate(-5deg)}70%{transform:scale(.96) rotate(3deg)}}
+.streak-dialog{display:grid;gap:12px;min-width:0}
+.streak-detail-hero{display:flex;align-items:center;gap:14px;padding:13px;border-radius:18px;background:var(--surface2)}
+.streak-detail-art{width:66px;height:66px;flex:none;display:grid;place-items:center}
+.streak-detail-hero>div{display:grid;gap:3px;min-width:0}
+.streak-detail-count{font-size:2rem;font-weight:800;display:flex;align-items:center;gap:7px;line-height:1.1}
+.streak-detail-count .streak-flame{width:24px;height:29px;filter:drop-shadow(0 1px 1px #0002)}
+.streak-detail-hero strong,.streak-milestone strong{font-size:.85rem;line-height:1.3;display:block}
+.streak-detail-hero small,.streak-milestone small,.streak-date-range{font-size:.73rem;color:var(--muted)}
+.streak-detail-msg{margin:0;font-size:.84rem;line-height:1.4}
+.streak-next{font-size:.82rem;font-weight:650;color:var(--blue);background:var(--blue-soft);padding:9px 11px;border-radius:12px}
+.streak-milestones{display:grid;gap:6px}
+.streak-milestone{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:13px;padding:7px 9px;min-width:0}
+.streak-milestone>div{min-width:0;flex:1}
+.streak-milestone-state{font-size:.69rem;color:var(--muted);flex:none}
+.streak-milestone.unlocked .streak-milestone-state{font-weight:700;color:var(--blue)}
+.streak-milestone:not(.unlocked) .streak-milestone-art{opacity:.5}
+.streak-rules{border-top:1px solid var(--line);padding-top:9px;font-size:.82rem;line-height:1.5}
+.streak-rules summary{cursor:pointer;font-weight:650;min-height:32px;display:flex;align-items:center}
+.streak-rules summary:after{content:"+";margin-left:auto;font-size:1rem}.streak-rules[open] summary:after{content:"−"}
+.streak-rules p{margin:4px 0 0;color:var(--muted)}
+@media(max-width:340px){#main .dashboard-static-progress .streak-badge{gap:3px;padding-inline:4px}.streak-chevron{width:10px}.streak-badge-art{width:24px;height:24px}.streak-badge .streak-art,.streak-badge .streak-rare-art{width:24px;height:24px}.streak-detail-art{width:52px;height:52px}.streak-milestone{padding-inline:6px;gap:6px}}
+@media(prefers-reduced-motion:reduce){.streak-appear .streak-flame{animation:none}}
+@media print{.streak-badge,.streak-dialog{display:none!important}}
+
+/* Attendance is a compact neutral card; the Dashboard progress hero retains its blue theme. */
+@media screen{
+ #main .daily-live-attendance.daily-live-compact,.dark #main .daily-live-attendance.daily-live-compact{
+  background:var(--panel);border:1px solid var(--line);box-shadow:none;color:var(--ink);border-radius:22px;padding:10px 12px;gap:8px;overflow:visible
+ }
+ #main .daily-live-attendance.daily-live-compact::before{content:none;background:none;mask-image:none;-webkit-mask-image:none}
+ #main .daily-live-compact .daily-live-header{gap:8px;align-items:start}
+ #main .daily-live-compact .daily-live-icon{color:var(--muted);background:var(--surface2);border:0;width:28px;height:28px;flex-basis:28px}
+ #main .daily-live-compact .daily-live-copy strong{color:var(--ink);font-size:.86rem}
+ #main .daily-live-compact .daily-live-copy small,#main .daily-live-compact .daily-live-timepair small,#main .daily-live-compact .daily-live-duty small{color:var(--muted)}
+ #main .daily-live-compact [data-daily-live-status]{background:var(--surface2);color:var(--ink);padding:2px 6px}
+ #main .daily-live-compact [data-daily-live-status][data-tone=success]{background:var(--green-soft);color:var(--green)}
+ #main .daily-live-compact [data-daily-live-status][data-tone=warning]{background:var(--orange-soft);color:var(--orange)}
+ #main .daily-live-compact [data-daily-live-status][data-tone=danger]{background:#fff0f1;color:#a82939}
+ .dark #main .daily-live-compact [data-daily-live-status][data-tone=danger]{background:#3c2229;color:#ff9ea9}
+ #main .daily-live-compact [data-daily-live-unsaved]{background:transparent;color:var(--muted);border:0;padding:2px 1px}
+ #main .daily-live-compact .daily-live-timepair,#main .daily-live-compact .daily-live-duty{
+  padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none
+ }
+ #main .daily-live-compact .daily-live-timepair{gap:8px;align-items:start}
+ #main .daily-live-compact .daily-live-duty{gap:4px}
+ #main .daily-live-compact .daily-live-clock,#main .daily-live-compact .daily-live-timer{color:var(--ink)}
+ #main .daily-live-compact .daily-live-actions .daily-live-button{background:var(--ink);border:1px solid var(--ink);color:var(--panel)}
+ #main .daily-live-compact .daily-live-actions .daily-live-discard,#main .daily-live-compact .daily-live-duty-action{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+ #main .daily-live-compact .daily-live-actions .btn:focus-visible,#main .daily-live-compact .daily-live-duty-action:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ @media(max-width:340px){#main .daily-live-attendance.daily-live-compact,.dark #main .daily-live-attendance.daily-live-compact{padding:9px;gap:7px}#main .daily-live-compact .daily-live-timepair{gap:5px}}
+}
+
+/* Calendar meanings are available in one existing context-help dialog, not crowded below the grid. */
+@media screen{
+ .calendar-mode .calendar-today-group .calendar-legend-trigger{width:auto;min-width:44px;min-height:44px;height:44px;gap:4px;padding:0 6px;border:0;background:transparent;color:var(--blue);font-size:.68rem;font-weight:650;border-radius:12px;white-space:nowrap}
+ .calendar-mode .calendar-today-group .calendar-legend-trigger svg{width:15px!important;height:15px!important}
+ .calendar-mode .calendar-today-group .calendar-legend-trigger:focus-visible{outline:2px solid var(--blue)}
+ .calendar-legend-dialog{display:grid;gap:12px;min-width:0}
+ .calendar-legend-section{display:grid;gap:5px;min-width:0}
+ .calendar-legend-section+ .calendar-legend-section{border-top:1px solid var(--line);padding-top:10px}
+ .calendar-legend-section h3{font-size:.85rem;font-weight:750;color:var(--ink);margin:0}
+ .calendar-legend-section p,.calendar-legend-sources p{font-size:.73rem;line-height:1.35;color:var(--muted);margin:0;overflow-wrap:anywhere}
+ .calendar-legend-dialog .legend-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px;margin:2px 0 0}
+ .calendar-legend-dialog .legend-list span{min-width:0;white-space:normal;align-items:center;gap:6px;font-size:.72rem;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+ .calendar-legend-dialog .legend-list i{width:8px;height:8px;flex:0 0 8px}
+ .calendar-legend-dialog .legend-list i.unlogged{border:0;background:transparent}
+ .calendar-legend-dialog .holiday-key .holiday-mark{width:12px;height:12px;flex:0 0 12px}
+ .calendar-legend-sources{border-top:1px solid var(--line);padding-top:6px}
+ .calendar-legend-sources summary{font-size:.73rem;color:var(--blue);font-weight:650;cursor:pointer;min-height:32px;display:flex;align-items:center}
+ .calendar-legend-sources summary::after{content:"+";margin-left:auto;font-size:1rem}.calendar-legend-sources[open] summary::after{content:"−"}
+ @media(max-width:340px){.calendar-mode .calendar-today-group{gap:2px}.calendar-mode .calendar-today-group .calendar-legend-trigger{padding:0 3px;font-size:.64rem}.calendar-legend-dialog .legend-list{gap:6px}}
+}
+
+@media screen{
+ .calendar-mode{flex-wrap:wrap;gap:4px}
+ .calendar-mode .calendar-today-group{flex:0 0 auto;min-width:max-content}
+ .calendar-mode .calendar-view-switch,.calendar-mode .calendar-today{min-height:44px}
+ @media(max-width:340px){.calendar-mode .calendar-today,.calendar-mode .calendar-view-switch{padding-inline:4px}.calendar-mode .calendar-view-switch{gap:4px}}
+}
+
+/* Contributor cards: neutral theme, subtle diagonal line pattern and one bounded mirrored shine. */
+@media screen{
+ .tanaw-credits .credits-person{
+  background-color:var(--panel);background-image:linear-gradient(115deg,#fff,#f7f8fb);border:1px solid var(--line);box-shadow:0 2px 7px #1e293b08
+ }
+ .dark .tanaw-credits .credits-person{
+  background-color:var(--panel);background-image:linear-gradient(115deg,#1e1f23,#27292e);border-color:var(--line);box-shadow:none
+ }
+ .tanaw-credits .credits-person::before{
+  inset:0 0 0 36%;background:repeating-linear-gradient(112deg,transparent 0 12px,#66758a10 12px 13px);
+  opacity:.8;animation:none;transform:none
+ }
+ .dark .tanaw-credits .credits-person::before{background:repeating-linear-gradient(112deg,transparent 0 12px,#c5ceda10 12px 13px)}
+ .tanaw-credits .credits-person::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(112deg,transparent 34%,#cbd5e118 45%,#ffffffa0 50%,#cbd5e118 55%,transparent 66%);background-size:240% 100%;background-repeat:no-repeat;
+  animation:credits-shine 3.4s ease-in-out 2 alternate both;animation-play-state:paused
+ }
+ .tanaw-credits .credits-person:nth-child(even)::after{animation-direction:alternate-reverse;animation-delay:.45s}
+ .dark .tanaw-credits .credits-person::after{background-image:linear-gradient(112deg,transparent 34%,#ffffff08 45%,#ffffff14 50%,#ffffff08 55%,transparent 66%)}
+ .tanaw-credits .credits-person.credits-shine-visible::after{animation-play-state:running}
+ .tanaw-credits .credits-person-photo{border:1px solid var(--line);background:var(--panel)}
+ .tanaw-credits .credits-person>span:last-child strong{color:var(--ink)}
+ .tanaw-credits .credits-person>span:last-child small{color:var(--muted)}
+}
+@keyframes credits-shine{0%,8%{background-position:120% 50%;opacity:0}20%,75%{opacity:.7}92%,100%{background-position:-20% 50%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.tanaw-credits .credits-person::after{animation:none!important;opacity:0!important}}
+
+/* Non-duty schedule appearance never implies a missing or absent attendance record. */
+#main[data-view=attendance] .calendar-day.no-duty-marker>i{visibility:hidden!important;opacity:0!important}
