@@ -64,3 +64,28 @@
 .welcome-page .landing-whatsnew li{display:grid;grid-template-columns:6px minmax(0,1fr);align-items:start;gap:9px;font-size:.78rem;line-height:1.48;color:var(--muted);overflow-wrap:anywhere}
 .welcome-page .landing-whatsnew li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);margin-top:.52em}
 @media(max-width:320px){.welcome-page .landing-whatsnew{margin-top:16px;padding-top:12px}.welcome-page .landing-whatsnew li{font-size:.75rem}}
+
+/* Desktop hero is independent of the release-history height; narrow desktop-mode screens stack. */
+@media screen{
+ .welcome-page #welcome-main{width:100%;max-width:1400px;padding:clamp(20px,4vw,48px) clamp(14px,3.2vw,44px) 20px;margin-inline:auto;box-sizing:border-box}
+ .welcome-page .landing-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:clamp(16px,3vw,40px);padding:0 0 22px}
+ .welcome-page .landing-hero .welcome-copy{padding:clamp(18px,3.6vw,44px);min-height:0}
+ .welcome-page .landing-preview{width:100%;min-width:0;box-sizing:border-box}
+ .welcome-page .landing-whatsnew{margin:0 0 22px;padding:clamp(16px,2.6vw,30px);background:var(--panel);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+ .welcome-page .landing-whatsnew h2{font-size:1rem;margin-bottom:14px}
+ .welcome-page .landing-whatsnew ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+ .welcome-page .landing-whatsnew li{font-size:.84rem;line-height:1.55}
+ .welcome-page .landing-whatsnew li:first-child{grid-column:1/-1;color:var(--ink);font-weight:600;background:var(--blue-soft);border-radius:15px;padding:12px}
+ @media(max-width:900px){
+   .welcome-page #welcome-main{max-width:760px;padding-inline:clamp(14px,4vw,30px)}
+   .welcome-page .landing-hero{grid-template-columns:minmax(0,1fr);gap:18px}
+   .welcome-page .landing-whatsnew ul{grid-template-columns:minmax(0,1fr)}
+   .welcome-page .landing-whatsnew li:first-child{grid-column:auto}
+ }
+ @media(max-width:350px){
+   .welcome-page #welcome-main{padding-inline:12px}
+   .welcome-page .landing-hero .welcome-copy{padding:16px 12px}
+   .welcome-page .landing-whatsnew{border-radius:20px;padding:14px}
+   .welcome-page .landing-whatsnew li{font-size:.77rem}
+ }
+}
