@@ -6112,3 +6112,108 @@ button.silay-tap:active{transform:none}
 @media(prefers-reduced-motion:reduce){.streak-reward *{animation:none!important}.streak-reward .young-lid{opacity:0!important}.streak-reward .main-egg{opacity:1!important;transform:none!important}}
 
 .streak-reward .young-lid path[stroke]{stroke:#274a65!important;stroke-width:1.8;stroke-linecap:round}
+
+/* Compact current-release disclosure in System Updates only. */
+#main[data-view=about] details.release-notes{padding:4px 5px 3px;min-width:0}
+#main[data-view=about] .release-notes>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 4px;list-style:none;cursor:pointer;border-radius:11px;color:var(--ink)}
+#main[data-view=about] .release-notes>summary::-webkit-details-marker{display:none}
+#main[data-view=about] .release-notes>summary::marker{content:""}
+#main[data-view=about] .release-notes>summary strong{font-size:.83rem;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+#main[data-view=about] .release-notes>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#main[data-view=about] .release-notes-chevron{flex:0 0 20px;display:grid;place-items:center;color:var(--blue);transition:transform .18s ease}
+#main[data-view=about] .release-notes-chevron svg{width:17px;height:17px}
+#main[data-view=about] .release-notes[open] .release-notes-chevron{transform:rotate(90deg)}
+#main[data-view=about] .release-notes>ul{margin:1px 4px 9px;padding-inline-start:17px;color:var(--muted);font-size:.8rem;line-height:1.5;overflow-wrap:anywhere}
+#main[data-view=about] .release-notes>ul li+li{margin-top:5px}
+@media(prefers-reduced-motion:reduce){#main[data-view=about] .release-notes-chevron{transition:none}}
+
+/* The backup status is informational; only its independent help control is interactive. */
+#main[data-view=backup] .backup-status-card{padding:9px 10px;gap:8px;margin-bottom:10px;border-radius:19px;min-width:0}
+#main[data-view=backup] .backup-status-card .r-icon{flex:0 0 32px;width:32px;height:32px}
+#main[data-view=backup] .backup-status-card .r-icon svg{width:17px;height:17px}
+#main[data-view=backup] .backup-status-card>div{gap:3px;overflow-wrap:anywhere}
+#main[data-view=backup] .backup-status-card strong{font-size:.86rem;line-height:1.35}
+#main[data-view=backup] .backup-status-card small{font-size:.74rem;line-height:1.4}
+#main[data-view=backup] .backup-status-card>.context-help-inline>.context-help-trigger{width:44px;height:44px;border:0;background:transparent;isolation:isolate}
+#main[data-view=backup] .backup-status-card .context-help-trigger::before{content:"";position:absolute;width:24px;height:24px;border:1px solid var(--line);border-radius:50%;background:var(--blue-soft);z-index:-1}
+#main[data-view=backup] .backup-status-card .context-help-trigger svg{width:14px!important;height:14px!important}
+
+/* The writing prompts stay in one stationary, independently swipeable row. */
+#assistantChatForm .assistant-writing-suggestions{gap:4px;max-width:100%;min-width:0}
+#assistantChatForm .assistant-writing-suggestions>div{display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:3px;min-width:0;max-width:100%;touch-action:pan-x}
+#assistantChatForm .assistant-writing-suggestions button{flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;min-height:44px;max-width:none;padding:5px 6px;font-size:.71rem;line-height:1.25;position:relative;overflow:hidden;isolation:isolate}
+#assistantChatForm .assistant-writing-suggestions button::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(110deg,transparent 12%,color-mix(in srgb,var(--blue) 10%,transparent) 49%,transparent 85%);transform:translateX(-105%);opacity:0}
+#assistantChatForm .assistant-writing-suggestions.is-writing-idle:not(:focus-within):not(:active) button::after{animation:writing-chip-sweep 7s ease-in-out infinite}
+#assistantChatForm .assistant-writing-suggestions.is-writing-idle button:nth-child(2)::after{animation-delay:.22s}
+#assistantChatForm .assistant-writing-suggestions.is-writing-idle button:nth-child(3)::after{animation-delay:.44s}
+@media(hover:hover){#assistantChatForm .assistant-writing-suggestions:hover button::after{animation:none!important}}
+@keyframes writing-chip-sweep{0%,70%,100%{transform:translateX(-105%);opacity:0}7%{opacity:1}23%{transform:translateX(105%);opacity:0}24%,69%{transform:translateX(105%);opacity:0}}
+@media(prefers-reduced-motion:reduce){#assistantChatForm .assistant-writing-suggestions button::after{animation:none!important}}
+
+/* Equal circular AI header controls only; popover buttons retain their existing rectangular layout. */
+#dialog #assistantChatForm .assistant-chat-head{grid-template-columns:44px minmax(0,1fr) 44px}
+#dialog #assistantChatForm .assistant-chat-head>.assistant-head-menu>summary,#dialog #assistantChatForm .assistant-chat-head>button[data-action=close]{display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;flex-basis:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--chat-surface,var(--panel));color:var(--ink)}
+#dialog #assistantChatForm .assistant-chat-head>.assistant-head-menu>summary svg{width:21px;height:21px;stroke-width:2.2}
+#dialog #assistantChatForm .assistant-chat-head>button[data-action=close] svg{width:21px;height:21px;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#dialog.assistant-fit-narrow #assistantChatForm .assistant-chat-head{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;padding-inline:6px}
+#dialog.assistant-fit-tiny #assistantChatForm .assistant-chat-head{grid-template-columns:36px minmax(0,1fr) 36px;gap:2px;padding-inline:4px}
+#dialog.assistant-fit-tiny #assistantChatForm .assistant-chat-head>.assistant-head-menu>summary,#dialog.assistant-fit-tiny #assistantChatForm .assistant-chat-head>button[data-action=close]{width:36px;height:36px;min-height:36px;flex-basis:36px}
+
+/* Suppress rectangular platform tap highlights on these actual circular chat controls. */
+#dialog #assistantChatForm :is(.assistant-quick>.assistant-plus,.assistant-chat-head>button[data-action=close],.assistant-head-menu>summary){
+ appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:50%;box-shadow:none;touch-action:manipulation
+}
+#dialog #assistantChatForm :is(.assistant-quick>.assistant-plus,.assistant-chat-head>button[data-action=close],.assistant-head-menu>summary):focus:not(:focus-visible){outline:none;box-shadow:none}
+#dialog #assistantChatForm :is(.assistant-quick>.assistant-plus,.assistant-chat-head>button[data-action=close],.assistant-head-menu>summary):focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:50%}
+#dialog #assistantChatForm .assistant-quick>.assistant-plus{background:transparent}
+#dialog #assistantChatForm .assistant-quick>.assistant-plus:active{background:radial-gradient(circle 15px at center,color-mix(in srgb,var(--ink) 9%,transparent) 98%,transparent)}
+#dialog #assistantChatForm :is(.assistant-chat-head>button[data-action=close],.assistant-head-menu>summary):active{background:color-mix(in srgb,var(--ink) 7%,var(--panel));box-shadow:none}
+
+/* Readable streak accessory without a new surface, position or touch target. */
+.topbar .topbar-streak .streak-compact-count{gap:1px;line-height:1.03;align-content:center}
+.topbar .topbar-streak .streak-compact-count strong{font-weight:800;letter-spacing:-.02em;gap:2px}
+.topbar .topbar-streak .streak-compact-count small{font-weight:600;line-height:1.15}
+.topbar .topbar-streak .streak-flame{width:10px;height:12px;color:var(--tone-amber,#9a5c06)}
+.topbar .topbar-streak.streak-idle .streak-flame{color:var(--muted)}
+.topbar .topbar-streak.streak-egg .streak-art,.topbar .topbar-streak.streak-idle .streak-art{filter:saturate(1.22) contrast(1.06)}
+.topbar .topbar-streak.streak-idle .streak-art{opacity:.8}
+
+/* All live attendance statuses use one right-aligned heading badge, not a second row. */
+#main .daily-live-compact .daily-live-titleline{display:flex;align-items:center;gap:5px 8px;flex-wrap:nowrap;min-width:0;justify-content:space-between}
+#main .daily-live-compact .daily-live-titleline>strong{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+#main .daily-live-compact .daily-live-titleline>[data-daily-live-status]{flex:0 1 auto;max-width:48%;margin-inline-start:auto;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.2}
+@media(max-width:320px){#main .daily-live-compact .daily-live-titleline{flex-wrap:wrap;gap:4px 5px}#main .daily-live-compact .daily-live-titleline>strong{flex:1 0 auto;max-width:100%}#main .daily-live-compact .daily-live-titleline>[data-daily-live-status]{max-width:100%;margin-inline-start:auto}}
+
+/* Daily Log: date/status and expandable credited-hours summary share one centerline. */
+@media screen{
+ #main[data-view=daily] td.daily-credit .attendance-credit-disclosure>summary{display:flex;align-items:center;justify-content:flex-end;min-height:32px;gap:4px;line-height:1}
+ #main[data-view=daily] td.daily-credit .attendance-credit-disclosure>summary>strong{align-items:center;line-height:1;gap:3px}
+ #main[data-view=daily] td.daily-credit .attendance-credit-disclosure .credit-unit-label{line-height:1}
+ #main[data-view=daily] td.daily-credit .attendance-credit-disclosure>summary svg{align-self:center}
+ @media(max-width:850px){
+  #main[data-view=daily] .table-wrap td.daily-date{min-height:32px;align-content:center;align-items:center;gap:4px 5px}
+  #main[data-view=daily] .table-wrap td.daily-credit{align-self:start}
+ }
+ @media(min-width:851px){#main[data-view=daily] td.daily-date>strong{line-height:32px;min-height:32px}}
+ @media(max-width:350px){#main[data-view=daily] td.daily-credit .attendance-credit-disclosure>summary{gap:3px}#main[data-view=daily] td.daily-credit .attendance-credit-disclosure>summary>strong{gap:2px}}
+}
+
+/* Standard session preset is centered and visually compact, with a full 44px hit area. */
+#entryForm.entry-compact-sessions #shiftFields>.quick-shift{position:relative;isolation:isolate;justify-self:center;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:5px;width:fit-content;min-width:0;max-width:100%;min-height:44px;padding:4px 11px;margin:0;border:0;border-radius:999px;background:transparent;box-shadow:none;font-size:.72rem;line-height:1.2;white-space:normal;overflow-wrap:anywhere;text-align:center}
+#entryForm.entry-compact-sessions #shiftFields>.quick-shift::before{content:"";position:absolute;inset:6px 0;border-radius:999px;border:1px solid var(--line);background:var(--panel);pointer-events:none;z-index:-1}
+#entryForm.entry-compact-sessions #shiftFields>.quick-shift svg{width:14px;height:14px;flex:none}
+#entryForm.entry-compact-sessions #shiftFields>.quick-shift:active::before{background:var(--blue-soft)}
+#entryForm.entry-compact-sessions #shiftFields>.quick-shift:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+@media(max-width:650px){#entryForm.entry-compact-sessions #shiftFields{grid-template-columns:minmax(0,1fr)}}
+
+/* Compact Calendar/report header action surface; individual 44px targets remain distinct. */
+@media screen{
+ #main[data-view=attendance]>.report-page-heading .report-heading-actions{padding:1px;gap:6px}
+ #main:is([data-view=attendance],[data-view=weekly])>.report-page-heading .report-heading-actions>.report-icon-action svg{width:14px;height:14px}
+ #main:is([data-view=attendance],[data-view=weekly])>.report-page-heading .report-heading-actions>.report-icon-action.primary{background:radial-gradient(circle 14px at center,#2160d6 96%,transparent 100%)}
+ .dark #main:is([data-view=attendance],[data-view=weekly])>.report-page-heading .report-heading-actions>.report-icon-action.primary{background:radial-gradient(circle 14px at center,#1764dd 96%,transparent 100%)}
+ #main:is([data-view=attendance],[data-view=weekly])>.report-page-heading .report-heading-actions>.report-icon-action.primary:hover{background:radial-gradient(circle 14px at center,#194cb1 96%,transparent 100%)}
+ .dark #main:is([data-view=attendance],[data-view=weekly])>.report-page-heading .report-heading-actions>.report-icon-action.primary:hover{background:radial-gradient(circle 14px at center,#2c71e0 96%,transparent 100%)}
+ @media(max-width:320px){#main[data-view=attendance]>.report-page-heading .report-heading-actions{gap:4px}}
+}
