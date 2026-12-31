@@ -5928,3 +5928,71 @@ button.silay-tap:active{transform:none}
 
 /* Non-duty schedule appearance never implies a missing or absent attendance record. */
 #main[data-view=attendance] .calendar-day.no-duty-marker>i{visibility:hidden!important;opacity:0!important}
+
+/* Anchor chat to the actual visible viewport (zoom, pan, keyboard and rotation), not only layout height. */
+#dialog.assistant-chat-dialog.assistant-fit-viewport{
+ position:fixed!important;inset:auto!important;left:var(--assistant-view-left,0px)!important;top:var(--assistant-view-top,0px)!important;
+ width:var(--assistant-view-width,100vw)!important;height:var(--assistant-view-height,100dvh)!important;max-width:none!important;max-height:none!important;
+ border:0;border-radius:0;margin:0!important;padding:0;transform:none!important;background:var(--panel)
+}
+#dialog.assistant-chat-dialog #dialogContent,#assistantChatForm,#assistantChatForm .assistant-chat-panel,#assistantChatForm .assistant-chat-messages{width:100%;max-width:100%;min-width:0}
+#assistantChatForm .assistant-chat-head,#assistantChatForm .assistant-chat-composer,#assistantChatForm .assistant-compose-row{max-width:100%;min-width:0}
+#assistantChatForm .assistant-chat-welcome{width:min(100%,310px);max-width:100%;min-width:0;overflow-wrap:anywhere;flex:none;padding-inline:8px}
+#assistantChatForm .assistant-chat-welcome>*{min-width:0;max-width:100%}
+#assistantChatForm .assistant-chat-welcome strong,#assistantChatForm .assistant-chat-welcome p,#assistantChatForm .assistant-title-wordmark,#assistantChatForm .assistant-head-title small{white-space:normal;overflow-wrap:anywhere}
+#assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar{
+ width:min(112px,100%);height:auto;aspect-ratio:1;min-height:44px;max-width:100%;border:0!important;box-shadow:none!important;background:transparent!important
+}
+#assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar::before{content:none!important;background:none!important;animation:none!important}
+#assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar>.silay-rig{width:100%;height:100%;max-width:none;max-height:none;display:block}
+#assistantChatForm .assistant-writing-suggestions>div,#assistantChatForm .assistant-writing-suggestions button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#assistantChatForm .assistant-writing-suggestions button{white-space:normal;text-align:center}
+#assistantChatForm textarea[name=question]{font-size:max(16px,1rem);max-height:var(--assistant-composer-max,112px);min-width:0}
+#assistantChatForm .assistant-menu-popover{max-width:calc(var(--assistant-view-width,100vw) - 18px)}
+#assistantChatForm .assistant-chat-footer,#assistantChatForm .assistant-chat-footer small{min-width:0;overflow-wrap:anywhere}
+#assistantChatForm .assistant-chat-footer{flex-wrap:wrap}
+#dialog.assistant-fit-narrow #assistantChatForm .assistant-chat-head{grid-template-columns:32px minmax(0,1fr) 32px;gap:4px;padding:7px 8px}
+#dialog.assistant-fit-narrow #assistantChatForm .assistant-head-icon{width:32px;height:36px;min-height:36px}
+#dialog.assistant-fit-narrow #assistantChatForm .assistant-head-identity .assistant-head-title{padding-inline-start:27px}
+#dialog.assistant-fit-narrow #assistantChatForm .assistant-title-wordmark .tanaw-navbar-logo{width:23px;height:23px}
+#dialog.assistant-fit-narrow #assistantChatForm .assistant-title-wordmark span{font-size:.81rem}
+#dialog.assistant-fit-narrow #assistantChatForm .assistant-chat-messages{padding:9px 8px;gap:9px}
+#dialog.assistant-fit-narrow #assistantChatForm .assistant-chat-composer{padding:5px 8px max(6px,env(safe-area-inset-bottom,0px))}
+#dialog.assistant-fit-narrow #assistantChatForm .assistant-compose-row{grid-template-columns:34px minmax(0,1fr) 34px;padding:3px;gap:2px}
+#dialog.assistant-fit-narrow #assistantChatForm .assistant-plus{width:34px}
+#dialog.assistant-fit-narrow #assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar{width:min(100px,100%)}
+#dialog.assistant-fit-tiny #assistantChatForm .assistant-chat-head{grid-template-columns:28px minmax(0,1fr) 28px;gap:2px;padding:5px 4px}
+#dialog.assistant-fit-tiny #assistantChatForm .assistant-head-icon{width:28px;height:34px;min-height:34px}
+#dialog.assistant-fit-tiny #assistantChatForm .assistant-head-identity .assistant-head-title{padding-inline-start:0}
+#dialog.assistant-fit-tiny #assistantChatForm .assistant-title-wordmark .tanaw-navbar-logo{display:none}
+#dialog.assistant-fit-tiny #assistantChatForm .assistant-chat-welcome{padding-inline:2px}
+#dialog.assistant-fit-tiny #assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar{width:min(90px,100%)}
+#dialog.assistant-fit-tiny #assistantChatForm .assistant-chat-composer{padding-inline:4px}
+#dialog.assistant-fit-tiny #assistantChatForm .assistant-compose-row{grid-template-columns:30px minmax(0,1fr) 30px;gap:2px;padding-inline:2px}
+#dialog.assistant-fit-tiny #assistantChatForm .assistant-plus,#dialog.assistant-fit-tiny #assistantChatForm .assistant-send{width:30px}
+#dialog.assistant-fit-short #assistantChatForm{overflow-y:auto;overflow-x:hidden}
+#dialog.assistant-fit-short #assistantChatForm .assistant-chat-panel{flex:1 0 auto;min-height:0;overflow:visible}
+#dialog.assistant-fit-short #assistantChatForm .assistant-chat-messages{min-height:34px;flex:1 1 34px;max-height:max(34px,calc(var(--assistant-view-height,240px) - 124px))}
+
+/* Optional streak accessory stays in the Dashboard navbar; progress card keeps its original geometry. */
+.topbar .topbar-streak{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:48px;min-height:44px;padding:4px 6px;border:0;border-radius:17px;background:transparent;color:var(--ink);box-shadow:none;flex:0 0 auto}
+.topbar .topbar-streak .streak-badge-art{width:24px;height:24px;flex:0 0 24px}
+.topbar .topbar-streak .streak-art,.topbar .topbar-streak .streak-rare-art{width:24px;height:24px}
+.topbar .streak-compact-count{display:grid;justify-items:start;min-width:0;line-height:1.05}
+.topbar .streak-compact-count strong{font-weight:750;font-size:.79rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+.topbar .streak-compact-count small{color:var(--muted);font-size:.61rem;font-weight:550;white-space:nowrap}
+.topbar .topbar-streak:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:340px){.topbar .topbar-streak{padding-inline:4px;gap:3px}.topbar .topbar-streak .streak-badge-art,.topbar .topbar-streak .streak-art,.topbar .topbar-streak .streak-rare-art{width:21px;height:21px;flex-basis:21px}.topbar .top-right{gap:4px}}
+@media print{.topbar-streak{display:none!important}}
+
+.topbar .streak-compact-count strong{display:flex;align-items:center;gap:2px}.topbar .topbar-streak .streak-flame{width:10px;height:13px}
+
+.topbar .topbar-streak:hover{background:color-mix(in srgb,var(--surface2) 40%,transparent)}
+
+/* Finished drafts are review summaries, not running clocks. */
+#main .daily-live-compact [data-daily-live-timepair][hidden],#main .daily-live-compact [data-daily-live-ended][hidden]{display:none!important}
+#main .daily-live-compact .daily-live-ended{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;padding:0;color:var(--ink)}
+#main .daily-live-compact .daily-live-ended small{color:var(--muted);font-size:.72rem}
+#main .daily-live-compact .daily-live-ended strong{font-size:.92rem;font-weight:750;font-variant-numeric:tabular-nums}
+#main .daily-live-compact .daily-live-actions .daily-live-button{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.dark #main .daily-live-compact .daily-live-actions .daily-live-button{background:#2563eb;border-color:#2563eb;color:#fff}
