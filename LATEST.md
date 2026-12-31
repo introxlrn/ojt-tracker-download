@@ -1,5 +1,7 @@
 # Latest Tanaw release
 
+v1.1.72 (Android code 175, Web build 207; 7.84 MB APK) — Entry session selection has a smoother switch, fixed AM/PM indicators and editable time digits. Guidance distinguishes invalid or unsaved credit and uses clear 12-hour time wording. The redundant Scheduled label is hidden visually while the approved schedule and calculation remain intact. The Today card uses clearer status colors. The flip card adds an eligible-time preview with a smooth analog clock sweep and same geometry; early actual time-in capture is retained, but eligible time starts only at the approved shift start. Attendance calculations and saved records are preserved. Browser tests passed; physical Android operation remains unverified.
+
 v1.1.71 (Android code 174, Web build 206; 7.84 MB APK) — The Target Finish Date schedule-capacity tool and TANAW predictive forecast now have separate interfaces. Attendance and forecast calculations remain unchanged; diagnostics and experimental comparison remain accessible. Daily work-log notes have no nested pager, and note expand/collapse controls sit below content. Supervisor Review uses rounded session tabs and exclusive Both Sessions selection. Other improvements include an icon-only add control, compact Today card, clear 12-hour time guidance and uninterrupted live typing in search. Credits portraits now sit outside the padded name and role areas, with existing assets unchanged. Responsive browser tests passed; physical Android operation remains unverified.
 
 v1.1.70 (Android code 173, Web build 205; 7.83 MB APK) — Dashboard live clock is display-only; attendance actions remain in the separate authoritative controls. New Work Log uses a compact Morning/Afternoon selector and computed read-only schedule with contextual explanation. Supervisor Review uses one date/session selection, preserving distinct ratings and saved records. Report previews and Drive backup interface are streamlined, and the completion planner prioritizes the forecast with diagnostics and experimental comparison expandable; the underlying attendance calculations, operational forecast results, and report output remain unchanged. Browser tests passed; physical Android operation remains unverified.
@@ -54,13 +56,13 @@ New offline English / Filipino (Tagalog) interface selection in App Settings. Th
 
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
-Android v1.1.71 · Web v206
+Android v1.1.72 · Web v207
 
 Online journal drafting now uses SEA-LION with explicit Waray/Filipino/English handling and English formal report review; untranslatable/ambiguous drafts fail safely. Local cleanup is clearly offline and does not translate. Dashboard returns to a compact icon-only repeat affordance; Photo Documentation Back sits above the heading and Print/PDF is inside the Photo Records header.
 
 Photo Documentation opens the newest successfully saved image automatically, with numbered slide position, tap/swipe navigation, and matching Delete-left/Edit-right actions. Cancelled uploads keep the prior photo and caption.
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.71)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.72)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)

@@ -5107,3 +5107,49 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
   .tanaw-credits .credits-person>span:last-child{padding:8px 10px;border-radius:14px}
  }
 }
+
+/* v172: slide the active work-log session surface, matching the theme switch. */
+@media screen {
+ #entryForm.entry-compact-sessions .entry-session-tabs{position:relative;isolation:isolate}
+ #entryForm.entry-compact-sessions .entry-session-tabs::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 10px)/2);border-radius:11px;background:var(--panel);box-shadow:0 1px 5px #00000014;pointer-events:none;z-index:0;transform:translateX(0);transition:transform .27s cubic-bezier(.25,.8,.25,1),background-color .2s}
+ #entryForm.entry-compact-sessions[data-entry-session=pm] .entry-session-tabs::before{transform:translateX(calc(100% + 4px))}
+ #entryForm.entry-compact-sessions .entry-session-tabs>button{position:relative;z-index:1;background:transparent;transition:color .2s ease}
+ #entryForm.entry-compact-sessions .entry-session-tabs>button.active{background:transparent;box-shadow:none;color:var(--blue)}
+ #entryForm.entry-compact-sessions .entry-session-tabs>button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+ @media(prefers-reduced-motion:reduce){
+  #entryForm.entry-compact-sessions .entry-session-tabs::before,#entryForm.entry-compact-sessions .entry-session-tabs>button{transition:none}
+ }
+}
+
+/* Fixed AM/PM badges are shown as readable values, not unavailable controls. */
+#entryForm .time-period[data-fixed-period]:disabled{opacity:1;cursor:default}
+#entryForm .legacy-entry-period-hint{font-size:.68rem;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+
+/* Active timer allows only its own session Time Out; internal schedule stays hidden. */
+#entryForm.entry-compact-sessions .entry-session-tabs>button:disabled{opacity:.52;cursor:default;filter:none}
+#entryForm.entry-compact-sessions .scheduled-hours-field[hidden]{display:none!important}
+#entryForm.entry-compact-sessions .entry-details-grid>.live-hours{grid-column:1/-1;min-width:0}
+
+/* Attendance review communicates schedule eligibility independently of draft-save state. */
+.daily-live-attendance{border-radius:22px;padding:12px;gap:9px 10px;}
+.daily-live-attendance .daily-live-icon{border-radius:50%;align-self:start;width:34px;height:34px;}
+.daily-live-statusline{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:2px;min-width:0;}
+.daily-live-copy [data-daily-live-status]{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:999px;font-weight:650;background:color-mix(in srgb,var(--muted) 8%,var(--panel));white-space:normal;}
+.daily-live-copy [data-daily-live-status]::before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%;flex:none;}
+.daily-live-copy [data-daily-live-status][data-tone=success]{background:var(--green-soft)}
+.daily-live-copy [data-daily-live-status][data-tone=warning]{background:var(--orange-soft)}
+.daily-live-copy [data-daily-live-status][data-tone=danger]{background:color-mix(in srgb,var(--danger) 10%,var(--panel))}
+.daily-live-copy [data-daily-live-unsaved]{padding:3px 7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;}
+.daily-live-copy [data-daily-live-unsaved][hidden]{display:none!important;}
+.daily-live-attendance .daily-live-actions .btn{min-height:44px;border-radius:999px;}
+@media(max-width:330px){.daily-live-attendance{padding:9px;gap:7px;}.daily-live-attendance .daily-live-icon{width:30px;height:30px;}.daily-live-statusline{gap:3px;}.daily-live-copy [data-daily-live-status],.daily-live-copy [data-daily-live-unsaved]{padding:3px 6px;}}
+
+/* Credited-time preview on the same display-only dashboard clock face. */
+#main .dashboard-clock-face .live-credit-caption{display:flex;align-items:center;gap:4px;justify-content:flex-end;font-size:.63rem;line-height:1.1;white-space:normal;text-align:right;color:#e4edfd}
+#main .dashboard-clock-face .live-clock-pair>div+div{gap:2px}
+#main .dashboard-clock-face .live-credit-sweep{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.3}
+#main .dashboard-clock-face .live-credit-ticks{opacity:.6}
+#main .dashboard-clock-face .live-credit-hand{transform-box:view-box;transform-origin:50% 50%;transform:rotate(var(--credit-turn));stroke-linecap:round}
+#main .dashboard-clock-face .live-credit-sweep[data-animate=true] .live-credit-hand{transition:transform .9s linear}
+@media(prefers-reduced-motion:reduce){#main .dashboard-clock-face .live-credit-sweep .live-credit-hand{transition:none!important}}
+@media(max-width:330px){#main .dashboard-clock-face .live-credit-caption{font-size:.60rem}#main .dashboard-clock-face .live-credit-sweep{width:12px;height:12px}}
