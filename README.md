@@ -1,6 +1,8 @@
 # Tanaw
 
-**Latest v1.1.85:** The AI Assistant fits the actual visible viewport when zooming, rotating or using the keyboard, without disabling zoom. Silay is larger on the AI welcome screen with one subtle ground shadow. Dashboard greetings vary on re-entry and automatic gestures occur more often while visible, honoring reduced motion. Attendance streak is a compact transparent header accessory, preserving the original progress-card size. Finished attendance drafts show a concise credited-time preview and a blue primary review action instead of the current live clock; active sessions keep their real clock. Existing records, credit calculations and attendance actions are unchanged. No new permissions or charges. Physical Android keyboard behavior remains unverified.
+**Latest v1.1.86:** Text-only Tanaw navbar wordmark has a subtle periodic accent. Genuine saved attendance milestone unlocks can show a one-time Silay celebration without changing credit. Daily Log and new work-log status pickers float without moving fields; new choices are Present, Absent and Holiday, with older Day off and Leave records preserved. No-duty status and supervisor approval guidance are compact. Calendar uses a distinct blue working holiday and clearer legend. Android print/PDF routes through the existing native print service, and Photo Records has a compact print icon. AI welcome has varied automatic gestures and English cues while idle; Android packaged pages retain normal pinch scale, while web zoom remains available. FAQ, Credits, Privacy and Terms reflect current behavior. No new charges, permissions, provider changes or attendance calculation changes. Actual Android pinch and PDF service behavior require device confirmation.
+
+**v1.1.85:** The AI Assistant fits the actual visible viewport when zooming, rotating or using the keyboard, without disabling zoom. Silay is larger on the AI welcome screen with one subtle ground shadow. Dashboard greetings vary on re-entry and automatic gestures occur more often while visible, honoring reduced motion. Attendance streak is a compact transparent header accessory, preserving the original progress-card size. Finished attendance drafts show a concise credited-time preview and a blue primary review action instead of the current live clock; active sessions keep their real clock. Existing records, credit calculations and attendance actions are unchanged. No new permissions or charges. Physical Android keyboard behavior remains unverified.
 
 **v1.1.84:** Silay sits on the left of the Dashboard with varied automatic gestures and a short typing-style reaction caption. The ground stays steady without a flashing white plate; tap reactions remain, and motion is bounded and pauses when hidden or reduced motion is requested. Profile focuses on the account and photo. A clickable attendance streak evolves from an egg to Rare Silay based on eligible saved positive-credit dates, without changing credit. Attendance cards use neutral white/charcoal surfaces, compact unboxed time labels and consistent title case. Calendar has one grouped Legend with sources, and non-duty holidays/closures do not show misleading absence dots; genuine eligible attendance dots remain. Contributor portraits and roles retain their separate neutral cards with a subtle bounded mirrored shine. Records, credit rules, reports, backups, QR destination, Android signing and provider remain compatible. No new permissions or charges. Physical Android behavior remains unverified.
 
@@ -72,11 +74,11 @@ Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-
 
 Tanaw is a lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.85)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.85)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.86)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.86)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
-- **Current assistant (v1.1.85):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
+- **Current assistant (v1.1.86):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
 
 - **Historical assistant reply exports (v1.1.55; superseded):** actual DOCX, XLSX, PPTX, visual PDF, TXT and CSV downloads generated locally. The visual PDF is readable but not selectable-text; real device Android file-picker saving needs verification.
 
@@ -96,9 +98,9 @@ Tanaw is a lightweight, offline-first internship tracker for students. Record at
 | Edition | Version | Availability |
 | --- | --- | --- |
 | Web | v218 | Latest published web edition |
-| Android | v1.1.85 | Latest signed installer (Android 8.0+) |
+| Android | v1.1.86 | Latest signed installer (Android 8.0+) |
 
-The dashboard progress card stays static; the Daily Log Today card displays a live wall clock and eligible-session preview alongside attendance controls. Attendance credit is calculated from eligible completed records. The link and QR above download the same v1.1.85 installer. The current QR uses the permanent Tanaw.apk address; the original OJT_Tracker.apk address is retained as an identical copy. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
+The dashboard progress card stays static; the Daily Log Today card displays a live wall clock and eligible-session preview alongside attendance controls. Attendance credit is calculated from eligible completed records. The link and QR above download the same v1.1.86 installer. The current QR uses the permanent Tanaw.apk address; the original OJT_Tracker.apk address is retained as an identical copy. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
 
 ### Install on Android
 
@@ -106,7 +108,7 @@ The dashboard progress card stays static; the Daily Log Today card displays a li
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tanaw account is not required.
 
-If you are using v1.1.84 or another compatible installation signed with the same Android key, install v1.1.85 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you are using v1.1.85 or another compatible installation signed with the same Android key, install v1.1.86 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 
