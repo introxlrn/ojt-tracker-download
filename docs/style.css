@@ -5070,13 +5070,13 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 /* Daily Log Add entry: compact accessible icon-only control. */
 @media screen {
  #main[data-view=daily]>section.card>.section-head>.daily-add-icon{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex:0 0 44px;border-radius:50%;display:grid;place-items:center}
- #main[data-view=daily]>section.card>.section-head>.daily-add-icon svg{width:22px;height:22px}
+ #main[data-view=daily]>section.card>.section-head>.daily-add-icon svg{width:26px;height:26px}
 }
 
 /* Daily Log scoped refinement: round add icon and let timer copy use full width. */
 @media screen {
  #main[data-view=daily] .daily-add-icon{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;flex:0 0 44px!important;border-radius:50%!important;display:grid;place-items:center}
- #main[data-view=daily] .daily-add-icon svg{width:22px;height:22px}
+ #main[data-view=daily] .daily-add-icon svg{width:26px;height:26px}
  .daily-live-attendance{border-radius:21px;padding:12px;gap:9px}
  .daily-live-attendance .daily-live-icon{border-radius:50%;width:34px;height:34px;flex-basis:34px;align-self:start}
  .daily-live-attendance .daily-live-copy{gap:3px}
@@ -5099,7 +5099,10 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
  .tanaw-credits .credits-people{background:transparent;padding:0;border-radius:0;gap:8px}
  .tanaw-credits .credits-person{background:transparent;align-items:center;gap:12px;min-width:0}
  .tanaw-credits .credits-person-photo{width:48px;height:48px;flex:0 0 48px;object-fit:cover}
- .tanaw-credits .credits-person>span:last-child{flex:1;min-width:0;background:var(--bg);border-radius:16px;padding:9px 11px;gap:3px}
+ .tanaw-credits .credits-person>span:last-child{flex:1;min-width:0;background-color:#1c478f;background-image:radial-gradient(ellipse at 100% 0%,#ffffff19 0%,transparent 60%),linear-gradient(120deg,#173968 0%,#2457a6 100%);border:1px solid #ffffff16;border-radius:15px;padding:9px 12px;gap:3px;box-shadow:0 2px 7px #14386f12}
+ .tanaw-credits .credits-person>span:last-child strong{color:#fff}
+ .tanaw-credits .credits-person>span:last-child small{color:#e2ecff}
+ .dark .tanaw-credits .credits-person>span:last-child{background-color:#17376a;background-image:radial-gradient(ellipse at 100% 0%,#ffffff12 0%,transparent 60%),linear-gradient(120deg,#172c50 0%,#234e91 100%);border-color:#81a9e42b;box-shadow:none}
  .tanaw-credits .credits-person strong,.tanaw-credits .credits-person small{overflow-wrap:anywhere}
  @media(max-width:350px){
   .tanaw-credits .credits-person{gap:8px}
