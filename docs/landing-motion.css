@@ -89,3 +89,8 @@
    .welcome-page .landing-whatsnew li{font-size:.77rem}
  }
 }
+
+/* Show only the current release on the download page. */
+.welcome-page .landing-whatsnew .landing-current-notes{grid-template-columns:minmax(0,1fr);gap:8px}
+.welcome-page .landing-whatsnew .landing-current-notes>li:first-child{grid-column:auto;color:var(--muted);font-weight:400;background:none;border-radius:0;padding:0}
+@media(min-width:901px){.welcome-page .landing-whatsnew .landing-current-notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px}.welcome-page .landing-whatsnew .landing-current-notes>li:last-child{grid-column:1/-1}}
