@@ -5508,3 +5508,90 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
  #assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar .assistant-brand-logo,
  #assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar::before{animation:none;transform:none;opacity:1}
 }
+
+/* Tanaw typography: Tanaw's own type system, based on existing bundled Inter. */
+@media screen {
+  body { letter-spacing:-.009em; }
+  #main .heading h1, #main .report-page-heading h1 {font-weight:720;letter-spacing:-.032em;}
+  #main .section-head h2,#main .card h2 {font-weight:700;letter-spacing:-.022em;}
+  #main .metric strong, #main .calendar-metric strong, #main .weekly-summary-value,
+  #main .hero .value, #main .ring b, #main [data-live-elapsed],
+  #dialog .tanaw-hero strong,#dialog .tanaw-metrics b,#dialog .plan-metric strong {
+    font-variant-numeric:tabular-nums;letter-spacing:-.025em;
+  }
+  #main .metric strong,#main .calendar-metric strong,#main .weekly-summary-value {font-weight:720;}
+  #main .hero .hero-completed {letter-spacing:-.035em;}
+  #main .metric .metric-top {font-weight:580;}
+  #main .metric small {font-weight:450;}
+  #main .report-guide-bottom small,#dialog .tanaw-hero span {line-height:1.46;letter-spacing:0;}
+  #dialog .tanaw-hero {border-radius:16px;gap:5px;}
+  #dialog .tanaw-hero strong {font-weight:730;}
+  #dialog .tanaw-metrics>div {border-radius:13px;}
+  #assistantChatForm .assistant-message-body p,#assistantChatForm .assistant-message-body li {
+    font-size:.875rem;line-height:1.58;letter-spacing:0;
+  }
+}
+/* All three measures visible together on ordinary phone widths.
+   Preserve the existing swipe row on exceptionally narrow displays. */
+@media screen and (min-width:380px) and (max-width:600px) {
+  #main[data-view=overview] .metrics.summary-carousel {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-auto-flow:row;grid-auto-columns:auto;gap:0;
+    padding:5px;border:1px solid var(--line);border-radius:21px;
+    background:var(--panel);box-shadow:0 2px 8px #00000008;
+    overflow-x:visible;scroll-snap-type:none;
+  }
+  #main[data-view=overview] .metrics.summary-carousel>.metric {
+    border:0;box-shadow:none;background:transparent;border-radius:13px;
+    padding:9px 7px;gap:4px;min-height:84px;
+  }
+  #main[data-view=overview] .metrics.summary-carousel>.metric+.metric::before {
+    display:block;content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:var(--line);pointer-events:none;
+  }
+  #main[data-view=overview] .metrics.summary-carousel>.metric {position:relative;}
+  #main[data-view=overview] .metrics.summary-carousel .metric-top {font-size:.73rem;line-height:1.28;min-height:30px;}
+  #main[data-view=overview] .metrics.summary-carousel strong {
+    font-size:clamp(1rem,4.4vw,1.25rem);line-height:1.22;
+    white-space:normal;overflow-wrap:normal;
+  }
+  #main[data-view=overview] .metrics.summary-carousel small {font-size:.68rem;line-height:1.32;min-height:28px;}
+}
+@media screen and (min-width:380px) and (max-width:600px) {
+  html[lang=fil] #main[data-view=overview] .metrics.summary-carousel .metric-top {
+    min-height:66px;justify-content:flex-start;
+  }
+}
+
+/* Dashboard heading doubles as the compact Silay welcome card. No extra card or data. */
+@media screen{
+ #main[data-view=overview]>.heading{
+  display:grid;grid-template-columns:minmax(0,1fr) 72px;align-items:center;gap:10px;
+  padding:10px 13px 10px 14px;margin-bottom:12px;border-radius:22px;
+  border:1px solid var(--line);background:linear-gradient(112deg,var(--panel) 42%,var(--blue-soft));box-shadow:none
+ }
+ #main[data-view=overview]>.heading>div{min-width:0}
+ #main[data-view=overview]>.heading p{margin-top:4px;line-height:1.38;overflow-wrap:anywhere}
+ #main[data-view=overview]>.heading>.dashboard-silay{
+  display:grid;width:72px;height:72px;place-items:center;position:relative;isolation:isolate;pointer-events:none
+ }
+ #main[data-view=overview] .dashboard-silay img{
+  display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;
+  -webkit-mask:url('brand-silhouette.svg') center/contain no-repeat;mask:url('brand-silhouette.svg') center/contain no-repeat;
+  transform-origin:50% 88%
+ }
+ #main[data-view=overview] .dashboard-silay::before{
+  content:"";position:absolute;inset:auto 17% 4% 17%;height:11%;z-index:-1;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(22,47,88,.22),transparent 72%);pointer-events:none
+ }
+ .dark #main[data-view=overview] .dashboard-silay::before{background:radial-gradient(ellipse,rgba(0,0,0,.65),transparent 72%)}
+ #main[data-view=overview] .dashboard-silay.is-greeting img{animation:tanaw-welcome-bird 5s ease-in-out 1 both}
+ #main[data-view=overview] .dashboard-silay.is-greeting::before{animation:tanaw-welcome-ground 5s ease-in-out 1 both}
+ @media(max-width:340px){
+  #main[data-view=overview]>.heading{grid-template-columns:minmax(0,1fr) 58px;gap:6px;padding:9px 9px 9px 11px}
+  #main[data-view=overview]>.heading>.dashboard-silay{width:58px;height:58px}
+ }
+ @media(prefers-reduced-motion:reduce){
+  #main[data-view=overview] .dashboard-silay.is-greeting img,#main[data-view=overview] .dashboard-silay.is-greeting::before{animation:none;transform:none;opacity:1}
+ }
+}
+@media print{.dashboard-silay{display:none!important}}
