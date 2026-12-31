@@ -1,5 +1,7 @@
 # Latest Tanaw release
 
+v1.1.83 (Android code 186, Web build 218; 7.87 MB APK) — Calendar download and print icons are visually smaller and better separated inside the same rounded toolbar, while retaining separate 44px touch targets. Weekly report print matches the compact style. An actual touch outside a Calendar button never activates a neighboring action. The original Silay bird has independently moving head, wings and eyelids on Dashboard, Profile, AI welcome and guide, plus ten accessible tap-triggered reactions. Refined flight tucks the feet, extends the wing, and leaves the ground shadow behind. Reduced motion is supported. Silay appears on genuine recovery errors only; no unrelated error route was added. Data, schedule, credit rules, reports, backup, QR destination, backend and signing identity remain unchanged. No new provider or fees. Physical Android behavior remains unverified.
+
 v1.1.82 (Android code 185, Web build 217; 7.86 MB APK) — The existing Inter font has refined typography hierarchy, clearer metric digits and improved assistant text readability. On ordinary phone widths, three Dashboard summary metrics share a single rounded panel with aligned values; the existing swipe at very narrow widths is preserved. The original Silay bird welcomes users in the existing Dashboard heading card, with a brief one-shot motion, subtle ground shadow and reduced-motion support. Existing data, time tracking, calculations, forecasts, reports, schedule rules, QR destination and signing identity remain unchanged. No new AI provider, permissions or charges. Physical Android behavior remains unverified.
 
 v1.1.81 (Android code 184, Web build 216; 7.86 MB APK) — Calendar export and print controls share a compact rounded toolbar. Today's and pending attendance cards use a softer blue glass-style finish, with Discard on the left and Time out or Review & save on the right. The report translator keeps the same free online service, asks for faithful English, refuses uncertain translations rather than changing source text, and shows separate fields for review before applying. Offline formatting remains local and does not translate. The original Silay bird has a frameless, brief five-second welcome animation and respects reduced motion. Saved records, timing, credit rules, QR destination and Android signing identity remain unchanged. Physical Android operation and universal dialect accuracy remain unverified.
@@ -76,13 +78,13 @@ New offline English / Filipino (Tagalog) interface selection in App Settings. Th
 
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
-Android v1.1.82 · Web v217
+Android v1.1.83 · Web v218
 
 Online journal drafting now uses SEA-LION with explicit Waray/Filipino/English handling and English formal report review; untranslatable/ambiguous drafts fail safely. Local cleanup is clearly offline and does not translate. Dashboard returns to a compact icon-only repeat affordance; Photo Documentation Back sits above the heading and Print/PDF is inside the Photo Records header.
 
 Photo Documentation opens the newest successfully saved image automatically, with numbered slide position, tap/swipe navigation, and matching Delete-left/Edit-right actions. Cancelled uploads keep the prior photo and caption.
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.82)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.83)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)

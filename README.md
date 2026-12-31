@@ -1,6 +1,8 @@
 # Tanaw
 
-**Latest v1.1.82:** The existing Inter font has refined typography hierarchy, clearer metric digits and improved assistant text readability. On ordinary phone widths, three Dashboard summary metrics share a single rounded panel with aligned values; the existing swipe at very narrow widths is preserved. The original Silay bird welcomes users in the existing Dashboard heading card, with a brief one-shot motion, subtle ground shadow and reduced-motion support. Existing data, time tracking, calculations, forecasts, reports, schedule rules, QR destination and signing identity remain unchanged. No new AI provider, permissions or charges. Physical Android behavior remains unverified.
+**Latest v1.1.83:** Calendar download and print icons are visually smaller and better separated inside the same rounded toolbar, while retaining separate 44px touch targets. Weekly report print matches the compact style. An actual touch outside a Calendar button never activates a neighboring action. The original Silay bird has independently moving head, wings and eyelids on Dashboard, Profile, AI welcome and guide, plus ten accessible tap-triggered reactions. Refined flight tucks the feet, extends the wing, and leaves the ground shadow behind. Reduced motion is supported. Silay appears on genuine recovery errors only; no unrelated error route was added. Data, schedule, credit rules, reports, backup, QR destination, backend and signing identity remain unchanged. No new provider or fees. Physical Android behavior remains unverified.
+
+**v1.1.82:** The existing Inter font has refined typography hierarchy, clearer metric digits and improved assistant text readability. On ordinary phone widths, three Dashboard summary metrics share a single rounded panel with aligned values; the existing swipe at very narrow widths is preserved. The original Silay bird welcomes users in the existing Dashboard heading card, with a brief one-shot motion, subtle ground shadow and reduced-motion support. Existing data, time tracking, calculations, forecasts, reports, schedule rules, QR destination and signing identity remain unchanged. No new AI provider, permissions or charges. Physical Android behavior remains unverified.
 
 **v1.1.81:** Calendar export and print controls share a compact rounded toolbar. Today's and pending attendance cards use a softer blue glass-style finish, with Discard on the left and Time out or Review & save on the right. The report translator keeps the same free online service, asks for faithful English, refuses uncertain translations rather than changing source text, and shows separate fields for review before applying. Offline formatting remains local and does not translate. The original Silay bird has a frameless, brief five-second welcome animation and respects reduced motion. Saved records, timing, credit rules, QR destination and Android signing identity remain unchanged. Physical Android operation and universal dialect accuracy remain unverified.
 
@@ -66,11 +68,11 @@ Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-
 
 Tanaw is a lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.82)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.82)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.83)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.83)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
-- **Current assistant (v1.1.82):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
+- **Current assistant (v1.1.83):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
 
 - **Historical assistant reply exports (v1.1.55; superseded):** actual DOCX, XLSX, PPTX, visual PDF, TXT and CSV downloads generated locally. The visual PDF is readable but not selectable-text; real device Android file-picker saving needs verification.
 
@@ -89,10 +91,10 @@ Tanaw is a lightweight, offline-first internship tracker for students. Record at
 
 | Edition | Version | Availability |
 | --- | --- | --- |
-| Web | v217 | Latest published web edition |
-| Android | v1.1.82 | Latest signed installer (Android 8.0+) |
+| Web | v218 | Latest published web edition |
+| Android | v1.1.83 | Latest signed installer (Android 8.0+) |
 
-The dashboard progress card stays static; the Daily Log Today card displays a live wall clock and eligible-session preview alongside attendance controls. Attendance credit is calculated from eligible completed records. The link and QR above download the same v1.1.82 installer. The current QR uses the permanent Tanaw.apk address; the original OJT_Tracker.apk address is retained as an identical copy. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
+The dashboard progress card stays static; the Daily Log Today card displays a live wall clock and eligible-session preview alongside attendance controls. Attendance credit is calculated from eligible completed records. The link and QR above download the same v1.1.83 installer. The current QR uses the permanent Tanaw.apk address; the original OJT_Tracker.apk address is retained as an identical copy. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
 
 ### Install on Android
 
@@ -100,7 +102,7 @@ The dashboard progress card stays static; the Daily Log Today card displays a li
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tanaw account is not required.
 
-If you are using v1.1.81 or another compatible installation signed with the same Android key, install v1.1.82 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you are using v1.1.82 or another compatible installation signed with the same Android key, install v1.1.83 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 

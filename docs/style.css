@@ -5595,3 +5595,187 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
  }
 }
 @media print{.dashboard-silay{display:none!important}}
+
+/* Compact report icons; preserve distinct 44px hit areas and Calendar's shared padding. */
+@media screen{
+ #main[data-view=attendance]>.report-page-heading .report-heading-actions{gap:8px}
+ #main[data-view=attendance]>.report-page-heading .report-heading-actions>.report-icon-action,
+ #main[data-view=weekly]>.report-page-heading .report-heading-actions>.report-icon-action{
+  width:44px;height:44px;min-width:44px;min-height:44px;flex:none;box-shadow:none
+ }
+ #main[data-view=attendance]>.report-page-heading .report-heading-actions>.report-icon-action svg,
+ #main[data-view=weekly]>.report-page-heading .report-heading-actions>.report-icon-action svg{width:16px;height:16px}
+ #main[data-view=attendance]>.report-page-heading .report-heading-actions>.report-icon-action.primary,
+ #main[data-view=weekly]>.report-page-heading .report-heading-actions>.report-icon-action.primary{
+  border-color:transparent;background:radial-gradient(circle 17px at center,#2160d6 96%,transparent 100%);color:#fff
+ }
+ .dark #main[data-view=attendance]>.report-page-heading .report-heading-actions>.report-icon-action.primary,
+ .dark #main[data-view=weekly]>.report-page-heading .report-heading-actions>.report-icon-action.primary{
+  background:radial-gradient(circle 17px at center,#1764dd 96%,transparent 100%)
+ }
+ #main[data-view=attendance]>.report-page-heading .report-heading-actions>.report-icon-action.primary:hover,
+ #main[data-view=weekly]>.report-page-heading .report-heading-actions>.report-icon-action.primary:hover{
+  background:radial-gradient(circle 17px at center,#194cb1 96%,transparent 100%)
+ }
+ .dark #main[data-view=attendance]>.report-page-heading .report-heading-actions>.report-icon-action.primary:hover,
+ .dark #main[data-view=weekly]>.report-page-heading .report-heading-actions>.report-icon-action.primary:hover{
+  background:radial-gradient(circle 17px at center,#2c71e0 96%,transparent 100%)
+ }
+ @media(max-width:320px){#main[data-view=attendance]>.report-page-heading .report-heading-actions{gap:6px}}
+}
+
+/* Articulated Silay gestures. No whole-image bounce; stable artwork and layout. */
+.silay-rig{width:100%;height:100%;display:block;overflow:visible;pointer-events:none;user-select:none}
+.silay-head,.silay-wing,.silay-tail{transform-box:view-box}
+.silay-head{transform-origin:145px 108px}.silay-wing{transform-origin:132px 119px}.silay-tail{transform-origin:86px 198px}
+.silay-eye-near,.silay-eye-far{opacity:0}
+.silay-animate .silay-eye-near{animation:silay-wink 5s linear 1 both}
+.silay-animate .silay-eye-far{animation:silay-blink 5s linear 1 both}
+.silay-animate .silay-head{animation:silay-nod 5s ease-in-out 1 both}
+.silay-animate .silay-wing{animation:silay-wave 5s ease-in-out 1 both}
+.silay-animate .silay-tail{animation:silay-tail 5s ease-in-out 1 both}
+.silay-profile.silay-animate .silay-wing{animation-name:silay-profile-wing}
+.silay-assistant.silay-animate .silay-head{animation-name:silay-tilt}
+.silay-assistant.silay-animate .silay-eye-far{animation-name:silay-blink}
+@keyframes silay-wink{0%,16%,24%,55%,62%,100%{opacity:0}19%,21%,57%,59%{opacity:1}}
+@keyframes silay-blink{0%,55%,62%,100%{opacity:0}57%,59%{opacity:1}}
+@keyframes silay-nod{0%,100%{transform:rotate(0)}24%{transform:rotate(5deg)}42%{transform:rotate(-4deg)}68%{transform:rotate(0)}}
+@keyframes silay-wave{0%,15%,58%,100%{transform:rotate(0)}26%{transform:rotate(23deg)}36%{transform:rotate(9deg)}46%{transform:rotate(20deg)}}
+@keyframes silay-profile-wing{0%,100%{transform:rotate(0)}30%{transform:rotate(16deg)}48%{transform:rotate(5deg)}}
+@keyframes silay-tail{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}70%{transform:rotate(0)}}
+@keyframes silay-tilt{0%,100%{transform:rotate(0)}20%,44%{transform:rotate(-5deg)}67%{transform:rotate(2deg)}}
+#main[data-view=overview] .dashboard-silay.is-greeting::before,#assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar::before{animation:none}
+.profile-hero{position:relative}
+.profile-silay{position:absolute;display:block;width:66px;height:66px;right:9px;top:8px;pointer-events:none}
+@media(max-width:340px){.profile-silay{width:48px;height:48px;right:5px}}
+@media(prefers-reduced-motion:reduce){.silay-rig *{animation:none!important;transform:none!important}.silay-eye-near,.silay-eye-far{opacity:0!important}}
+@media print{.profile-silay{display:none!important}}
+
+/* Rest and reduced-motion states reproduce the original approved art exactly. */
+.silay-rest{opacity:1}.silay-parts{opacity:0}
+.silay-animate .silay-rest{animation:silay-rest 5s linear 1 both}
+.silay-animate .silay-parts{animation:silay-parts 5s linear 1 both}
+@keyframes silay-rest{0%,5%,90%,100%{opacity:1}9%,86%{opacity:0}}
+@keyframes silay-parts{0%,5%,90%,100%{opacity:0}9%,86%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.silay-rest{opacity:1!important}.silay-parts{opacity:0!important}}
+
+.guide-welcome-heading{display:flex;align-items:center;gap:8px;text-align:inherit}
+.guide-welcome-heading h1{flex:1;min-width:0;overflow-wrap:anywhere}.guide-welcome-heading{max-width:100%;min-width:0}.guide-copy{min-width:0}
+.guide-silay{flex:0 0 64px;width:64px;height:64px}
+#toast.silay-recovery-toast{display:flex;align-items:center;gap:8px;text-align:start}
+#toast.silay-recovery-toast:not(.show){display:none}
+.recovery-silay{flex:0 0 44px;width:44px;height:44px}
+.silay-recovery.silay-animate .silay-head{animation-name:silay-concern}
+.silay-recovery.silay-animate .silay-wing,.silay-recovery.silay-animate .silay-tail{animation-name:none}
+.silay-recovery.silay-animate .silay-eye-near{animation-name:silay-blink}
+@keyframes silay-concern{0%,100%{transform:rotate(0)}25%,65%{transform:rotate(5deg)}}
+@media(max-width:340px){.guide-silay{flex-basis:48px;width:48px;height:48px}}
+
+/* Standalone Silay is interactive without swallowing neighboring controls. */
+button.silay-tap{appearance:none;border:0!important;background:transparent!important;box-shadow:none!important;padding:0;min-width:44px;min-height:44px;cursor:pointer;pointer-events:auto!important;touch-action:manipulation;overflow:visible}
+button.silay-tap:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:12px}
+button.silay-tap:active{transform:none}
+.silay-flight{animation:silay-takeoff 2.8s ease-in-out 1 both;transform-origin:50% 86%}
+.silay-flight .silay-rest,.silay-happy .silay-rest{opacity:0}
+.silay-flight .silay-parts,.silay-happy .silay-parts{opacity:1}
+.silay-flight .silay-wing{animation:silay-flight-wing 2.8s ease-in-out 1 both}
+.silay-flight .silay-head{animation:silay-flight-head 2.8s ease-in-out 1 both}
+.silay-flight .silay-tail{animation:silay-flight-tail 2.8s ease-in-out 1 both}
+.silay-flight .silay-eye-near,.silay-flight .silay-eye-far{animation:silay-land-blink 2.8s linear 1 both}
+.silay-happy .silay-head{animation:silay-happy-head 1.85s ease-in-out 1 both}
+.silay-happy .silay-wing{animation:silay-happy-wing 1.85s ease-in-out 1 both}
+.silay-happy .silay-tail{animation:silay-happy-tail 1.85s ease-in-out 1 both}
+.silay-happy .silay-eye-near{animation:silay-happy-wink 1.85s linear 1 both}
+@keyframes silay-takeoff{0%,100%{transform:translateY(0) rotate(0)}12%{transform:translateY(2%) rotate(-3deg)}29%{transform:translateY(-15%) rotate(-5deg)}48%{transform:translateY(-24%) rotate(3deg)}64%{transform:translateY(-16%) rotate(-2deg)}82%{transform:translateY(0) rotate(1deg)}90%{transform:translateY(1%) rotate(0)}}
+@keyframes silay-flight-wing{0%,100%{transform:rotate(0)}12%{transform:rotate(-8deg)}23%,43%,63%{transform:rotate(35deg)}33%,53%,73%{transform:rotate(-8deg)}85%{transform:rotate(12deg)}}
+@keyframes silay-flight-head{0%,100%{transform:rotate(0)}24%,53%{transform:rotate(-6deg)}39%,64%{transform:rotate(4deg)}83%{transform:rotate(3deg)}}
+@keyframes silay-flight-tail{0%,100%{transform:rotate(0)}18%,40%,63%{transform:rotate(-9deg)}29%,51%,72%{transform:rotate(6deg)}}
+@keyframes silay-land-blink{0%,80%,94%,100%{opacity:0}84%,90%{opacity:1}}
+@keyframes silay-happy-head{0%,100%{transform:rotate(0)}28%,67%{transform:rotate(-6deg)}48%{transform:rotate(5deg)}}
+@keyframes silay-happy-wing{0%,100%{transform:rotate(0)}30%,65%{transform:rotate(26deg)}48%{transform:rotate(8deg)}}
+@keyframes silay-happy-tail{0%,100%{transform:rotate(0)}20%,55%{transform:rotate(8deg)}38%,75%{transform:rotate(-5deg)}}
+@keyframes silay-happy-wink{0%,24%,42%,100%{opacity:0}29%,36%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .silay-rig.silay-flight,.silay-rig.silay-happy{animation:none!important;transform:none!important}
+ .silay-rig.silay-static-wink .silay-rest{opacity:0!important}
+ .silay-rig.silay-static-wink .silay-parts,.silay-rig.silay-static-wink .silay-eye-near{opacity:1!important}
+}
+
+/* Eight more deliberate, distinguishable gestures. Only explicit taps trigger these. */
+.silay-tap-play .silay-rest{opacity:0}.silay-tap-play .silay-parts{opacity:1}
+.silay-wave .silay-wing{animation:silay-big-wave 2.8s ease-in-out 1 both}
+.silay-wave .silay-head{animation:silay-wave-head 2.8s ease-in-out 1 both}
+.silay-wave .silay-eye-near{animation:silay-happy-wink 2.8s linear 1 both}
+.silay-surprise .silay-head{animation:silay-surprise-head 2.8s ease-out 1 both}
+.silay-surprise .silay-wing{animation:silay-surprise-wing 2.8s ease-out 1 both}
+.silay-surprise .silay-tail{animation:silay-surprise-tail 2.8s ease-out 1 both}
+.silay-thinking .silay-head{animation:silay-think-head 2.8s ease-in-out 1 both}
+.silay-thinking .silay-eye-near{animation:silay-think-eye 2.8s linear 1 both}
+.silay-nod .silay-head{animation:silay-nod-twice 2.8s ease-in-out 1 both}
+.silay-nod .silay-tail{animation:silay-tail-light 2.8s ease-in-out 1 both}
+.silay-blink .silay-eye-near,.silay-blink .silay-eye-far{animation:silay-two-blinks 2.8s linear 1 both}
+.silay-sleepy .silay-head{animation:silay-sleep-head 2.8s ease-in-out 1 both}
+.silay-sleepy .silay-eye-near,.silay-sleepy .silay-eye-far{animation:silay-sleep-eyes 2.8s linear 1 both}
+.silay-calm .silay-head{animation:silay-calm-head 2.8s ease-in-out 1 both}
+.silay-calm .silay-eye-near,.silay-calm .silay-eye-far{animation:silay-calm-eye 2.8s linear 1 both}
+.silay-excited{animation:silay-excited-hop 2.8s ease-in-out 1 both}
+.silay-excited .silay-wing{animation:silay-excited-wing 2.8s ease-in-out 1 both}
+.silay-excited .silay-tail{animation:silay-flight-tail 2.8s ease-in-out 1 both}
+.silay-excited .silay-head{animation:silay-excited-head 2.8s ease-in-out 1 both}
+@keyframes silay-big-wave{0%,100%{transform:rotate(0)}23%,48%,72%{transform:rotate(32deg)}35%,60%{transform:rotate(9deg)}}
+@keyframes silay-wave-head{0%,100%{transform:rotate(0)}20%,68%{transform:rotate(-5deg)}}
+@keyframes silay-surprise-head{0%,100%{transform:rotate(0)}14%{transform:translateY(-8px) rotate(-12deg)}38%{transform:translateY(-3px) rotate(-7deg)}75%{transform:rotate(0)}}
+@keyframes silay-surprise-wing{0%,100%{transform:rotate(0)}15%{transform:rotate(27deg)}40%{transform:rotate(14deg)}70%{transform:rotate(0)}}
+@keyframes silay-surprise-tail{0%,100%{transform:rotate(0)}16%{transform:rotate(-15deg)}40%{transform:rotate(-6deg)}}
+@keyframes silay-think-head{0%,100%{transform:rotate(0)}22%,67%{transform:rotate(10deg)}}
+@keyframes silay-think-eye{0%,44%,62%,100%{opacity:0}48%,58%{opacity:1}}
+@keyframes silay-nod-twice{0%,100%{transform:rotate(0)}19%,51%{transform:rotate(10deg)}34%,67%{transform:rotate(-5deg)}}
+@keyframes silay-tail-light{0%,100%{transform:rotate(0)}22%,55%{transform:rotate(-5deg)}38%,70%{transform:rotate(4deg)}}
+@keyframes silay-two-blinks{0%,18%,31%,57%,70%,100%{opacity:0}22%,27%,61%,66%{opacity:1}}
+@keyframes silay-sleep-head{0%,100%{transform:rotate(0)}32%,73%{transform:rotate(12deg)}85%{transform:rotate(-4deg)}}
+@keyframes silay-sleep-eyes{0%,18%,87%,100%{opacity:0}23%,82%{opacity:1}}
+@keyframes silay-calm-head{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(5deg)}}
+@keyframes silay-calm-eye{0%,35%,60%,100%{opacity:0}40%,55%{opacity:1}}
+@keyframes silay-excited-hop{0%,100%{transform:translateY(0)}18%{transform:translateY(-13%)}35%{transform:translateY(0)}50%{transform:translateY(-16%)}68%{transform:translateY(0)}82%{transform:translateY(-6%)}}
+@keyframes silay-excited-wing{0%,100%{transform:rotate(0)}18%,50%,82%{transform:rotate(30deg)}35%,68%{transform:rotate(3deg)}}
+@keyframes silay-excited-head{0%,100%{transform:rotate(0)}18%,50%{transform:rotate(-8deg)}35%,68%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.silay-rig.silay-tap-play{animation:none!important;transform:none!important}.silay-tap-play .silay-rest{opacity:1!important}.silay-tap-play .silay-parts{opacity:0!important}}
+
+/* Mascot art has authored fills, independent of global outline-icon styles. */
+.silay-rig path:not([stroke]),.silay-rig ellipse{stroke:none!important}
+/* Silay flight: original painted ground never leaves the surface. */
+.silay-air-body,.silay-feet,.silay-extended-wing{transform-box:view-box}
+.silay-air-body{transform-origin:50% 86%}
+.silay-feet{transform-origin:127px 211px}
+.silay-extended-wing{opacity:0;transform-origin:128px 140px}.silay-belly-round{opacity:0}.silay-flight .silay-belly-round{animation:silay-belly-tuck 2.8s linear 1 both}
+.silay-rig.silay-flight,.silay-rig.silay-excited{animation:none;transform:none}
+.silay-flight .silay-air-body{animation:silay-flight-real 2.8s cubic-bezier(.32,.03,.35,.98) 1 both}
+.silay-flight .silay-ground{animation:silay-ground-fade 2.8s linear 1 both}
+.silay-flight .silay-feet{animation:silay-feet-tuck 2.8s ease-in-out 1 both}
+.silay-flight .silay-extended-wing{animation:silay-extension-flap 2.8s ease-in-out 1 both}
+.silay-flight .silay-wing{animation:silay-folded-wing-transition 2.8s linear 1 both}
+.silay-excited .silay-air-body{animation:silay-excited-hop 2.8s ease-in-out 1 both}
+.silay-excited .silay-ground{animation:silay-ground-hop 2.8s ease-in-out 1 both}
+@keyframes silay-flight-real{
+ 0%,100%{transform:translate(0,0) rotate(0) scale(1)}
+ 10%{transform:translate(-1%,2.5%) rotate(-2deg) scale(1.04,.92)}
+ 20%{transform:translate(0,-8%) rotate(-7deg) scale(.99,1.03)}
+ 38%{transform:translate(5%,-24%) rotate(-4deg) scale(1)}
+ 53%{transform:translate(8%,-29%) rotate(2deg) scale(1)}
+ 68%{transform:translate(5%,-19%) rotate(6deg) scale(1)}
+ 82%{transform:translate(0,-3%) rotate(3deg) scale(1)}
+ 89%{transform:translate(0,1%) rotate(0) scale(1.04,.94)}
+ 95%{transform:translate(0,0) rotate(0) scale(1)}
+}
+@keyframes silay-ground-fade{0%,10%,89%,100%{opacity:.42}19%,80%{opacity:0}85%{opacity:.15}}
+@keyframes silay-ground-hop{0%,35%,68%,100%{opacity:.42}18%,50%,82%{opacity:.08}}
+@keyframes silay-feet-tuck{0%,12%,89%,100%{transform:none;opacity:1}19%,76%{transform:translateY(-8px) scaleY(.12);opacity:0}81%{transform:translateY(-3px) scaleY(.7);opacity:.8}}
+@keyframes silay-extension-flap{
+ 0%,13.9%,82.1%,100%{opacity:0;transform:rotate(-42deg) scale(.58)}
+ 14%,82%{opacity:1;transform:rotate(-42deg) scale(.58)}
+ 23%,43%,63%{opacity:1;transform:rotate(25deg) scale(.96)}
+ 33%,53%,73%{opacity:1;transform:rotate(-35deg) scale(1)}
+}
+@keyframes silay-folded-wing-transition{0%,13.9%,82.1%,100%{opacity:1;transform:none}14%,82%{opacity:0;transform:none}}
+@keyframes silay-belly-tuck{0%,13%,87%,100%{opacity:0}19%,80%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.silay-flight .silay-air-body,.silay-flight .silay-ground,.silay-flight .silay-feet,.silay-flight .silay-extended-wing,.silay-flight .silay-wing,.silay-flight .silay-belly-round{animation:none!important}.silay-extended-wing{opacity:0!important}}
