@@ -5384,14 +5384,6 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 #assistantChatForm [data-chat-panel=privacy] .assistant-privacy-card p{line-height:1.45;margin:0}
 #assistantChatForm [data-chat-panel=privacy] .assistant-chat-optin{border-radius:18px;min-height:44px}
 
-/* Happy Silay: use the approved full artwork, not the legacy bird mask. */
-.guide-top .tanaw-navbar-logo{width:32px!important;height:32px!important;flex:0 0 32px!important;aspect-ratio:1}
-.topbar .navbar-brand-lockup .tanaw-navbar-logo,.welcome-brand .navbar-brand-lockup .tanaw-navbar-logo,#dialog .assistant-title-wordmark .tanaw-navbar-logo,.tanaw-lock-wordmark .tanaw-navbar-logo,.guide-top .tanaw-navbar-logo{mask:none!important;-webkit-mask:none!important;clip-path:none!important;background:transparent!important;filter:none!important;border-radius:0!important;object-fit:contain!important;border:0!important;box-shadow:none!important;padding:0!important}
-.topbar .navbar-brand-lockup .tanaw-navbar-logo,.welcome-brand .navbar-brand-lockup .tanaw-navbar-logo,#dialog .assistant-title-wordmark .tanaw-navbar-logo{width:32px;height:32px;flex:0 0 32px}
-.assistant-brand-logo,.brand-logo,.share-intro>img,.credits-brand>img,.opening-logo.tanaw-opening-logo,.guide-welcome-art>img{object-fit:contain!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;clip-path:none!important;filter:none!important}
-.assistant-float .assistant-brand-logo{width:calc(100% - 10px);height:calc(100% - 10px);transform:none}
-@media(max-width:350px){.topbar .navbar-brand-lockup .tanaw-navbar-logo,.welcome-brand .navbar-brand-lockup .tanaw-navbar-logo,#dialog .assistant-title-wordmark .tanaw-navbar-logo{width:28px;height:28px;flex-basis:28px}}
-
 /* One actual backup folder name; wrap recovered or long verified names without overflow. */
 #driveBackupPanel .drive-meta{min-width:0}#driveBackupPanel .drive-meta strong{overflow-wrap:anywhere;min-width:0}
 
