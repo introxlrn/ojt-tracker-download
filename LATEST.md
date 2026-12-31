@@ -1,5 +1,7 @@
 # Latest Tanaw release
 
+v1.1.76 (Android code 179, Web build 211; 7.85 MB APK) — The Google Drive sign-in action uses the approved transparent Drive mark, aligned with its text and without a decorative box or border. The existing Drive connection, backup and restore behavior remains unchanged; no additional permissions or account access. Responsive browser interaction tests passed; physical Android and actual Google sign-in remain unverified.
+
 v1.1.75 (Android code 178, Web build 210; 7.85 MB APK) — New attendance is blocked by default on non-duty dates. An explicitly approved workday requires a dated reason and user attestation; saved and signed records and backups are preserved. Clearer deadline-risk notice routing, a compact Today attendance card with Time In/Out on the left and Discard on the right, a streamlined filter picker, and individual Credits cards with portraits and subtle motion, and a compact record action toolbar with a moving highlight. The forecast-risk notice keeps a pressed action stable while recalculating its context. Responsive browser tests passed; physical Android operation remains unverified.
 
 v1.1.74 (Android code 177, Web build 209; 7.84 MB APK) — The main internship-progress card is now a static, readable progress view. Today’s Daily Log has a dedicated compact clock card with live wall time and eligible-session preview, with Discard on the left and the primary action on the right. Attendance reminders and shortcuts route to Daily Log; entry, appearance and language controls use smoother pill transitions. Actual attendance capture, eligible credit rules, saved records and forecasts are unchanged. Responsive browser tests passed; physical Android operation remains unverified.
@@ -62,13 +64,13 @@ New offline English / Filipino (Tagalog) interface selection in App Settings. Th
 
 Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-right corner on both faces. Whole progress card remains tappable; no resizing or data changes.
 
-Android v1.1.75 · Web v210
+Android v1.1.76 · Web v211
 
 Online journal drafting now uses SEA-LION with explicit Waray/Filipino/English handling and English formal report review; untranslatable/ambiguous drafts fail safely. Local cleanup is clearly offline and does not translate. Dashboard returns to a compact icon-only repeat affordance; Photo Documentation Back sits above the heading and Print/PDF is inside the Photo Records header.
 
 Photo Documentation opens the newest successfully saved image automatically, with numbered slide position, tap/swipe navigation, and matching Delete-left/Edit-right actions. Cancelled uploads keep the prior photo and caption.
 
-- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.75)
+- [Download APK](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.76)
 - [Web app](https://introxlrn.github.io/ojt-tracker-download/)
 - [Installer QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 - [Installer checksum](SHA256SUMS)

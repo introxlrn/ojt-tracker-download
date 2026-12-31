@@ -4990,8 +4990,8 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
  #main[data-view=weekly] .weekly-summary>p.weekly-signed{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
  #main[data-view=weekly] .weekly-signed>span{text-align:right}
  #main[data-view=weekly] .weekly-summary>p.weekly-summary-foot{padding:7px 1px 0;font-size:.69rem;line-height:1.4}
- #main .drive-panel .drive-connect{display:flex;align-items:center;justify-content:center;gap:8px}
- #main .drive-panel .drive-connect-mark{width:22px;height:22px;padding:3px;background:#fff;border-radius:6px;box-sizing:content-box;flex:none}
+ #main .drive-panel .drive-connect{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+ #main .drive-panel .drive-connect-mark{width:19px;height:19px;display:block;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;box-sizing:border-box;flex:none;object-fit:contain}
  @media(max-width:340px){#main[data-view=weekly] .weekly-summary{padding:8px 10px}#main[data-view=weekly] .weekly-summary-metric{padding:6px 7px}#main[data-view=weekly] .weekly-summary-metric b{font-size:.69rem}}
 }
 
