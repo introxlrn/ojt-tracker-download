@@ -5341,3 +5341,45 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 #main[data-view=attendance] .schedule-exception-row.has-approved .closure-icon{color:var(--green);background:color-mix(in srgb,var(--green) 11%,transparent)}
 #main[data-view=attendance] .schedule-exception-row.has-closure .closure-icon{color:var(--danger);background:color-mix(in srgb,var(--danger) 8%,transparent)}
 #main[data-view=attendance] .closure-lock-note{font-size:.7rem;line-height:1.3;overflow-wrap:anywhere}
+
+/* Independently opened target planner and forecast: read-only date/chance. */
+#tanawForecastView .tanaw-no-target{display:block;color:var(--muted);font-size:.72rem;line-height:1.4;padding:2px 2px 0}
+#tanawForecastView .tanaw-selected-target{display:flex;justify-content:space-between;align-items:baseline;gap:5px 8px;flex-wrap:wrap}
+#tanawForecastView .tanaw-selected-target strong{flex:0 1 auto;text-align:right;overflow-wrap:anywhere;min-width:0}
+#tanawForecastView .tanaw-selected-target[data-risk-context=baseline]{display:grid;grid-template-columns:minmax(0,1fr)}
+#tanawForecastView .tanaw-selected-target[data-risk-context=baseline]>strong{text-align:left}
+/* Three schedule metrics in one balanced surface instead of a dangling third card. */
+#targetPlanForm .planner-grid{grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+#targetPlanForm .planner-grid>div.plan-metric{gap:8px;padding:8px 10px;border:0;border-radius:0;background:transparent;min-width:0}
+#targetPlanForm .planner-grid>div.plan-metric+div.plan-metric{border-top:1px solid var(--line)}
+#targetPlanForm .plan-metric-icon{width:28px;height:28px}
+#targetPlanForm .plan-metric-icon svg{width:16px;height:16px}
+#targetPlanForm .plan-metric>div{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+#targetPlanForm .plan-metric small{font-size:.75rem;min-width:0;overflow-wrap:anywhere}
+#targetPlanForm .plan-metric strong{font-size:.94rem;flex:none;white-space:nowrap;text-align:right}
+@media(max-width:320px){#targetPlanForm .planner-grid>div.plan-metric{padding:7px 8px;gap:6px}#targetPlanForm .plan-metric-icon{width:24px;height:24px}#targetPlanForm .plan-metric strong{font-size:.86rem}}
+
+
+#assistantChatForm .assistant-writing-suggestions{display:grid;gap:6px;width:100%;padding-top:5px}
+#assistantChatForm .assistant-writing-suggestions small{font-size:.72rem;color:var(--muted);font-weight:650}
+#assistantChatForm .assistant-writing-suggestions>div{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+#assistantChatForm .assistant-writing-suggestions button{min-height:44px;max-width:100%;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.73rem;font-weight:650;color:var(--blue);overflow-wrap:anywhere}
+#assistantChatForm .assistant-writing-suggestions button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Chat history only: rounded calm surfaces, full tap targets and readable file names. */
+#assistantChatForm [data-chat-panel=history]{padding:16px 14px;gap:11px}
+#assistantChatForm [data-chat-panel=history] .assistant-history-head{gap:8px}
+#assistantChatForm [data-chat-panel=history] .assistant-history-head .btn{min-height:44px;border-radius:999px;padding:8px 13px}
+#assistantChatForm [data-chat-panel=history] .assistant-history-list{gap:9px}
+#assistantChatForm [data-chat-panel=history] .assistant-history-item{border-radius:22px;grid-template-columns:minmax(0,1fr) 44px;padding:3px 6px 3px 2px;gap:4px}
+#assistantChatForm [data-chat-panel=history] .assistant-history-row{border-radius:19px;padding:11px 10px;min-height:44px}
+#assistantChatForm [data-chat-panel=history] .assistant-history-row strong{overflow-wrap:anywhere;word-break:normal}
+#assistantChatForm [data-chat-panel=history] .assistant-history-delete{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%}
+#assistantChatForm [data-chat-panel=history] .assistant-history-confirm{border-radius:20px;padding:12px;gap:8px}
+#assistantChatForm [data-chat-panel=history] .assistant-history-confirm-actions button{min-height:44px;border-radius:999px;padding:8px 12px}
+#assistantChatForm [data-chat-panel=history] [data-chat-clear-all]{min-height:44px;text-align:left;align-self:flex-start}
+
+#assistantChatForm [data-chat-panel=privacy]{padding:16px 14px;gap:10px}
+#assistantChatForm [data-chat-panel=privacy] .assistant-privacy-card{border-radius:22px;padding:12px 14px;gap:7px}
+#assistantChatForm [data-chat-panel=privacy] .assistant-privacy-card p{line-height:1.45;margin:0}
+#assistantChatForm [data-chat-panel=privacy] .assistant-chat-optin{border-radius:18px;min-height:44px}

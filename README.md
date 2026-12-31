@@ -1,6 +1,8 @@
 # Tanaw
 
-**Latest v1.1.77:** Holiday and local-closure attendance has one direct, explicit duty-approval flow, with a recorded reason and confirmation. Eligible same-day unsigned existing records retain their original times and credited hours; the approved full-day plan is shown separately. Previous-day and signed records remain protected. No automatic time-in/out occurs. Daily Log record actions now sit on one continuous rounded group. Idle icons have no separate boxes; a short sliding highlight fades after the selected action, and Photos, Report, Edit and Delete/Void retain their existing functions and record protections. Responsive browser interaction tests passed; physical Android operation remains unverified.
+**Latest v1.1.78:** Independent target-date and forecast views, accurate observation eligibility and date rollover awareness, with no cross-modal navigation buttons. The AI report-writing workflow requests English-only observation, learning, conclusion and accomplishment text and checks generated content before review. Assistant history and privacy controls have consistent rounded styling, and capability guidance describes available features without inventing app actions. Existing attendance, actual and credited times, reports and records are preserved. Responsive browser and mocked-provider tests passed; physical Android and live AI provider availability remain unverified.
+
+**v1.1.77:** Holiday and local-closure attendance has one direct, explicit duty-approval flow, with a recorded reason and confirmation. Eligible same-day unsigned existing records retain their original times and credited hours; the approved full-day plan is shown separately. Previous-day and signed records remain protected. No automatic time-in/out occurs. Daily Log record actions now sit on one continuous rounded group. Idle icons have no separate boxes; a short sliding highlight fades after the selected action, and Photos, Report, Edit and Delete/Void retain their existing functions and record protections. Responsive browser interaction tests passed; physical Android operation remains unverified.
 
 **v1.1.76:** The Google Drive sign-in action uses the approved transparent Drive mark, aligned with its text and without a decorative box or border. The existing Drive connection, backup and restore behavior remains unchanged; no additional permissions or account access. Responsive browser interaction tests passed; physical Android and actual Google sign-in remain unverified.
 
@@ -56,11 +58,11 @@ Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-
 
 Tanaw is a lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.77)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.77)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.78)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.78)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
-- **Current assistant (v1.1.77):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
+- **Current assistant (v1.1.78):** typed questions and document files only, with local text extraction and explicit sending. AI speech and AI photo/camera input were removed; Android does not request microphone permission. Attendance/report exports use saved local records. Normal documentation and profile photos remain supported. Calendar month/year navigation returns to the calendar grid.
 
 - **Historical assistant reply exports (v1.1.55; superseded):** actual DOCX, XLSX, PPTX, visual PDF, TXT and CSV downloads generated locally. The visual PDF is readable but not selectable-text; real device Android file-picker saving needs verification.
 
@@ -79,10 +81,10 @@ Tanaw is a lightweight, offline-first internship tracker for students. Record at
 
 | Edition | Version | Availability |
 | --- | --- | --- |
-| Web | v212 | Latest published web edition |
-| Android | v1.1.77 | Latest signed installer (Android 8.0+) |
+| Web | v213 | Latest published web edition |
+| Android | v1.1.78 | Latest signed installer (Android 8.0+) |
 
-The dashboard progress card stays static; the Daily Log Today card displays a live wall clock and eligible-session preview alongside attendance controls. Attendance credit is calculated from eligible completed records. The link and QR above download the same v1.1.77 installer. The current QR uses the permanent Tanaw.apk address; the original OJT_Tracker.apk address is retained as an identical copy. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
+The dashboard progress card stays static; the Daily Log Today card displays a live wall clock and eligible-session preview alongside attendance controls. Attendance credit is calculated from eligible completed records. The link and QR above download the same v1.1.78 installer. The current QR uses the permanent Tanaw.apk address; the original OJT_Tracker.apk address is retained as an identical copy. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
 
 ### Install on Android
 
@@ -90,7 +92,7 @@ The dashboard progress card stays static; the Daily Log Today card displays a li
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tanaw account is not required.
 
-If you are using v1.1.76 or another compatible installation signed with the same Android key, install v1.1.77 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you are using v1.1.77 or another compatible installation signed with the same Android key, install v1.1.78 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 
