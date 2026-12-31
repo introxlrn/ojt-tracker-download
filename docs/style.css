@@ -5402,3 +5402,109 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 @media(max-width:350px){#main[data-view=checklist] .tab{font-size:.69rem}}
 @media(max-width:320px){#main[data-view=overview] .week-chart-card{padding-inline:8px!important}#main[data-view=overview] .week-chart-bars{gap:1px}#main[data-view=overview] .week-day{padding-inline:0}#main[data-view=overview] .week-num{font-size:.56rem;letter-spacing:-.04em}#main[data-view=checklist] .tab{font-size:.65rem;letter-spacing:-.015em}}
 @media(min-width:341px){html[lang=fil] #main[data-view=appearance] .compact-preference{grid-template-columns:33px minmax(40px,1fr) minmax(160px,184px)}}
+
+/* Calendar monthly actions: one compact shared surface, two accessible actions. */
+@media screen{
+ #main[data-view=attendance]>.report-page-heading .report-heading-actions{
+  width:max-content;max-width:100%;justify-self:end;padding:4px;gap:4px;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface2,var(--bg));box-shadow:none
+ }
+ #main[data-view=attendance]>.report-page-heading .report-heading-actions>.report-icon-action.secondary{
+  background:transparent;border-color:transparent;box-shadow:none;color:var(--blue)
+ }
+ #main[data-view=attendance]>.report-page-heading .report-heading-actions>.report-icon-action.secondary:hover,
+ #main[data-view=attendance]>.report-page-heading .report-heading-actions>.report-icon-action.secondary:focus-visible{
+  background:var(--blue-soft)
+ }
+ #main[data-view=attendance]>.report-page-heading .report-heading-actions>.report-icon-action{width:44px;height:44px;min-width:44px;min-height:44px;flex:none}
+ @media(max-width:320px){#main[data-view=attendance]>.report-page-heading .report-heading-actions{padding:3px;gap:3px}}
+ /* Softer blue and faded line accents on the same live/pending card. */
+ #main .daily-live-attendance.daily-live-compact{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:25px;
+  background:radial-gradient(ellipse at 100% 0%,#ffffff0b 0%,transparent 58%),linear-gradient(118deg,#234b90 0%,#2d60b8 100%);
+  border-color:#3564ad
+ }
+ #main .daily-live-attendance.daily-live-compact::before{
+  content:"";position:absolute;inset:0 0 0 30%;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(112deg,transparent 0 16px,#ffffff0b 16px 17px);
+  mask-image:linear-gradient(90deg,transparent,#000);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000)
+ }
+ .dark #main .daily-live-attendance.daily-live-compact{
+  background:radial-gradient(ellipse at 100% 0%,#ffffff0a 0%,transparent 58%),linear-gradient(118deg,#214583 0%,#2858aa 100%);
+  border-color:#3863a5
+ }
+ #main .daily-live-compact .daily-live-copy small,#main .daily-live-compact .daily-live-timepair small{color:#f0f5ff}
+ #main .daily-live-compact .daily-live-timepair{border-radius:14px}
+ #main .daily-live-compact .daily-live-duty{border-radius:13px}
+ #main .daily-live-compact [data-daily-live-unsaved]{background:#133a7460;color:#f0f5ff}
+}
+
+/* v181: frosted attendance inner surfaces; readable labels and compact report AI actions. */
+@media screen{
+ #main .daily-live-attendance.daily-live-compact{
+  background:radial-gradient(ellipse at 100% 0%,#ffffff0b 0%,transparent 58%),linear-gradient(118deg,#234b90 0%,#2a5ab0 100%)
+ }
+ .dark #main .daily-live-attendance.daily-live-compact{
+  background:radial-gradient(ellipse at 100% 0%,#ffffff0a 0%,transparent 58%),linear-gradient(118deg,#214583 0%,#2858aa 100%)
+ }
+ #main .daily-live-compact .daily-live-timepair,#main .daily-live-compact .daily-live-duty{
+  background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.23);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)
+ }
+ #main .daily-live-compact .daily-live-timepair small,#main .daily-live-compact .daily-live-duty small{color:#fff}
+ #entryForm .entry-journal .journal-ai{border:0;padding-top:3px;gap:5px}
+ #entryForm .journal-ai-actions{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:6px;align-items:stretch}
+ #entryForm .journal-ai-actions .btn{min-height:44px;border-radius:16px;justify-content:center;text-align:center;padding:7px 6px;line-height:1.2;font-size:.73rem;max-width:none;width:100%}
+ #entryForm .journal-ai-privacy{gap:2px}
+ #entryForm .journal-ai-online-note{font-size:.70rem;line-height:1.4}
+ #entryForm .journal-ai-info summary{min-height:36px}
+ #entryForm [data-journal-ai-content]>div{padding:7px 9px;background:var(--panel);border-radius:11px;border:0;margin-top:5px}
+ #entryForm [data-journal-ai-content]>div strong{font-size:.72rem}
+ #entryForm [data-journal-ai-content]>div p{font-size:.79rem;margin:3px 0 0;line-height:1.5;overflow-wrap:anywhere}
+ #entryForm .journal-ai-buttons .btn{min-height:44px}
+ @media(max-width:340px){#entryForm .journal-ai-actions .btn{font-size:.68rem;padding:6px 3px}}
+}
+
+/* Empty chat ONLY: original mascot without circular background. */
+#assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar{
+ width:72px;height:72px;position:relative;isolation:isolate;overflow:visible;
+ border:0!important;border-radius:0;background:transparent;box-shadow:none;padding:0
+}
+#assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar::before{
+ content:"";position:absolute;inset:auto 17% 4% 17%;height:11%;z-index:-1;
+ border-radius:50%;background:radial-gradient(ellipse,rgba(22,47,88,.22),transparent 72%);pointer-events:none
+}
+.dark #assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar::before{
+ background:radial-gradient(ellipse,rgba(0,0,0,.65),transparent 72%)
+}
+#assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar .assistant-brand-logo{
+ object-fit:contain;border-radius:0;background:transparent;
+ -webkit-mask:url('brand-silhouette.svg') center/contain no-repeat;mask:url('brand-silhouette.svg') center/contain no-repeat;
+}
+@media(max-width:340px){#assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar{width:68px;height:68px}}
+/* Brief welcome gesture, not a continuous animation. The 72px frame stays fixed. */
+#assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar .assistant-brand-logo{
+ animation:tanaw-welcome-bird 5s ease-in-out 1 both;transform-origin:50% 88%
+}
+#assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar::before{
+ animation:tanaw-welcome-ground 5s ease-in-out 1 both
+}
+@keyframes tanaw-welcome-bird{
+ 0%,100%{transform:translateY(0) rotate(0)}
+ 18%{transform:translateY(-7px) rotate(-6deg)}
+ 38%{transform:translateY(-9px) rotate(4deg)}
+ 60%{transform:translateY(-4px) rotate(-3deg)}
+ 78%{transform:translateY(-1px) rotate(1deg)}
+ 90%{transform:translateY(0) rotate(0)}
+}
+@keyframes tanaw-welcome-ground{
+ 0%,100%,90%{transform:scale(1);opacity:1}
+ 18%,38%{transform:scale(.76);opacity:.55}
+ 60%{transform:scale(.88);opacity:.75}
+ 78%{transform:scale(.97);opacity:.92}
+}
+@media(prefers-reduced-motion:reduce){
+ #assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar .assistant-brand-logo,
+ #assistantChatForm .assistant-chat-welcome .assistant-welcome-avatar::before{animation:none;transform:none;opacity:1}
+}
