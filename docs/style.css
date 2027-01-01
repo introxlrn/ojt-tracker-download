@@ -6292,20 +6292,22 @@ button.silay-tap:active{transform:none}
  @media(prefers-reduced-motion:reduce){details>summary{transition:none}}
 }
 
-/* Account Details: one reading surface, six independent editable rows. */
+/* Account Details: preserve narrow-width overflow safety without changing the original cards. */
 @media screen{
  #main[data-view=settings] .profile-layout{grid-template-columns:minmax(0,1fr)}
  #main[data-view=settings] .account-finish .btn{min-width:0;white-space:normal}
  #main[data-view=settings] .account-setup-head strong{min-width:0;overflow-wrap:anywhere}
- #main[data-view=settings] .account-details{grid-template-columns:minmax(0,1fr);gap:0;padding:4px 11px;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);min-width:0}
- #main[data-view=settings] .account-detail,#main[data-view=settings] .account-detail:nth-child(-n+2){grid-column:auto;min-height:48px;padding:8px 3px;gap:6px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:9px;box-shadow:none}
- #main[data-view=settings] .account-detail:last-child{border-bottom:0}
- #main[data-view=settings] .account-detail:hover{background:color-mix(in srgb,var(--panel) 95%,var(--blue))}
- #main[data-view=settings] .account-detail:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
- #main[data-view=settings] .account-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:8px}
- #main[data-view=settings] .account-text small{font-size:.78rem;line-height:1.3;overflow-wrap:anywhere}
- #main[data-view=settings] .account-text strong{font-size:.85rem;text-align:right;line-height:1.3;overflow-wrap:anywhere}
- #main[data-view=settings] .account-edit{width:23px;height:23px;flex:0 0 23px}
- #main[data-view=settings] .account-edit svg{width:17px;height:17px}
- @media(max-width:350px){#main[data-view=settings] .account-details{padding-inline:8px}#main[data-view=settings] .account-text{gap:5px}#main[data-view=settings] .account-text small{font-size:.73rem}#main[data-view=settings] .account-text strong{font-size:.79rem}#main[data-view=settings] .account-edit{width:20px;flex-basis:20px}}
+}
+
+/* Approved Workday: readable policy, unchanged required confirmation and compact aligned control. */
+@media screen{
+ #approvedDutyForm .duty-guidance{display:grid;gap:7px;margin:0 0 12px;color:var(--muted);font-size:.84rem;line-height:1.45}
+ #approvedDutyForm .duty-guidance p{margin:0}
+ #approvedDutyForm .duty-standard{display:grid;gap:2px}
+ #approvedDutyForm .duty-standard small{font-size:.75rem;color:var(--muted);font-weight:550}
+ #approvedDutyForm .duty-standard strong{font-size:.85rem;line-height:1.4;color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+ #approvedDutyForm>.profile-page-note{padding:0;margin:0 0 10px}
+ #approvedDutyForm .duty-attestation{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:9px;margin:10px 0;min-height:44px;padding:8px 0;font-size:.8rem;line-height:1.4;cursor:pointer}
+ #approvedDutyForm .duty-attestation input{width:20px;height:20px;min-width:20px;min-height:20px;padding:0;margin:1px 0 0;accent-color:var(--blue)}
+ #approvedDutyForm .duty-attestation span{min-width:0;overflow-wrap:anywhere}
 }

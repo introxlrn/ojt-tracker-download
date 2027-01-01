@@ -1,6 +1,8 @@
 # Tanaw
 
-**Latest v1.1.90:** Weekly Reports now uses Write / Edit Report and related report/editor actions, short headings and contextual tooltips follow consistent title capitalization. Filipino translations, body copy, attendance time and credit calculations, report editing behavior, signing identity and native resources remain unchanged. No fees or provider changes. Actual physical Android behavior remains unverified.
+**Latest v1.1.91:** Account Details restores the original separate cards, stacked labels and full-width values. Long names remain readable with wrapping on smaller screens. Approved Workday has concise guidance and an aligned supervisor-confirmation checkbox. Existing per-field Save, required reason/confirmation, attendance data, schedule and credit rules, signing identity, permissions and native resources remain unchanged. No fees or provider changes. Physical Android operation remains unverified.
+
+**v1.1.90:** Weekly Reports now uses Write / Edit Report and related report/editor actions, short headings and contextual tooltips follow consistent title capitalization. Filipino translations, body copy, attendance time and credit calculations, report editing behavior, signing identity and native resources remain unchanged. No fees or provider changes. Actual physical Android behavior remains unverified.
 
 **v1.1.89:** Disclosures and compact controls suppress the rectangular platform tap highlight while keeping keyboard focus visible. Account Details has one compact shared panel with individual Save actions, preserved setup progress and a wrapping Continue action on narrow screens. Existing approved-date and schedule checks, records, hours, signing identity, permissions and native resources remain unchanged. No fees or provider changes. Actual physical Android behavior remains unverified.
 
