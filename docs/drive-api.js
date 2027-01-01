@@ -136,7 +136,7 @@ function create(token,request=fetch){
   // Drive appProperties searches require an exact key/value. Scope to each
   // date folder rather than issuing an unsupported key-only search across Drive.
   for(const [date,images] of entries){
-   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(images)||images.length>3)throw Error("Invalid documentation date.");
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(images)||images.length>5)throw Error("Invalid documentation date.");
    if(!images.length)continue;
    const day=await taggedFolder(root,date,"trackerPhotoDate",date);
    const photos=await list("'me' in owners and trashed = false and "+qlit(day)+" in parents and mimeType = 'image/jpeg' and appProperties has { key='trackerPhoto' and value="+qlit(MARKER)+" }","nextPageToken,files(id,parents,size,shared,appProperties)",1000);

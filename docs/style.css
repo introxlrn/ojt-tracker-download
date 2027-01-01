@@ -5298,19 +5298,10 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 @media(prefers-reduced-motion:reduce){.tanaw-credits .credits-person::before{animation:none!important;transform:none!important}}
 
 
-/* Compact action glyphs, full-sized touch targets and a transient traveling highlight. */
+/* Compact action glyphs, full-sized touch targets and static shared padding. */
 #main[data-view=daily] .daily-action-row,.log-manager .managed-log-actions,.doc-photo-actions{width:max-content;max-width:100%;padding:2px;gap:2px;align-self:flex-start}
 #main[data-view=daily] .daily-action-row .rowaction{gap:2px}
 :is(.daily-action-row,.log-manager .managed-log-actions,.doc-photo-actions){position:relative;isolation:isolate;background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:999px;padding:2px;gap:2px;}
-:is(.daily-action-row,.log-manager .managed-log-actions,.doc-photo-actions)::before{
- content:'';position:absolute;left:0;top:0;pointer-events:none;z-index:0;
- width:var(--toolbar-highlight-w,36px);height:var(--toolbar-highlight-h,36px);
- transform:translate(var(--toolbar-highlight-x,6px),var(--toolbar-highlight-y,6px));
- border-radius:999px;background:color-mix(in srgb,var(--blue) 16%,transparent);opacity:0;
- transition:transform .18s ease,width .18s ease,height .18s ease,opacity .14s ease,background .14s ease;
-}
-:is(.daily-action-row,.log-manager .managed-log-actions,.doc-photo-actions).toolbar-highlight-visible::before{opacity:1}
-:is(.daily-action-row,.log-manager .managed-log-actions,.doc-photo-actions).toolbar-highlight-danger::before{background:color-mix(in srgb,var(--danger) 14%,transparent)}
 #main[data-view=daily] .daily-action-row .rowaction>button,
 #main[data-view=daily] .daily-action-row>.doc-tag.compact-photo-action,
 .log-manager .managed-log-actions>button,
@@ -5322,13 +5313,13 @@ html[lang="fil"] #dialogContent .doc-upload-actions>.btn{min-width:0;max-width:1
 #main[data-view=daily] .daily-action-row .rowaction>button,
 .log-manager .managed-log-actions>button,.doc-photo-actions>button{width:44px!important;flex:0 0 44px!important}
 #main[data-view=daily] .daily-action-row>.doc-tag.compact-photo-action{padding-inline:9px!important;min-width:54px!important;gap:4px}
-/* No individual idle circles: only the shared surface and moving highlight. */
+/* No individual idle circles: only the static shared surface. */
 #main[data-view=daily] .daily-action-row .rowaction>button.delete,.log-manager .managed-log-actions>button.delete,.doc-photo-actions>button.doc-remove{background:transparent!important}
 #main[data-view=daily] .daily-action-row .rowaction>button::before,
 #main[data-view=daily] .daily-action-row>.doc-tag.compact-photo-action::before,
 .log-manager .managed-log-actions>button::before,.doc-photo-actions>button::before{content:none!important}
 #main[data-view=daily] .daily-action-row .rowaction>button svg,#main[data-view=daily] .daily-action-row>.doc-tag.compact-photo-action svg,.log-manager .managed-log-actions>button svg,.doc-photo-actions>button svg{width:16px!important;height:16px!important;flex:none}
-:is(.daily-action-row,.log-manager .managed-log-actions,.doc-photo-actions) button:active{opacity:.82}
+:is(.daily-action-row,.log-manager .managed-log-actions,.doc-photo-actions) button:active{opacity:.82;transform:none}
 :is(.daily-action-row,.log-manager .managed-log-actions,.doc-photo-actions) button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 @media(max-width:350px){#main[data-view=daily] .daily-action-row,#main[data-view=daily] .daily-action-row .rowaction,.log-manager .managed-log-actions,.doc-photo-actions{gap:2px}}
 @media(prefers-reduced-motion:reduce){:is(.daily-action-row,.log-manager .managed-log-actions,.doc-photo-actions)::before,:is(.daily-action-row,.log-manager .managed-log-actions,.doc-photo-actions) button,:is(.daily-action-row,.log-manager .managed-log-actions,.doc-photo-actions) button::before{transition:none!important;animation:none!important}}
@@ -6279,7 +6270,6 @@ button.silay-tap:active{transform:none}
 @media screen{
  #dialog #dialogContent .doc-photo-actions{padding:0;gap:2px;background:transparent}
  .doc-photo-actions::after{content:'';position:absolute;inset:5px 0;border-radius:999px;background:color-mix(in srgb,var(--ink) 5%,transparent);pointer-events:none;z-index:-1}
- #dialog #dialogContent .doc-photo-actions::before{height:calc(var(--toolbar-highlight-h,36px) - 4px);transform:translate(var(--toolbar-highlight-x,6px),calc(var(--toolbar-highlight-y,6px) + 2px))}
 }
 
 /* Remove the platform rectangular tap flash from actual interactive controls only.
@@ -6310,4 +6300,77 @@ button.silay-tap:active{transform:none}
  #approvedDutyForm .duty-attestation{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:9px;margin:10px 0;min-height:44px;padding:8px 0;font-size:.8rem;line-height:1.4;cursor:pointer}
  #approvedDutyForm .duty-attestation input{width:20px;height:20px;min-width:20px;min-height:20px;padding:0;margin:1px 0 0;accent-color:var(--blue)}
  #approvedDutyForm .duty-attestation span{min-width:0;overflow-wrap:anywhere}
+}
+
+
+/* Native date/time fields: the frame owns padding so iOS WebKit bug 301648
+   cannot expand a padded 100%-width input beyond the form's inner edge. */
+.date-control-frame{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+ box-sizing:border-box;width:100%;min-width:0;max-width:100%;inline-size:100%;min-inline-size:0;max-inline-size:100%;
+ min-height:46px;padding:0 10px;overflow:hidden;background:var(--surface2,var(--bg));
+ border:1px solid transparent;border-radius:var(--control-radius,14px);cursor:pointer;
+}
+.field .date-control-frame>input{
+ grid-column:1;grid-row:1;display:block;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ inline-size:100%!important;min-inline-size:0!important;max-inline-size:100%!important;
+ min-height:44px;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;outline:none;
+}
+.date-control-frame:focus-within{border-color:var(--blue);outline:1px solid var(--blue);outline-offset:-1px}
+.date-control-frame,.field:has(.date-control-frame){-webkit-tap-highlight-color:transparent}
+.date-control-frame>input:disabled{cursor:default;opacity:.65}
+.date-control-hint{display:none;position:absolute;inset-inline-start:10px;inset-inline-end:36px;top:50%;transform:translateY(-50%);color:var(--muted);font:inherit;font-weight:430;line-height:1.35;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.date-control-frame[data-empty=true]>.date-control-hint{display:block}
+.field .date-control-frame[data-empty=true]>input{color:transparent}
+.date-control-frame[data-empty=true]>input::-webkit-datetime-edit{color:transparent}
+.date-control-frame[data-empty=true]>input::-webkit-date-and-time-value{color:transparent}
+.date-control-icon{display:none;position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);color:var(--blue);pointer-events:none}
+.date-control-icon svg{width:18px;height:18px}
+.calendar-month-picker input[type=month]{box-sizing:border-box;min-inline-size:0;max-inline-size:100%;padding:0!important}
+@supports (-webkit-touch-callout: none){
+ .field .date-control-frame>input{-webkit-appearance:none;appearance:none;font-size:16px;line-height:44px;height:44px;min-block-size:44px}
+ .date-control-frame>input::-webkit-date-and-time-value{text-align:start;min-inline-size:0;max-inline-size:100%;padding:0;margin:0;line-height:44px;min-height:44px}
+ .date-control-frame>input::-webkit-datetime-edit{min-inline-size:0;padding:0;margin:0;line-height:44px}
+ .date-control-frame[data-empty=true]>input{-webkit-text-fill-color:transparent}
+ .date-control-frame:not([data-empty=true])>input{-webkit-text-fill-color:currentColor}
+ .date-control-frame{padding-inline-end:34px}
+ .date-control-icon{display:flex;align-items:center;justify-content:center}
+}
+
+/* Optional daily documentation reminder; no effect on attendance credit. */
+.timeout-documentation{display:grid;justify-items:center;gap:12px;text-align:center;padding:8px 0 4px}
+.timeout-documentation .doc-shortcut-icon{width:48px;height:48px;display:grid;place-items:center}
+.timeout-documentation p{max-width:34ch;margin:0;color:var(--muted);line-height:1.5;font-size:13px}
+.timeout-documentation .doc-upload-actions,.timeout-doc-later{width:100%}
+.timeout-documentation .doc-upload-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.timeout-documentation button{min-height:44px;white-space:normal}
+@media print{.doc-print-grid[data-count="4"],.doc-print-grid[data-count="5"]{grid-template-columns:repeat(3,minmax(0,1fr))}.doc-print-grid[data-count="4"] img,.doc-print-grid[data-count="5"] img{max-height:54mm}}
+
+/* Work Log Ratings: one shared sliding surface, as on the existing theme and
+   entry-session switches. Keep the original buttons, counts and focus rings. */
+@media screen{
+ #reviewForm .review-session-picker{position:relative;isolation:isolate;--review-pill-x:0;--review-pill-y:0}
+ #reviewForm .review-session-picker::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 12px)/2);border-radius:999px;background:var(--panel);box-shadow:0 1px 5px #00000018;pointer-events:none;z-index:0;transform:translate(calc(var(--review-pill-x)*(100% + 4px)),calc(var(--review-pill-y)*(100% + 4px)));transition:transform .26s cubic-bezier(.22,.74,.24,1),background-color .18s ease}
+ #reviewForm .review-session-picker:has(button:nth-child(2)[aria-pressed=true]){--review-pill-x:1}
+ #reviewForm .review-session-picker:has(button:nth-child(3)){border-radius:24px}
+ #reviewForm .review-session-picker:has(button:nth-child(3))::before{width:calc((100% - 16px)/3);border-radius:20px}
+ #reviewForm .review-session-picker:has(button:nth-child(3)[aria-pressed=true]){--review-pill-x:2}
+ #reviewForm .review-session-picker:has(button:nth-child(4)){grid-auto-rows:1fr}
+ #reviewForm .review-session-picker:has(button:nth-child(4))::before{width:calc((100% - 12px)/2);height:calc((100% - 12px)/2);bottom:auto;border-radius:20px}
+ #reviewForm .review-session-picker:has(button:nth-child(4)):has(button:nth-child(3)[aria-pressed=true]){--review-pill-x:0;--review-pill-y:1}
+ #reviewForm .review-session-picker:has(button:nth-child(4)[aria-pressed=true]){--review-pill-x:1;--review-pill-y:1}
+ #reviewForm .review-session-picker>button{position:relative;z-index:1;background:transparent;transition:color .18s ease}
+ #reviewForm .review-session-picker>button[aria-pressed=true]{background:transparent;box-shadow:none;color:var(--blue)}
+ #reviewForm .review-session-picker>button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+}
+@media(prefers-reduced-motion:reduce){
+ #reviewForm .review-session-picker::before,#reviewForm .review-session-picker>button{transition:none!important;animation:none!important}
+}
+
+/* Checklist active surface: match the rounded switch capsule without changing
+   its existing animation, width, position, or Before/During/Completion layout. */
+@media screen{
+ #main[data-view=checklist] .tabs::before{border-radius:9999px}
 }
