@@ -94,3 +94,19 @@
 .welcome-page .landing-whatsnew .landing-current-notes{grid-template-columns:minmax(0,1fr);gap:8px}
 .welcome-page .landing-whatsnew .landing-current-notes>li:first-child{grid-column:auto;color:var(--muted);font-weight:400;background:none;border-radius:0;padding:0}
 @media(min-width:901px){.welcome-page .landing-whatsnew .landing-current-notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px}.welcome-page .landing-whatsnew .landing-current-notes>li:last-child{grid-column:1/-1}}
+
+/* Compact web installation guidance; does not affect the Android shell. */
+.iphone-install{margin-top:10px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--ink);overflow:hidden}
+.iphone-install summary{display:grid;grid-template-columns:21px minmax(0,1fr) 16px;align-items:center;gap:9px;min-height:52px;padding:8px 10px;cursor:pointer;list-style:none}
+.iphone-install summary::-webkit-details-marker{display:none}
+.iphone-install summary svg,.iphone-install-open svg{width:100%;height:auto;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iphone-install summary strong{display:block;font-size:.85rem;line-height:1.35;color:var(--ink)}
+.iphone-install summary small{display:block;font-size:.73rem;line-height:1.35;color:var(--muted);margin-top:2px}
+.iphone-install[open] .iphone-install-chevron{transform:rotate(180deg)}
+.iphone-install-body{border-top:1px solid var(--line);padding:10px 12px 12px;font-size:.79rem;line-height:1.55}
+.iphone-install-body ol{padding-left:1.3em;margin:0 0 6px}
+.iphone-install-body li+li{margin-top:5px}
+.iphone-install-open{display:inline-flex;min-height:44px;align-items:center;gap:5px;font-weight:650;color:var(--blue)}
+.iphone-install-open svg{width:14px}
+.iphone-install-body>small{display:block;color:var(--muted);font-size:.73rem;line-height:1.5}
+.iphone-install summary:focus-visible,.iphone-install-open:focus-visible{outline:2px solid var(--blue);outline-offset:-3px;border-radius:8px}
