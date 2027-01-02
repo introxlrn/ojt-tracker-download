@@ -1,1 +1,23 @@
-{"android":"1.1.97","web":"1.1.93","webBuild":228,"apkBytes":9785128}
+{
+  "schema": 1,
+  "updated": "2027-01-02",
+  "website": "https://tanaw.ddnsfree.com/",
+  "android": {
+    "original": {
+      "version": "1.2.0",
+      "build": 203,
+      "package": "ph.ojttrack.app.preview",
+      "bytes": 10748651,
+      "sha256": "d84b0a271bb1fe6103f9bd838139052172cfb983aca0b0a7e70faf63744b245a",
+      "download": "https://tanaw.ddnsfree.com/download/android",
+      "channel": "stable",
+      "status": "published",
+      "signerSha256": "0e7f412036dd27a379eff569703bddaaa37a808e81468e4bbc1d6bec5605c091"
+    }
+  },
+  "web": {
+    "version": "1.1.93",
+    "install": "https://tanaw.ddnsfree.com/open/web",
+    "channel": "offline-student"
+  }
+}
