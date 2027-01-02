@@ -1,6 +1,8 @@
 # Tanaw
 
-**Latest v1.1.97 (Android build 198):** one official original-package TANAW update, with Student/Advisor role choice, updated monitoring layout, notification panel, credits and explicit sign-out confirmation. Original signing certificate retained. 128/128 isolated Android emulator checks passed, including v1.1.93 upgrade preservation, 69 browser role/credits checks and 93 same-origin synthetic retention checks. Real physical Google sign-in and Drive round trip were not independently verified. [Official download](https://tanaw.ddnsfree.com/).
+**Latest v1.2.0 (Android build 203):** one original-package TANAW app, retaining its original signing certificate. Offline Student tracking, consent-based Advisor monitoring and restricted in-app Administration invitation management. Improved startup, navigation, responsive light/dark layout and student/attendance pagination. Controlled tests: 1,757 local and 234 Android emulator checks passed using fictional records, not physical Google sign-in or Drive round-trip testing. [Official download](https://tanaw.ddnsfree.com/).
+
+**v1.1.97 (Android build 198):** one official original-package TANAW update, with Student/Advisor role choice, updated monitoring layout, notification panel, credits and explicit sign-out confirmation. Original signing certificate retained. 128/128 isolated Android emulator checks passed, including v1.1.93 upgrade preservation, 69 browser role/credits checks and 93 same-origin synthetic retention checks. Real physical Google sign-in and Drive round trip were not independently verified. [Official download](https://tanaw.ddnsfree.com/).
 
 **v1.1.96 (Android build 197):** one official TANAW app, retaining the original package and signing certificate. Student offline tracking and consent-based Advisor monitoring, Google Drive backup, Share App and in-app System Updates are included. 67/67 isolated Android emulator checks passed, including original v1.1.93 upgrade preservation. Fresh physical Google account and Drive roundtrip have not been independently verified. [Official download](https://tanaw.ddnsfree.com/).
 
@@ -114,17 +116,17 @@ Tanaw is a lightweight, offline-first internship tracker for students. Record at
 | Edition | Version | Availability |
 | --- | --- | --- |
 | Web | v1.1.93 (build 228) | Offline Student web edition |
-| Android | v1.1.97 (build 198) | Unified original signed installer (Android 8.0+) |
+| Android | v1.2.0 (build 203) | Unified original signed installer (Android 8.0+) |
 
-The dashboard progress card stays static; the Daily Log Today card displays a live wall clock and eligible-session preview alongside attendance controls. Attendance credit is calculated from eligible completed records. The official link and QR lead to the same unified v1.1.97 installer. The previous APK aliases both contain the identical signed installer. No account is required for offline tracking; Google sign-in and explicit consent are required for connected monitoring. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
+The dashboard progress card stays static; the Daily Log Today card displays a live wall clock and eligible-session preview alongside attendance controls. Attendance credit is calculated from eligible completed records. The official link and QR lead to the same unified v1.2.0 installer. The previous APK aliases both contain the identical signed installer. No account is required for offline tracking; Google sign-in and explicit consent are required for connected monitoring. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
 
 ### Install on Android
 
 1. Download the APK using the link above.
 2. Open the file and allow installation from your browser or file manager if Android requests it.
-3. Install and open the app. A Tanaw account is not required.
+3. Install and open the app. A Tanaw account is not required for offline Student tracking; connected monitoring and Administration require authorized Google sign-in.
 
-If you use the original v1.1.93 or another compatible installation signed with the original Android key, install v1.1.97 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you use the original v1.1.93 or another compatible installation signed with the original Android key, install v1.2.0 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 
