@@ -1,6 +1,8 @@
 # Tanaw
 
-**Latest v1.1.93:** Daily photo documentation accepts up to five photos per date with one sufficient, optional final Time Out reminders, and complete print/PDF batches. Chat history retains up to five conversations locally for 30 days with deletion controls; the client sends factual writing clarification requests and asks for missing notes. Date fields fit smaller screens, Calendar Legend prefers below-button placement with scroll-safe bounds, Work Log Ratings session switches slide smoothly, the checklist active pill is fully rounded, and record action bars retain static localized tap feedback. The existing online Worker remains unchanged; no new paid service, data-sync provider, or live AI claim. Original Android signature, package, attendance calculations and records are preserved. Physical Android/iPhone behavior remains unverified.
+**Latest v1.1.96 (Android build 197):** one official TANAW app, retaining the original package and signing certificate. Student offline tracking and consent-based Advisor monitoring, Google Drive backup, Share App and in-app System Updates are included. 67/67 isolated Android emulator checks passed, including original v1.1.93 upgrade preservation. Fresh physical Google account and Drive roundtrip have not been independently verified. [Official download](https://tanaw.ddnsfree.com/).
+
+**v1.1.93:** Daily photo documentation accepts up to five photos per date with one sufficient, optional final Time Out reminders, and complete print/PDF batches. Chat history retains up to five conversations locally for 30 days with deletion controls; the client sends factual writing clarification requests and asks for missing notes. Date fields fit smaller screens, Calendar Legend prefers below-button placement with scroll-safe bounds, Work Log Ratings session switches slide smoothly, the checklist active pill is fully rounded, and record action bars retain static localized tap feedback. The existing online Worker remains unchanged; no new paid service, data-sync provider, or live AI claim. Original Android signature, package, attendance calculations and records are preserved. Physical Android/iPhone behavior remains unverified.
 
 **v1.1.91:** Account Details restores the original separate cards, stacked labels and full-width values. Long names remain readable with wrapping on smaller screens. Approved Workday has concise guidance and an aligned supervisor-confirmation checkbox. Existing per-field Save, required reason/confirmation, attendance data, schedule and credit rules, signing identity, permissions and native resources remain unchanged. No fees or provider changes. Physical Android operation remains unverified.
 
@@ -86,7 +88,7 @@ Dashboard flip affordance: smaller circular repeat icon, aligned near the upper-
 
 Tanaw is a lightweight, offline-first internship tracker for students. Record attendance, monitor credited hours, organize accomplishments and prepare OJT reports without an account.
 
-**[Open the web app](https://introxlrn.github.io/ojt-tracker-download/)** · **[Download Android installer (v1.1.86)](https://raw.githubusercontent.com/introxlrn/ojt-tracker-download/main/Tanaw.apk?v=1.1.87)** · [Scan QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
+**[Official TANAW downloads](https://tanaw.ddnsfree.com/)** · [Open Student web app](https://tanaw.ddnsfree.com/open/web) · [Scan official QR](https://introxlrn.github.io/ojt-tracker-download/release-qr.svg)
 
 ## Features
 
@@ -109,10 +111,10 @@ Tanaw is a lightweight, offline-first internship tracker for students. Record at
 
 | Edition | Version | Availability |
 | --- | --- | --- |
-| Web | v218 | Latest published web edition |
-| Android | v1.1.86 | Latest signed installer (Android 8.0+) |
+| Web | v1.1.93 (build 228) | Offline Student web edition |
+| Android | v1.1.96 (build 197) | Unified original signed installer (Android 8.0+) |
 
-The dashboard progress card stays static; the Daily Log Today card displays a live wall clock and eligible-session preview alongside attendance controls. Attendance credit is calculated from eligible completed records. The link and QR above download the same v1.1.86 installer. The current QR uses the permanent Tanaw.apk address; the original OJT_Tracker.apk address is retained as an identical copy. No account is required. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
+The dashboard progress card stays static; the Daily Log Today card displays a live wall clock and eligible-session preview alongside attendance controls. Attendance credit is calculated from eligible completed records. The official link and QR lead to the same unified v1.1.96 installer. The previous APK aliases both contain the identical signed installer. No account is required for offline tracking; Google sign-in and explicit consent are required for connected monitoring. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
 
 ### Install on Android
 
@@ -120,7 +122,7 @@ The dashboard progress card stays static; the Daily Log Today card displays a li
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tanaw account is not required.
 
-If you are using v1.1.85 or another compatible installation signed with the same Android key, install v1.1.86 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you use the original v1.1.93 or another compatible installation signed with the original Android key, install v1.1.96 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 
@@ -139,7 +141,7 @@ The public repository hosts the web edition and Android installer. Native Androi
 
 ## Privacy and support
 
-Tracker works without an account for offline features. Records, photos, and save/change history remain on the device or in the browser unless you export or authorize optional cloud backup. Google Drive backup uses limited authorization, is not live synchronization, and stores readable backup files. Online AI drafting sends only the selected journal text when you explicitly request it; offline writing and reminders do not send journal content.
+Tracker works without an account for offline features. Records, photos, and save/change history remain on the device or in the browser unless you export or authorize optional cloud backup. Google Drive backup uses limited authorization, is not live synchronization, and stores readable backup files. Connected attendance monitoring shares only permitted completed records after explicit consent. Online AI drafting sends only the selected journal text when you explicitly request it; offline writing and reminders do not send journal content.
 
 Use optional Android App Lock and password-encrypted local backups for added protection. App Lock verifies access, permits a brief five-minute background grace period on an unlocked phone, allows screenshots after unlocking and on the blank lock screen on supported devices, and does not encrypt the underlying records. Keep your backup password safe; Tracker cannot recover it. Standard exports and Drive backups are not encrypted by Tracker. Save an independent backup before uninstalling, clearing storage or switching devices.
 
