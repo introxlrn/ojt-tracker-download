@@ -114,9 +114,9 @@ Tanaw is a lightweight, offline-first internship tracker for students. Record at
 | Edition | Version | Availability |
 | --- | --- | --- |
 | Web | v1.1.93 (build 228) | Offline Student web edition |
-| Android | v1.1.96 (build 197) | Unified original signed installer (Android 8.0+) |
+| Android | v1.1.97 (build 198) | Unified original signed installer (Android 8.0+) |
 
-The dashboard progress card stays static; the Daily Log Today card displays a live wall clock and eligible-session preview alongside attendance controls. Attendance credit is calculated from eligible completed records. The official link and QR lead to the same unified v1.1.96 installer. The previous APK aliases both contain the identical signed installer. No account is required for offline tracking; Google sign-in and explicit consent are required for connected monitoring. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
+The dashboard progress card stays static; the Daily Log Today card displays a live wall clock and eligible-session preview alongside attendance controls. Attendance credit is calculated from eligible completed records. The official link and QR lead to the same unified v1.1.97 installer. The previous APK aliases both contain the identical signed installer. No account is required for offline tracking; Google sign-in and explicit consent are required for connected monitoring. Google Drive backups request private visibility; shared legacy folders are left untouched and a verified private replacement is used when possible.
 
 ### Install on Android
 
@@ -124,7 +124,7 @@ The dashboard progress card stays static; the Daily Log Today card displays a li
 2. Open the file and allow installation from your browser or file manager if Android requests it.
 3. Install and open the app. A Tanaw account is not required.
 
-If you use the original v1.1.93 or another compatible installation signed with the original Android key, install v1.1.96 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
+If you use the original v1.1.93 or another compatible installation signed with the original Android key, install v1.1.97 directly over it; do not uninstall. Always save a separate backup before updating. [Older app recovery guide](legacy/RECOVERY.md).
 
 ## Technology
 
