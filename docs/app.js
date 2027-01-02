@@ -1,4 +1,6 @@
 'use strict';
+// Do not load records or attach actions when embedded in any frame.
+if(typeof window!=='undefined'&&window.self!==window.top)throw new Error('TANAW requires a top-level window');
 function tr(v){return typeof window!=='undefined'&&window.OJTLocale?window.OJTLocale.translate(v):v}
 function uiCount(n,one,many){return String(n)+' '+tr(uiLanguage()==='fil'||n===1?one:many)}
 function uiLocale(){return uiLanguage()==='fil'?'fil-PH':'en-PH'}
